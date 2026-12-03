@@ -1,0 +1,16 @@
+{
+ "concentration": {
+  "coin": "BCH",
+  "addresses": 500,
+  "hhi": 130.2,
+  "top10_share_pct": 29.35,
+  "gini": 0.6444,
+  "level": "낮음"
+ },
+ "volatility": {
+  "coin": "BCH",
+  "window_hours": 24,
+  "hourly_pct": 1.66,
+  "annualized_pct": 155.4
+ }
+}

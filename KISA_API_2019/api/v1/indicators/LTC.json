@@ -1,0 +1,16 @@
+{
+ "concentration": {
+  "coin": "LTC",
+  "addresses": 500,
+  "hhi": 545.3,
+  "top10_share_pct": 49.42,
+  "gini": 0.7416,
+  "level": "낮음"
+ },
+ "volatility": {
+  "coin": "LTC",
+  "window_hours": 24,
+  "hourly_pct": 1.504,
+  "annualized_pct": 140.7
+ }
+}

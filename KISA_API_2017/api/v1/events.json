@@ -1,0 +1,24 @@
+{
+ "items": [
+  {
+   "code": "EARNINGS",
+   "name": "실적 발표"
+  },
+  {
+   "code": "SUPPLY_CONTRACT",
+   "name": "공급계약"
+  },
+  {
+   "code": "BUYBACK",
+   "name": "자사주 취득"
+  },
+  {
+   "code": "RIGHTS_OFFERING",
+   "name": "유상증자"
+  },
+  {
+   "code": "MAJOR_HOLDER",
+   "name": "최대주주 변경"
+  }
+ ]
+}

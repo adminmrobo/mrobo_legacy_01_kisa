@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>암호화폐 Token 데이터 API · 2019</title>
+<meta name="description" content="2019년 KISA 핀테크 API 개발지원사업에서 만든 암호화폐 뉴스데이터 분석용 Token 데이터 API와 텔레그램 뉴스봇을 당시 소스코드를 바탕으로 다시 구현한 서비스 소개">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="암호화폐 Token 데이터 API (2019)">
+<meta property="og:description" content="시간 단위 코인 시세 API, 보유 집중도·변동성 지표, 텔레그램 뉴스봇">
+<meta property="og:image" content="https://adminmrobo.github.io/ahnboat_lab_cover_status/thumbs/chars/hero/fruitfly.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<script src="../assets/lab.js"></script>
+<style>:root{--c:#7a4bb0;--c2:#f1eafa}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>KISA 핀테크 API · 2019</b>
+<nav><a href="#summary">3줄 요약</a><a href="#flow">큰 그림</a><a href="#step-1">단계</a><a href="#demo">직접 해 보기</a><a href="#api">API 명세</a><a href="#history">당시 기록</a><a href="#run">실행</a><a href="../">← 3종 목록</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">2019 · 핀테크 API 개발지원사업</span>
+  <h1>암호화폐 Token 데이터 API<br>코인 시세를 뉴스로, 한 시간에 한 번</h1>
+  <p class="lead">언론·미디어가 암호화폐 기사를 빠르게 쓸 수 있도록 시세·거래 데이터와 지표를 주고, 그 데이터로 시황 기사를 만들어 텔레그램으로 보내는 서비스입니다.</p>
+  <div class="crewrow"><img data-crew="doctor:explain" alt="박사"><img data-crew="haru:think" alt="조수 하루"><img data-crew="jupanbot:cheer" alt="주판봇"><img data-crew="fruitfly:explain" alt="초파리 연구원"></div>
+  <p class="note-origin">이 서비스는 2019년 한국인터넷진흥원(KISA) 핀테크 API 개발지원사업 과제 「암호화폐 뉴스데이터 분석을 위한 Token 데이터 API 개발」을, <b>당시 만들어진 소스코드를 바탕으로 지금 다시 구현한 것</b>입니다. 화면의 시세는 실제 거래 기록이 아닌 시뮬레이션 예시 값입니다.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>처음 오신 분께 — 이 페이지를 3줄로</b>
+    <ol>
+      <li><b>무엇을:</b> 비트코인 등 9개 코인의 시간별 가격·거래량을 API로 주고, 그걸로 시황 기사를 자동으로 씁니다.</li>
+      <li><b>왜 중요한가:</b> 코인 시장은 24시간 쉬지 않아, 기자가 매시간 숫자를 확인해 기사로 옮기기 어렵습니다.</li>
+      <li><b>업무에서는:</b> 미디어는 텔레그램 채널로 매시간 기사를 받고, 분석가는 엑셀·XML로 대량 데이터를 받습니다.</li>
+    </ol>
+    <p style="margin:10px 0 0">코드와 수식을 몰라도 끝까지 읽을 수 있습니다.</p>
+    <details><summary>영어 약어 풀이</summary>
+      <p>OHLCV = 시가(Open)·고가(High)·저가(Low)·종가(Close)·거래량(Volume) · HHI = 허핀달-허쉬만 지수(쏠림 정도) · XML = 표 모양 데이터를 주고받는 문서 형식 · 봇(Bot) = 정해진 일을 자동으로 하는 프로그램</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">왜 만들었나</p>
+  <h2>잠들지 않는 시장, 지치는 기자</h2>
+  <div class="talk" data-talk='[["doctor","explain","주식시장은 오후 세 시 반이면 문을 닫죠. 코인 시장은 언제 닫을까요?"],["haru","think","…안 닫나요? 새벽에도 가격이 움직이던데요."],["doctor","calm","맞아요. 그래서 블록체인 전문 미디어가 「매시간 시황을 받아 볼 수 있느냐」고 요청했고, 이 과제가 텔레그램 봇 형태가 됐습니다."]]'></div>
+  <div class="daily">
+    <div><b>일상으로 치면</b>밤새 바뀌는 날씨를 기상청 자동 관측소가 매시간 알려 주는 것</div>
+    <div><b>미디어 현장에서는</b>「비트코인 1시간 새 0.42% 올라… 795.7만원」 같은 속보가 사람 손 없이 나가는 것</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">큰 그림</p>
+  <h2>데이터에서 지표, 지표에서 뉴스까지</h2>
+  <p class="desc">2017년 증권 기사 기술(데이터 수집 → 분석 → 작성 → 게시 → 봇)을 암호화폐로 넓혔습니다.</p>
+  <div class="flow">
+    <a href="#step-1"><b>① 데이터 소스 검증</b>어느 거래 기록을 믿을까</a>
+    <a href="#step-2"><b>② 시간 단위 시세</b>OHLCV와 주기 바꾸기</a>
+    <a href="#step-3"><b>③ 변동성 지표</b>얼마나 출렁이나</a>
+    <a href="#step-4"><b>④ 보유 집중도</b>얼마나 쏠려 있나</a>
+    <a href="#step-5"><b>⑤ 뉴스봇</b>매시간 기사를 텔레그램으로</a>
+  </div>
+</section>
+
+<section class="step" id="step-1">
+  <h3 class="t">① 데이터 소스 검증 — 숫자를 믿기 전에</h3><span class="chip">방법: 국외·국내 두 원천을 맞대어 보기</span>
+  <div class="talk" data-talk='[["doctor","explain","같은 비트코인이라도 거래소마다 값이 조금씩 달라요. 어떤 숫자를 기사에 써야 할까요?"],["jupanbot","cheer","무료로 받을 수 있는 거 아무거나요! 다 비슷하잖아요."],["fruitfly","think","당시에 무료로 받은 데이터에 오류가 많아서 시행착오가 컸다던데. 결국 유료 데이터를 샀다고."]]'></div>
+  <div class="box why"><h3>왜 이렇게 하나</h3>
+    <p>① 국외 시세(코인마켓캡)와 ② 국내 시세(업비트)를 함께 받아 ③ 서로 크게 어긋나는 시간을 골라냈습니다. 기사의 숫자가 틀리면 신뢰가 바로 무너지기 때문입니다.</p>
+    <p class="easy">쉽게 말하면: 시계 두 개를 나란히 걸어 두고, 둘이 크게 다르면 건전지부터 의심하는 것</p>
+  </div>
+  <div class="daily"><div><b>당시</b>코인마켓캡(국외·유료 구매), 업비트(국내)</div><div><b>다시 구현</b>시뮬레이션 예시 데이터가 기본, 업비트 공개 시세 API를 선택해 실데이터 확인</div></div>
+  <p class="limit">이 단계의 한계: 믿을 만한 숫자는 모였지만, 쓰는 사람마다 원하는 시간 간격이 다릅니다. → ② 시간 단위 시세</p>
+</section>
+
+<section class="step" id="step-2">
+  <h3 class="t">② 시간 단위 시세와 주기 바꾸기</h3><span class="chip">설정: 1시간 · 4시간 · 1일</span>
+  <div class="talk" data-talk='[["doctor","explain","기자는 1시간 단위, 분석가는 하루 단위를 원해요. 1시간 데이터 24개로 하루치 한 줄을 어떻게 만들까요?"],["haru","think","전부 더해서 24로 나누면 되나요?"],["fruitfly","explain","평균을 내면 그날 시작값도, 마지막 값도 사라져. 칸마다 규칙이 달라."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>왜 칸마다 규칙이 다른가</h3>
+      <p>시가는 「처음 거래된 값」, 종가는 「마지막 값」이라는 뜻을 지켜야 합니다. 그래서 묶을 때도 시가는 첫 시간의 시가, 종가는 마지막 시간의 종가를 씁니다.</p>
+      <p class="easy">쉽게 말하면: 하루 일기를 쓸 때 아침 기분과 밤 기분을 섞지 않고 따로 적는 것</p></div>
+    <div class="box math"><h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>조수 하루</b>묶는 규칙을 한 줄씩 말로 풀어 주세요.</div></div>
+      <table><tr><th>칸</th><th>묶는 규칙</th></tr>
+        <tr><td>시가</td><td>맨 앞 시간의 시가</td></tr>
+        <tr><td>고가</td><td>모든 시간의 고가 중 가장 큰 값(max)</td></tr>
+        <tr><td>저가</td><td>모든 시간의 저가 중 가장 작은 값(min)</td></tr>
+        <tr><td>종가</td><td>맨 뒤 시간의 종가</td></tr>
+        <tr><td>거래량</td><td>모두 더한 값(Σ, 「시그마」)</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 세 시간 시세가 (시가 100, 고가 105, 저가 98, 종가 103), (103, 108, 101, 102), (102, 104, 99, 104)라면 묶은 값은 시가 100, 고가 108, 저가 98, 종가 104입니다.</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>조수 하루</b>평균이 아니라 「처음·최고·최저·마지막」이었네요.</div></div>
+    </div>
+  </div>
+  <p class="limit">이 단계의 한계: 가격표만으로는 「오늘 시장이 얼마나 불안했나」를 한 숫자로 말하기 어렵습니다. → ③ 변동성</p>
+</section>
+
+<section class="step" id="step-3">
+  <h3 class="t">③ 변동성 — 얼마나 출렁였나</h3><span class="chip">방법: 시간별 수익률의 표준편차</span>
+  <div class="talk" data-talk='[["doctor","explain","가격이 오르내린 폭이 크면 위험하다고 하죠. 그 「폭」을 숫자 하나로 만들어 볼까요?"],["jupanbot","cheer","최고가에서 최저가를 빼면 끝이에요!"],["doctor","calm","그건 딱 두 순간만 보는 거예요. 매시간 얼마나 흔들렸는지를 전부 반영하려고 표준편차를 씁니다. 당시 이 방법으로 변동성 측정 특허도 냈어요."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>왜 이 방법을 쓰나</h3>
+      <p>시간마다 몇 % 움직였는지(수익률)를 구한 뒤, 그 값들이 평균에서 얼마나 흩어졌는지(표준편차)를 봅니다. 흩어짐이 크면 변동성이 큽니다. 1시간 값에 √(24×365)를 곱하면 「1년 기준」으로 바꿔 코인끼리, 주식과도 비교할 수 있습니다.</p>
+      <p class="easy">쉽게 말하면: 출퇴근 시간이 매일 들쭉날쭉한지, 거의 같은지를 재는 것</p></div>
+    <div class="box math"><h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>조수 하루</b>ln이랑 σ가 동시에 나오면 머리가 하얘져요.</div></div>
+      <span class="f">r = ln(이번 가격 ÷ 지난 가격) · σ = r들의 표준편차 · 연율 = σ × √8760</span>
+      <table><tr><th>조각</th><th>읽는 법과 뜻</th></tr>
+        <tr><td>ln</td><td>「엘엔」, 자연로그. 작은 변화에서는 몇 %인지와 거의 같다</td></tr>
+        <tr><td>σ</td><td>「시그마」, 표준편차. 평균에서 평균적으로 떨어진 거리</td></tr>
+        <tr><td>√8760</td><td>1년 = 24시간 × 365일 = 8,760시간의 제곱근 ≈ 93.6</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 가격이 100 → 101 → 100이면 r은 +0.995%, −0.995%. 평균은 0이고 표준편차는 약 1.41%(시간당). 1.41% × 93.6 ≈ <b>연 131.7%</b>입니다.</p>
+      <p class="easy">학교 수학으로 보면: 로그함수와 통계의 표준편차</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>조수 하루</b>한 시간 1%씩 흔들려도 1년으로 늘리면 엄청 큰 숫자가 되는군요.</div></div>
+    </div>
+  </div>
+  <p>이 숫자는 업무에서 「같은 돈을 넣었을 때 얼마나 크게 흔들릴 각오를 해야 하나」를 뜻합니다. 뉴스봇은 매시간 변동성이 가장 낮은 코인을 한 줄로 알려 줍니다.</p>
+  <p class="limit">이 단계의 한계: 가격 흔들림만 보고는 「소수가 물량을 쥐고 있는지」를 알 수 없습니다. → ④ 보유 집중도</p>
+</section>
+
+<section class="step" id="step-4">
+  <h3 class="t">④ 보유 집중도 — 얼마나 쏠려 있나</h3><span class="chip">방법: HHI(비중의 제곱합) · 상위 10 비중 · 지니 계수</span>
+  <div class="talk" data-talk='[["doctor","explain","당시 우리가 직접 만들어 학회와 개발자 컨퍼런스에서 발표한 지표가 이거예요. 물량이 몇 곳에 몰려 있는지를 잽니다."],["haru","think","그냥 「상위 10곳이 몇 % 갖고 있다」면 되지 않아요? 왜 제곱을 해요?"],["doctor","calm","제곱하면 큰 덩어리가 훨씬 크게 반영돼요. 한 곳이 반을 쥔 것과 열 곳이 나눠 쥔 것을 확실히 갈라 줍니다."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>왜 이 지표를 쓰나</h3>
+      <p>공정거래 분야에서 시장 독점 정도를 잴 때 쓰는 HHI를 코인 보유 주소에 적용했습니다. 0에 가까우면 고르게 퍼져 있고, 10,000이면 한 주소가 전부 가진 상태입니다. 1,500 미만은 낮음, 2,500 이상은 높음으로 봅니다.</p>
+      <p class="easy">쉽게 말하면: 반 친구들 용돈이 고른지, 한 명에게 몰렸는지를 재는 것</p></div>
+    <div class="box math"><h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>조수 하루</b>제곱합이라는 게 정확히 뭘 더하는 거예요?</div></div>
+      <span class="f">HHI = (s₁² + s₂² + … + sₙ²) × 10,000</span>
+      <table><tr><th>조각</th><th>읽는 법과 뜻</th></tr>
+        <tr><td>sᵢ</td><td>「에스 아이」. i번째 주소가 가진 비중(0~1)</td></tr>
+        <tr><td>²</td><td>제곱. 큰 비중일수록 훨씬 커진다</td></tr>
+        <tr><td>× 10,000</td><td>보기 쉽게 0~10,000 범위로 키운다</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 세 주소가 50%, 30%, 20%를 가졌다면 0.25 + 0.09 + 0.04 = 0.38 → <b>3,800</b>. 2,500을 넘으니 「높음」입니다. 아래 실험에서 직접 숫자를 바꿔 보세요.</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>조수 하루</b>50%짜리 하나가 0.25나 차지하네요. 제곱이 큰 덩어리를 드러내는 돋보기였어요.</div></div>
+    </div>
+  </div>
+  <p class="limit">이 단계의 한계: 지표가 있어도 매시간 사람이 기사로 옮기기는 어렵습니다. → ⑤ 뉴스봇</p>
+</section>
+
+<section class="step" id="step-5">
+  <h3 class="t">⑤ 뉴스봇 — 하루 24번, 텔레그램으로</h3><span class="chip">방법: 시황 기사 틀 + 텔레그램 봇 API</span>
+  <div class="talk" data-talk='[["doctor","explain","매시 정각, 9개 코인의 1시간·24시간 등락과 변동성을 모아 기사 한 편을 씁니다."],["jupanbot","cheer","2% 넘게 움직인 코인은 따로 뽑아 주니까 속보 감도 놓치지 않아요!"],["fruitfly","think","보낼 토큰이 없으면 실제로 보내지 않고 미리보기만 보여 주게 했어. 실수로 남의 채널에 쏘면 안 되니까."]]'></div>
+  <p>당시에는 8월 30일 데이터 API를 완성하고, 텔레그램 뉴스봇을 만들어 12월 1일 서비스를 시작했습니다. 다시 구현한 봇은 환경변수에 봇 토큰과 채널을 넣으면 실제로 보내고, 없으면 보낼 내용만 보여 줍니다. 대량 데이터는 사용 설명서대로 XML 문서로도 내려받습니다.</p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">직접 해 보기</p>
+  <h2>코인 · 주기 · 시간을 골라 보세요</h2>
+  <p class="desc">이 화면은 서버가 만든 API 응답을 굳힌 사본(<code>api/v1/</code>)을 읽고, 주기 바꾸기와 지표는 브라우저에서 같은 규칙으로 계산합니다.</p>
+  <div class="lab">
+    <div class="ctl"><label>코인 <select id="coin"></select></label>
+      <label>주기 <select id="iv"><option value="1">1시간</option><option value="4">4시간</option><option value="24">1일</option></select></label></div>
+    <div id="chart"></div>
+    <div class="grid3" style="margin-top:12px" id="ind"></div>
+    <details><summary>이 화면이 부른 API와 응답 보기</summary><pre class="code" id="raw"></pre></details>
+  </div>
+  <div class="lab" style="margin-top:16px">
+    <b>텔레그램 뉴스봇 — 몇 시 기사를 볼까요?</b>
+    <div class="ctl" style="margin-top:8px"><input type="range" id="hr" min="0" max="23" value="0" aria-label="몇 시간 전"><span id="hrl"></span></div>
+    <div class="tg"><div class="msg" id="tg">불러오는 중…</div></div>
+  </div>
+  <div class="lab" style="margin-top:16px">
+    <b>HHI 계산기 — 보유 비중을 넣어 보세요</b>
+    <div class="ctl" style="margin-top:8px"><input id="hhiin" value="50, 30, 20" style="flex:1;min-width:200px" aria-label="보유량(쉼표로 구분)"><button type="button" id="hhibtn">계산</button></div>
+    <div class="out" id="hhiout"></div>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI 판단 코너</p>
+    <h2 style="margin-top:0">「상위 10개 주소가 93%를 가졌다 = 고래가 시장을 조종한다」?</h2>
+    <p>예시 데이터에서 이더리움(ETH)의 상위 10개 주소 비중은 93%, HHI는 8,000을 넘습니다.</p>
+    <div class="talk" data-talk='[["jupanbot","cheer","몇 명이 다 쥐고 있네요! 곧 가격을 마음대로 움직일 거예요!"],["fruitfly","think","잠깐. 주소 하나가 사람 하나일까? 거래소 지갑 한 주소에는 수십만 명 몫이 모여 있기도 해."],["doctor","explain","좋은 의심이에요. 지표는 「주소」의 쏠림을 잰 것이지 「사람」의 쏠림이 아닙니다. 거래소·계약 주소를 빼고 다시 계산했는지, 그 가정을 먼저 확인해야 기사로 쓸 수 있어요."]]'></div>
+    <p>실제 서비스라면 알려진 거래소 지갑을 제외 목록으로 빼고 다시 계산합니다. 숫자가 그럴듯해도, 그 숫자가 무엇을 센 것인지 먼저 묻는 습관이 중요합니다.</p>
+  </div>
+</section>
+
+<section class="blk" id="api">
+  <p class="kicker">API 명세</p>
+  <h2>엔드포인트</h2>
+  <p class="desc">모든 요청에 헤더 <code>X-API-Key</code> 또는 쿼리 <code>key</code>가 필요합니다(시연 키 <code>demo-key-2019</code>).</p>
+  <div class="scroll"><table class="tbl endpoints">
+    <tr><th>요청</th><th>돌려주는 것</th></tr>
+    <tr><td>GET /api/v1/coins</td><td>9개 코인과 마지막 가격</td></tr>
+    <tr><td>GET /api/v1/ohlcv?coin=BTC&amp;interval=1h&amp;limit=24&amp;fields=open,close,volume</td><td>시세. 주기 1h·4h·1d, 원하는 칸만 고르기</td></tr>
+    <tr><td>GET /api/v1/news/latest</td><td>이번 시간 시황 기사</td></tr>
+    <tr><td>GET /api/v1/news?hours=24</td><td>최근 N시간 기사(하루 24편)</td></tr>
+    <tr><td>GET /api/v1/indicators/volatility?coin=&amp;hours=24</td><td>시간·연율 변동성</td></tr>
+    <tr><td>GET /api/v1/indicators/concentration?coin=</td><td>HHI, 상위 10 비중, 지니 계수, 수준</td></tr>
+    <tr><td>GET /api/v1/bulk.xml?coin=&amp;interval=</td><td>대량 데이터 XML 문서</td></tr>
+  </table></div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">확인 퀴즈</p>
+  <h2>세 문제로 정리하기</h2>
+  <div class="quiz">
+    <div class="q" data-answer="2"><p>1. 1시간 시세 4개를 4시간 한 줄로 묶을 때 종가는?</p>
+      <button>네 종가의 평균</button><button>네 종가 중 가장 큰 값</button><button>마지막 시간의 종가</button>
+      <p class="ex" hidden>종가는 「마지막 값」이라는 뜻을 지켜야 하므로 맨 뒤 시간의 종가를 씁니다.</p></div>
+    <div class="q" data-answer="1"><p>2. 두 주소가 60%, 40%를 가졌다면 HHI는?</p>
+      <button>2,400</button><button>5,200</button><button>10,000</button>
+      <p class="ex" hidden>0.36 + 0.16 = 0.52 → 5,200. 2,500을 넘으니 「높음」입니다.</p></div>
+    <div class="q" data-answer="0"><p>3. 뉴스봇은 하루에 기사를 몇 번 보내나요?</p>
+      <button>24번(시간당 1번)</button><button>9번(코인마다 1번)</button><button>1번(장 마감 뒤)</button>
+      <p class="ex" hidden>코인 시장은 쉬지 않으므로 매시 한 번, 하루 24번 보냅니다.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">당시 기록</p>
+  <h2>2019년 5월부터 12월까지</h2>
+  <p class="desc">최종 결과보고서에서 공개해도 되는 일정과 성과만 옮겼습니다. 담당자 정보, 사업비 집행 내역은 싣지 않습니다.</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>시기</th><th>Token 데이터 API</th><th>암호화폐 지표</th></tr>
+    <tr><td>5월</td><td>기능·프로세스 설계: 크롤링 → 분석 → 작성(RPA) → 게시 → 봇</td><td>모델 개발, 학회 발표</td></tr>
+    <tr><td>6월</td><td>크롤링 데이터 소스 검증(국외·국내)</td><td>대만 글로벌 IT 전시회 참가</td></tr>
+    <tr><td>7월</td><td>유료 국외 데이터 구매, 입력 프로세스·DB 검증</td><td>스마트미디어 X 캠프 전주 최우수상</td></tr>
+    <tr><td>8월</td><td>언론·미디어 수요 조사 뒤 산출물 형태 결정, 블록체인 미디어 수요처 매칭</td><td>모델 검증</td></tr>
+    <tr><td>9~10월</td><td>수요처 요구에 맞춘 기사 포맷, 텔레그램 뉴스봇 개발 완료</td><td>모델 검증 계속</td></tr>
+    <tr><td>11~12월</td><td>뉴스봇 서비스 시작(12월 1일), 블록체인 서비스 발표회 출품</td><td>지표 발표</td></tr>
+  </table></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="box"><b>성과</b><p>암호화폐 뉴스 데이터 API(8월 30일)와 텔레그램 뉴스봇(12월 1일)을 완성했습니다. 보유 집중도 지표를 국내 최대 블록체인 개발자 컨퍼런스와 학회에서 발표했고, 국내 핀테크 행사와 대만 IT 전시회에서 서비스를 시연했습니다.</p></div>
+    <div class="box"><b>배운 점 → 다시 구현에 반영</b><p>초기 무료 데이터의 오류, 알파 서비스 때 받은 보안 공격을 겪었습니다. 그래서 다시 구현한 서버는 모든 요청에 키를 확인하고, 읽기 전용 엔드포인트만 열어 두었습니다.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">직접 실행</p>
+  <h2>내 컴퓨터에서 서버와 봇 띄우기</h2>
+  <p class="desc">파이썬 3.9 이상만 있으면 됩니다. 추가 설치는 없습니다.</p>
+<pre class="code">cd mrobo_legacy_01_kisa/KISA_API_2019
+python -m tokenapi serve --port 8019
+curl -H "X-API-Key: demo-key-2019" "http://localhost:8019/api/v1/ohlcv?coin=BTC&amp;interval=4h&amp;limit=6"
+python -m tokenapi bot                 # 이번 시간 기사 미리보기
+TELEGRAM_BOT_TOKEN=... TELEGRAM_CHAT_ID=@채널 python -m tokenapi bot   # 실제 전송
+python -m tokenapi live --coin BTC     # 업비트 공개 시세(실데이터)
+python -m unittest discover -s tests</pre>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">지식 색인</p>
+  <div class="kg"><span>#암호화폐</span><span>#OHLCV</span><span>#주기변환</span><span>#변동성</span><span>#표준편차</span><span>#HHI</span><span>#지니계수</span><span>#보유집중도</span><span>#텔레그램봇</span><span>#XML대량데이터</span><span>#로봇저널리즘</span></div>
+</section>
+
+<div class="talk" data-talk='[["doctor","happy","데이터를 믿을 수 있게 고르고, 지표로 바꾸고, 뉴스로 보내는 길까지 왔어요. 다음은 2021년, 블록체인을 「위조 방지 장부」로 쓴 이야기입니다."],["haru","cheer","대학생 신용 점수 이야기죠? 저랑 상관있는 거예요!"]]'></div>
+<p><a href="../KISA_API_2017/">← 2017 · 투자비서 API</a> · <a href="../KISA_API_2021/">2021 · IT's Me 신용 분석 API →</a></p>
+</main>
+
+<footer><div class="wrap">글 · 안상선 (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · (주)M-Robo<br>
+2019년 KISA 핀테크 API 개발지원사업 결과물을 당시 소스코드를 바탕으로 다시 구현했습니다. 시세·보유 분포는 시뮬레이션 예시이며 투자 권유가 아닙니다.</div></footer>
+
+<script>
+(function(){
+  var coin=document.getElementById('coin'),iv=document.getElementById('iv'),chart=document.getElementById('chart'),ind=document.getElementById('ind'),raw=document.getElementById('raw');
+  var NAMES={};
+  function resample(rows,h){if(h===1)return rows;var o=[];for(var i=0;i+h<=rows.length;i+=h){var g=rows.slice(i,i+h);
+    o.push({time:g[0].time,open:g[0].open,high:Math.max.apply(null,g.map(function(r){return r.high;})),low:Math.min.apply(null,g.map(function(r){return r.low;})),close:g[g.length-1].close,volume:g.reduce(function(s,r){return s+r.volume;},0)});}return o;}
+  function card(t,v,s){var d=Lab.el('div','box');d.appendChild(Lab.el('b','',t));d.appendChild(Lab.el('div','',v));if(s)d.appendChild(Lab.el('small','',s));d.lastChild.style&&(d.style.padding='12px');return d;}
+  Lab.getJSON('api/v1/coins.json').then(function(d){
+    d.items.forEach(function(c){NAMES[c.symbol]=c.name;var o=document.createElement('option');o.value=c.symbol;o.textContent=c.name+' ('+c.symbol+')';coin.appendChild(o);});
+    coin.addEventListener('change',show);iv.addEventListener('change',show);show();
+  });
+  function show(){
+    var c=coin.value,h=+iv.value;
+    Promise.all([Lab.getJSON('api/v1/ohlcv/'+c+'.json'),Lab.getJSON('api/v1/indicators/'+c+'.json')]).then(function(r){
+      var rows=resample(r[0].items,h),lim=h===1?48:rows.length;rows=rows.slice(-lim);
+      chart.innerHTML=Lab.lineChart(rows.map(function(x){return {x:x.time.slice(5,13).replace('T',' ')+'시',y:x.close};}),{label:NAMES[c]+' 종가',color:'#7a4bb0'});
+      var k=r[1];ind.textContent='';
+      ind.appendChild(card('변동성(최근 24시간)','시간당 '+k.volatility.hourly_pct+'% · 연율 '+k.volatility.annualized_pct+'%'));
+      ind.appendChild(card('보유 집중도 HHI',k.concentration.hhi.toLocaleString('ko-KR')+' ('+k.concentration.level+')','주소 '+k.concentration.addresses+'개 기준'));
+      ind.appendChild(card('상위 10 비중 · 지니',k.concentration.top10_share_pct+'% · '+k.concentration.gini));
+      raw.textContent='GET /api/v1/ohlcv?coin='+c+'&interval='+({1:'1h',4:'4h',24:'1d'})[h]+'&limit=3\nX-API-Key: demo-key-2019\n\n'+JSON.stringify({coin:c,items:rows.slice(-3)},null,1);
+    });
+  }
+  var news=null,hr=document.getElementById('hr'),hrl=document.getElementById('hrl'),tg=document.getElementById('tg');
+  Lab.getJSON('api/v1/news.json').then(function(d){news=d.items;hr.addEventListener('input',paint);paint();});
+  function paint(){var a=news[23-(+hr.value)];hrl.textContent=a.time.slice(0,13).replace('T',' ')+'시 기사';tg.textContent='';
+    tg.appendChild(Lab.el('b','',a.headline));a.paragraphs.forEach(function(p){tg.appendChild(Lab.el('div','',p));});tg.appendChild(Lab.el('small','',a.byline+' · '+a.notice));}
+  hr.value=23;
+  var hin=document.getElementById('hhiin'),hout=document.getElementById('hhiout');
+  function hhi(){var v=hin.value.split(/[,\s]+/).map(Number).filter(function(x){return x>0;});
+    if(!v.length){hout.textContent='0보다 큰 숫자를 쉼표로 넣어 주세요.';return;}
+    var t=v.reduce(function(a,b){return a+b;},0),s=v.map(function(x){return x/t;}),H=s.reduce(function(a,b){return a+b*b;},0)*10000;
+    var lv=H>=2500?'높음':H>=1500?'보통':'낮음';
+    hout.innerHTML='';hout.appendChild(Lab.el('div','','비중: '+s.map(function(x){return (x*100).toFixed(1)+'%';}).join(', ')));
+    hout.appendChild(Lab.el('div','','제곱합: '+s.map(function(x){return (x*x).toFixed(4);}).join(' + ')+' = '+(H/10000).toFixed(4)));
+    var b=Lab.el('b','','HHI = '+Math.round(H*10)/10+' → '+lv);hout.appendChild(b);}
+  document.getElementById('hhibtn').addEventListener('click',hhi);hin.addEventListener('change',hhi);hhi();
+})();
+</script>
+</body>
+</html>

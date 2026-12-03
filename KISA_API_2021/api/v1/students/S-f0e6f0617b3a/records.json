@@ -1,0 +1,798 @@
+{
+ "attendance": [
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-03-03",
+   "course": "통계학",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-03-05",
+   "course": "경영정보",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-03-08",
+   "course": "재무관리",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-03-10",
+   "course": "통계학",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-03-12",
+   "course": "경영정보",
+   "status": "지각",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-03-15",
+   "course": "재무관리",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-03-17",
+   "course": "통계학",
+   "status": "지각",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-03-19",
+   "course": "경영정보",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-03-22",
+   "course": "재무관리",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-03-24",
+   "course": "통계학",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-03-26",
+   "course": "경영정보",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-03-29",
+   "course": "재무관리",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-03-31",
+   "course": "통계학",
+   "status": "지각",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-04-02",
+   "course": "경영정보",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-04-05",
+   "course": "재무관리",
+   "status": "지각",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-04-07",
+   "course": "통계학",
+   "status": "지각",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-04-09",
+   "course": "경영정보",
+   "status": "결석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-04-12",
+   "course": "재무관리",
+   "status": "지각",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-04-14",
+   "course": "통계학",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-04-16",
+   "course": "경영정보",
+   "status": "지각",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-04-19",
+   "course": "재무관리",
+   "status": "결석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-04-21",
+   "course": "통계학",
+   "status": "결석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-04-23",
+   "course": "경영정보",
+   "status": "지각",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-04-26",
+   "course": "재무관리",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-04-28",
+   "course": "통계학",
+   "status": "지각",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-04-30",
+   "course": "경영정보",
+   "status": "결석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-05-03",
+   "course": "재무관리",
+   "status": "결석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-05-05",
+   "course": "통계학",
+   "status": "결석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-05-07",
+   "course": "경영정보",
+   "status": "지각",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-05-10",
+   "course": "재무관리",
+   "status": "결석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-05-12",
+   "course": "통계학",
+   "status": "지각",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-05-14",
+   "course": "경영정보",
+   "status": "지각",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-05-17",
+   "course": "재무관리",
+   "status": "결석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-05-19",
+   "course": "통계학",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-05-21",
+   "course": "경영정보",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-05-24",
+   "course": "재무관리",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-05-26",
+   "course": "통계학",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-05-28",
+   "course": "경영정보",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-05-31",
+   "course": "재무관리",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-06-02",
+   "course": "통계학",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-06-04",
+   "course": "경영정보",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-06-07",
+   "course": "재무관리",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-06-09",
+   "course": "통계학",
+   "status": "결석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-06-11",
+   "course": "경영정보",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-06-14",
+   "course": "재무관리",
+   "status": "결석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-06-16",
+   "course": "통계학",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "ATTENDANCE",
+   "date": "2021-06-18",
+   "course": "경영정보",
+   "status": "출석",
+   "method": "비콘 전자출결"
+  }
+ ],
+ "work": [
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-03-06",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-03-07",
+   "hours": 4,
+   "status": "결근",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-03-13",
+   "hours": 4,
+   "status": "결근",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-03-14",
+   "hours": 4,
+   "status": "결근",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-03-20",
+   "hours": 4,
+   "status": "결근",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-03-21",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-03-27",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-03-28",
+   "hours": 4,
+   "status": "결근",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-04-03",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-04-04",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-04-10",
+   "hours": 4,
+   "status": "결근",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-04-11",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-04-17",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-04-18",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-04-24",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-04-25",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-05-01",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-05-02",
+   "hours": 4,
+   "status": "결근",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-05-08",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-05-09",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-05-15",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-05-16",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-05-22",
+   "hours": 4,
+   "status": "결근",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-05-23",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-05-29",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-05-30",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-06-05",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-06-06",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-06-12",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-06-13",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-06-19",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-06-20",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-06-26",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-06-27",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-07-03",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-07-04",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-07-10",
+   "hours": 4,
+   "status": "결근",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-07-11",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-07-17",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-07-18",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-07-24",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-07-25",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-07-31",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-08-01",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-08-07",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-08-08",
+   "hours": 4,
+   "status": "결근",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-08-14",
+   "hours": 4,
+   "status": "결근",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-08-15",
+   "hours": 4,
+   "status": "결근",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-08-21",
+   "hours": 4,
+   "status": "결근",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-08-22",
+   "hours": 4,
+   "status": "결근",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-08-28",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  },
+  {
+   "sid": "S-f0e6f0617b3a",
+   "type": "WORK",
+   "date": "2021-08-29",
+   "hours": 4,
+   "status": "근무",
+   "method": "출퇴근 기록기"
+  }
+ ]
+}

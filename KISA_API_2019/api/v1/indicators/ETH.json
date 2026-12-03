@@ -1,0 +1,16 @@
+{
+ "concentration": {
+  "coin": "ETH",
+  "addresses": 500,
+  "hhi": 8112.3,
+  "top10_share_pct": 93.05,
+  "gini": 0.9593,
+  "level": "높음"
+ },
+ "volatility": {
+  "coin": "ETH",
+  "window_hours": 24,
+  "hourly_pct": 1.16,
+  "annualized_pct": 108.6
+ }
+}

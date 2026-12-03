@@ -1,0 +1,49 @@
+{
+ "items": [
+  {
+   "symbol": "BTC",
+   "name": "비트코인",
+   "last": 7957000
+  },
+  {
+   "symbol": "ETH",
+   "name": "이더리움",
+   "last": 187800
+  },
+  {
+   "symbol": "XRP",
+   "name": "리플",
+   "last": 322
+  },
+  {
+   "symbol": "BCH",
+   "name": "비트코인캐시",
+   "last": 368700
+  },
+  {
+   "symbol": "LTC",
+   "name": "라이트코인",
+   "last": 64670
+  },
+  {
+   "symbol": "EOS",
+   "name": "이오스",
+   "last": 4340
+  },
+  {
+   "symbol": "TRX",
+   "name": "트론",
+   "last": 22.4
+  },
+  {
+   "symbol": "ADA",
+   "name": "에이다",
+   "last": 50.1
+  },
+  {
+   "symbol": "XLM",
+   "name": "스텔라루멘",
+   "last": 84.4
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+name: API 시험
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        api: [KISA_API_2017, KISA_API_2019, KISA_API_2021]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 시험 (${{ matrix.api }})
+        working-directory: ${{ matrix.api }}
+        run: python -m unittest discover -s tests -v

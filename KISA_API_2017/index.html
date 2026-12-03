@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Money-Robo 투자비서 API · 2017</title>
+<meta name="description" content="2017년 KISA 핀테크 API 개발지원사업에서 만든 로봇저널리즘 투자비서 API를 당시 소스코드를 바탕으로 다시 구현한 서비스 소개">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Money-Robo 투자비서 API (2017)">
+<meta property="og:description" content="공시·시세 데이터를 증권 기사로 바꿔 주는 로봇저널리즘 API">
+<meta property="og:image" content="https://adminmrobo.github.io/ahnboat_lab_cover_status/thumbs/chars/hero/jupanbot.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<script src="../assets/lab.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>KISA 핀테크 API · 2017</b>
+<nav><a href="#summary">3줄 요약</a><a href="#flow">큰 그림</a><a href="#step-1">단계</a><a href="#demo">직접 해 보기</a><a href="#api">API 명세</a><a href="#history">당시 기록</a><a href="#run">실행</a><a href="../">← 3종 목록</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">2017 · 핀테크 API 개발지원사업</span>
+  <h1>Money-Robo 투자비서 API<br>공시 한 건이 기사 한 편이 되기까지</h1>
+  <p class="lead">금융감독원 공시와 거래소 시세를 모아, 개인 투자자가 읽기 쉬운 증권 기사로 바꿔 주는 로봇저널리즘 API입니다.</p>
+  <div class="crewrow"><img data-crew="doctor:happy" alt="박사"><img data-crew="haru:explain" alt="조수 하루"><img data-crew="jupanbot:cheer" alt="주판봇"><img data-crew="fruitfly:think" alt="초파리 연구원"></div>
+  <p class="note-origin">이 서비스는 2017년 한국인터넷진흥원(KISA) 핀테크 API 개발지원사업에서 (주)M-Robo가 만든 「투자자를 위한 맞춤형 투자비서 서비스」를, <b>당시 만들어진 소스코드를 바탕으로 지금 다시 구현한 것</b>입니다. 데이터는 이름 끝에 (가상)을 붙인 가상 기업의 예시 값입니다.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>처음 오신 분께 — 이 페이지를 3줄로</b>
+    <ol>
+      <li><b>무엇을:</b> 기업 공시(회사가 알리는 공식 발표)와 주가를 모아, 사람이 쓴 것 같은 기사를 자동으로 만듭니다.</li>
+      <li><b>왜 중요한가:</b> 대형주 기사는 많지만, 개인 투자자가 많이 사는 중소형주 소식은 기사로 잘 나오지 않았습니다.</li>
+      <li><b>업무에서는:</b> 앱·챗봇 개발자가 API 한 번 호출로 「오늘 이 회사에 무슨 일이 있었나」를 기사 형태로 받아 씁니다.</li>
+    </ol>
+    <p style="margin:10px 0 0">코드와 수식을 몰라도 끝까지 읽을 수 있습니다.</p>
+    <details><summary>영어 약어 풀이</summary>
+      <p>API = 프로그램끼리 데이터를 주고받는 창구 · DART = 금융감독원 전자공시 시스템 · KRX = 한국거래소 · DB = 데이터베이스 · LOD = 링크드 오픈 데이터(자원마다 주소를 붙여 서로 잇는 방식) · URI = 자원의 고유 주소</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">등장인물</p>
+  <h2>오늘 연구실 식구들</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>박사</b><span>연구실 책임자이자 안내하는 선생님. 「왜 이렇게 하는지」부터 말합니다.</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>조수 하루</b><span>수식을 어려워하지만 끝까지 물어봅니다. 여러분 대신 질문합니다.</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>주판봇</b><span>옛 Money-Robo 로봇기자의 후배. 계산은 빠른데 결론을 서두릅니다.</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>초파리 연구원</b><span>숫자를 의심하는 담당. 「이거 한번 눌러 봐」가 입버릇입니다.</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">왜 만들었나</p>
+  <h2>공시는 공짜인데, 읽기는 어렵다</h2>
+  <div class="talk" data-talk='[["doctor","explain","여러분이 어떤 중소형주를 갖고 있다고 해 봐요. 그 회사가 오늘 공급계약을 맺었다는 걸 어디서 알 수 있을까요?"],["haru","think","전자공시에 올라온다고 들었는데… 들어가 보면 표와 숫자만 가득해서 무슨 뜻인지 모르겠어요."],["doctor","calm","맞아요. 정보는 공개돼 있지만 읽기 어렵고, 신문 기사는 큰 회사 위주로만 나옵니다. 그 빈틈을 로봇기자가 메우는 게 이 API의 목표였어요."]]'></div>
+  <div class="daily">
+    <div><b>일상으로 치면</b>관리사무소 게시판에 붙은 공문을 이웃이 알기 쉽게 단톡방에 요약해 올려 주는 일</div>
+    <div><b>증권 현장에서는</b>공시가 뜨면 몇 초 안에 「OO, 3분기 영업이익 39.7% 늘어」 같은 기사가 나가는 일</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">큰 그림</p>
+  <h2>다섯 단계로 자동화한 기사 공장</h2>
+  <p class="desc">당시 보고서가 정한 순서 그대로입니다. 앞 단계의 한계가 다음 단계를 부릅니다.</p>
+  <div class="flow">
+    <a href="#step-1"><b>① 모니터링·크롤링</b>공시와 시세를 모은다</a>
+    <a href="#step-2"><b>② 이벤트 추출</b>기사가 될 공시만 고른다</a>
+    <a href="#step-3"><b>③ 두 개의 DB</b>찾기용과 내용용으로 나눠 담는다</a>
+    <a href="#step-4"><b>④ 기사 작성</b>숫자를 문장으로 바꾼다</a>
+    <a href="#step-5"><b>⑤ API 배포</b>인증키로 꺼내 쓴다</a>
+  </div>
+</section>
+
+<section class="step" id="step-1">
+  <h3 class="t">① 데이터 모니터링과 크롤링</h3><span class="chip">방법: 정해진 이벤트가 생기면 가져오기</span>
+  <div class="talk" data-talk='[["doctor","explain","하루에 올라오는 공시는 수백 건이에요. 사람이 계속 새로고침할 수는 없겠죠?"],["jupanbot","cheer","그럼 1초마다 전부 다 긁어 오면 되죠! 많을수록 좋잖아요!"],["fruitfly","think","잠깐, 너무 자주 부르면 공시 쪽에서 막아 버려. 당시에도 그런 일이 있었다던데?"]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>왜 이 방법을 쓰나</h3>
+      <p>모든 공시를 계속 긁어 오면 원천 서버가 접속을 막습니다. 당시에도 공시 API가 간헐적으로 막혀 서비스가 흔들렸습니다. 그래서 <b>사전에 정한 이벤트가 생겼을 때만</b> 가져오는 방식을 택했습니다.</p>
+      <p class="easy">쉽게 말하면: 택배가 왔다는 문자가 올 때만 현관에 나가 보는 것</p></div>
+    <div class="box"><h3>다시 구현하며 바꾼 점</h3>
+      <p>당시 파이썬 크롤러 구조는 그대로 두고, 저장소 기본값은 가상 데이터로 바꿨습니다. 실제 공시가 필요하면 지금의 OpenDART 인증키를 넣어 같은 이벤트 규칙으로 목록을 받습니다.</p></div>
+  </div>
+  <p class="limit">이 단계의 한계: 모아 온 공시 중 무엇이 기사감인지는 아직 모릅니다. → ② 이벤트 추출</p>
+</section>
+
+<section class="step" id="step-2">
+  <h3 class="t">② 이벤트 추출과 무결성 검사</h3><span class="chip">방법: 공시 제목 규칙으로 분류 + 시세 검사</span>
+  <div class="talk" data-talk='[["doctor","explain","기사가 되는 공시는 다섯 가지로 정했어요. 실적 발표, 공급계약, 자사주 취득, 유상증자, 최대주주 변경."],["haru","think","시세는 숫자니까 그냥 믿으면 되는 거 아니에요?"],["fruitfly","explain","크롤링하다 숫자가 한 칸 밀리면 고가가 종가보다 낮게 들어오기도 해. 그걸 먼저 걸러야 기사가 틀리지 않아."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>왜 검사부터 하나</h3>
+      <p>기사는 한 번 나가면 고치기 어렵습니다. 그래서 저장하기 전에 「하루 중 가장 높은 값은 시작값·끝값보다 낮을 수 없다」 같은 당연한 규칙을 기계가 확인하게 했습니다.</p>
+      <p class="easy">쉽게 말하면: 영수증 합계가 품목 합보다 작으면 일단 의심하는 것</p></div>
+    <div class="box math"><h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>조수 하루</b>부등호가 여러 개 붙어 있는 식은 어떻게 읽어요?</div></div>
+      <span class="f">저가 ≤ min(시가, 종가) ≤ max(시가, 종가) ≤ 고가</span>
+      <table><tr><th>조각</th><th>읽는 법과 뜻</th></tr>
+        <tr><td>≤</td><td>「작거나 같다」. 왼쪽이 오른쪽을 넘지 않는다</td></tr>
+        <tr><td>min( )</td><td>「민」. 괄호 안에서 더 작은 값</td></tr>
+        <tr><td>max( )</td><td>「맥스」. 괄호 안에서 더 큰 값</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 시가 12,450원, 종가 13,020원, 고가 12,900원이면 max = 13,020원인데 고가가 그보다 낮습니다. 규칙 위반이니 저장하지 않습니다.</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>조수 하루</b>학교에서 배운 부등식 그대로네요. 줄 세우기 규칙이었어요!</div></div>
+    </div>
+  </div>
+  <p class="limit">이 단계의 한계: 고른 공시와 시세를 어디에 어떻게 담아야 빨리 찾을까요? → ③ 두 개의 DB</p>
+</section>
+
+<section class="step" id="step-3">
+  <h3 class="t">③ 찾기용 DB와 내용용 DB, 그리고 주소 붙이기</h3><span class="chip">설정: Search DB · Main DB · LOD 주소</span>
+  <div class="talk" data-talk='[["doctor","explain","도서관을 떠올려 볼까요? 색인 카드함과 책장이 따로 있죠."],["jupanbot","happy","한 테이블에 다 넣으면 더 간단하지 않나요?"],["doctor","calm","검색은 가벼운 색인만 훑어야 빠릅니다. 본문은 필요할 때만 꺼내요. 당시에도 이렇게 둘로 나눴어요."]]'></div>
+  <div class="box why"><h3>왜 이렇게 나누나</h3>
+    <p>① Search DB에는 회사·날짜·이벤트 종류·제목 같은 메타데이터만 둡니다. ② Main DB에는 공시 본문, 시세, 만든 기사를 둡니다. ③ 모든 자원에 <code>…/lod/article/A2017…</code> 같은 고유 주소(URI)를 붙여, 기사에서 원래 공시로 바로 거슬러 갈 수 있게 했습니다.</p>
+    <p class="easy">쉽게 말하면: 책마다 청구기호를 붙여 두면 어떤 목록에서든 그 책을 바로 찾아갈 수 있는 것</p>
+  </div>
+  <div class="daily"><div><b>당시</b>MySQL 관계형 DB, AWS 클라우드</div><div><b>다시 구현</b>설치 없이 도는 SQLite, 같은 두 갈래 구조</div></div>
+  <p class="limit">이 단계의 한계: 데이터는 정리됐지만 아직 사람이 읽을 문장이 아닙니다. → ④ 기사 작성</p>
+</section>
+
+<section class="step" id="step-4">
+  <h3 class="t">④ 숫자를 문장으로 — 로봇기자</h3><span class="chip">방법: 이벤트별 기사 틀(템플릿) + 계산</span>
+  <div class="talk" data-talk='[["doctor","explain","기사 제목에 「영업이익 39.7% 늘어」가 들어가려면 무엇을 계산해야 할까요?"],["haru","think","올해 숫자랑 작년 숫자를 비교하는 거죠? 그런데 왜 빼고 나서 또 나눠요?"],["doctor","calm","좋은 질문이에요. 여기서 한 번 멈춰도 괜찮아요. 아래 상자에서 같이 해 봐요."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>왜 이 계산을 쓰나</h3>
+      <p>「17억 늘었다」만으로는 큰지 작은지 알 수 없습니다. 원래 크기에 견줘야 의미가 생깁니다. 그래서 <b>늘어난 양을 원래 양으로 나눈 비율</b>, 증감률을 제목에 씁니다.</p>
+      <p>문장은 이벤트마다 정해 둔 틀에 숫자를 끼우고, 받침에 따라 「은/는」, 「이/가」를 골라 자연스럽게 만듭니다.</p>
+      <p class="easy">쉽게 말하면: 키가 5cm 컸다는 말도 아이에겐 크고 어른에겐 작은 것과 같은 이치</p></div>
+    <div class="box math"><h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>조수 하루</b>증감률 식에 절댓값 기호까지 있는데, 이건 왜 있어요?</div></div>
+      <span class="f">증감률(%) = (이번 값 − 지난 값) ÷ |지난 값| × 100</span>
+      <table><tr><th>조각</th><th>읽는 법과 뜻</th></tr>
+        <tr><td>이번 값 − 지난 값</td><td>늘어난(또는 줄어든) 양</td></tr>
+        <tr><td>| |</td><td>「절댓값」. 음수여도 크기만 본다. 작년이 적자여도 방향이 뒤집히지 않게</td></tr>
+        <tr><td>× 100</td><td>비율을 퍼센트로 바꾼다</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 한빛반도체(가상) 영업이익: 이번 6,120백만 원, 지난 4,380백만 원. (6,120 − 4,380) ÷ 4,380 = 1,740 ÷ 4,380 ≈ 0.397 → <b>39.7%</b> 늘었습니다.</p>
+      <p class="easy">학교 수학으로 보면: 비율과 백분율, 그리고 수직선 위 거리를 재는 절댓값</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>조수 하루</b>빼서 「얼마나」, 나눠서 「원래에 비해 얼마나」였군요.</div></div>
+    </div>
+  </div>
+  <p>마지막 문단은 시세 DB에서 공시 당일 주가와 거래량을 꺼내 「주가는 전날보다 7.68% 올랐다. 거래량은 최근 5거래일 평균의 4.7배였다」처럼 씁니다. 이 숫자는 업무에서 「시장이 이 소식을 얼마나 크게 받아들였나」를 뜻합니다.</p>
+  <p class="limit">이 단계의 한계: 기사가 있어도 다른 서비스가 가져갈 창구가 필요합니다. → ⑤ API 배포</p>
+</section>
+
+<section class="step" id="step-5">
+  <h3 class="t">⑤ API로 내보내기 — 인증키 한 개면 끝</h3><span class="chip">설정: 인증키(User Key) · JSON 응답</span>
+  <div class="talk" data-talk='[["doctor","explain","챗봇을 만드는 회사가 「오늘 새솔에너지 소식」을 묻는다면, 우리 API는 무엇을 돌려줘야 할까요?"],["jupanbot","cheer","기사 전문이요! 제목, 본문, 날짜까지 한 번에요!"],["fruitfly","think","그리고 아무나 못 쓰게 키 확인도. 키 없이 부르면 401로 돌려보내는지 아래에서 눌러 봐."]]'></div>
+  <p>당시 10월에 「User Key 테스트」와 사용자 시나리오별 이벤트 연결을 마쳤고, 11월에 API 서비스와 챗봇 연동 시험을 끝냈습니다. 다시 구현한 서버도 같은 순서로 인증키를 확인한 뒤 JSON을 돌려줍니다.</p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">직접 해 보기</p>
+  <h2>종목을 고르면 로봇기자가 기사를 씁니다</h2>
+  <p class="desc">이 화면은 서버가 만든 API 응답을 그대로 굳힌 사본(<code>api/v1/</code>)을 읽습니다. 직접 서버를 띄우면 같은 응답이 실시간으로 나옵니다.</p>
+  <div class="lab">
+    <div class="ctl"><label>종목 <select id="co"></select></label><span id="coinfo" style="color:var(--sub);font-size:14px"></span></div>
+    <div id="chart"></div>
+    <div class="out article" id="art" style="margin-top:12px">불러오는 중…</div>
+    <details><summary>이 화면이 부른 API와 응답 보기</summary><pre class="code" id="raw"></pre></details>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI 판단 코너</p>
+    <h2 style="margin-top:0">로봇기자의 첫 원고, 무엇이 이상할까요?</h2>
+    <p>다시 구현하던 중 실제로 이런 문장이 나왔습니다. 「순이익은 -9억원으로 전년 동기 9억원과 비교해 실적이 부진했다.」</p>
+    <div class="talk" data-talk='[["jupanbot","cheer","계산은 정확해요! -9억은 -9억이잖아요!"],["fruitfly","think","숫자는 맞는데 신문에 「순이익 -9억원」이라고 쓰는 사람은 없지. 뭐라고 써야 해?"],["doctor","explain","손실이 나면 「순손실 9억원」으로 써야 읽는 사람이 헷갈리지 않아요. 계산이 맞아도 표현이 맞는지 한 번 더 보는 습관, 그게 AI 결과를 판단하는 힘입니다."]]'></div>
+    <p>지금 서버는 「순손실 9억원을 냈다. 전년 동기(순이익 9억원)와 비교하면 실적이 부진했다.」로 씁니다. 위 실험에서 가람게임즈(가상)를 골라 확인해 보세요.</p>
+  </div>
+</section>
+
+<section class="blk" id="api">
+  <p class="kicker">API 명세</p>
+  <h2>엔드포인트</h2>
+  <p class="desc">모든 <code>/api/</code> 요청에는 헤더 <code>X-API-Key</code> 또는 쿼리 <code>crtfc_key</code>가 필요합니다(시연 키 <code>demo-key-2017</code>).</p>
+  <div class="scroll"><table class="tbl endpoints">
+    <tr><th>요청</th><th>돌려주는 것</th></tr>
+    <tr><td>GET /api/v1/companies</td><td>종목 목록(종목번호 crp_cd, 시장, 업종)</td></tr>
+    <tr><td>GET /api/v1/events</td><td>기사로 만드는 이벤트 다섯 가지</td></tr>
+    <tr><td>GET /api/v1/disclosures?crp_cd=&amp;date=</td><td>이벤트 공시(최신순)</td></tr>
+    <tr><td>GET /api/v1/prices/{crp_cd}?days=20</td><td>일봉 시세(시가·고가·저가·종가·거래량)</td></tr>
+    <tr><td>GET /api/v1/articles?crp_cd=&amp;date=</td><td>자동 작성 기사 목록</td></tr>
+    <tr><td>GET /api/v1/articles/{id}</td><td>기사 한 편(제목, 리드, 문단, 원 공시 주소)</td></tr>
+    <tr><td>GET /api/v1/search?q=</td><td>Search DB 제목 검색</td></tr>
+    <tr><td>GET /lod/{company|disclosure|article}/{key}</td><td>LOD 주소로 자원 바로 열기(키 불필요)</td></tr>
+  </table></div>
+  <details><summary>응답 예시</summary><pre class="code">{
+ "headline": "한빛반도체(가상), 2017년 3분기 영업이익 39.7% 늘어… 61억원",
+ "paragraphs": ["한빛반도체(가상)는 2017년 3분기 연결 기준 매출 412억원, …"],
+ "uri": ".../lod/article/A20171101000101",
+ "source": ".../lod/disclosure/20171101000101"
+}</pre></details>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">확인 퀴즈</p>
+  <h2>세 문제로 정리하기</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. 공시를 1초마다 전부 긁어 오지 않고 「정한 이벤트」만 가져온 가장 큰 이유는?</p>
+      <button>기사 수를 줄이려고</button><button>원천 서버가 접속을 막을 수 있어서</button><button>DB가 하나뿐이라서</button>
+      <p class="ex" hidden>원천 API가 간헐적으로 막히는 일이 실제로 있었고, 그래서 이벤트 기반으로 가져왔습니다.</p></div>
+    <div class="q" data-answer="2"><p>2. 매출이 335억에서 412억이 되었다면 증감률은 약 얼마일까요?</p>
+      <button>7.7%</button><button>18.7%</button><button>23.0%</button>
+      <p class="ex" hidden>(412 − 335) ÷ 335 = 77 ÷ 335 ≈ 0.230 → 23.0%입니다.</p></div>
+    <div class="q" data-answer="0"><p>3. Search DB에 넣는 것은?</p>
+      <button>회사·날짜·이벤트 종류 같은 메타데이터</button><button>기사 본문 전체</button><button>인증키 목록</button>
+      <p class="ex" hidden>찾기용 DB는 가볍게, 본문은 Main DB에 둡니다.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">당시 기록</p>
+  <h2>2017년 4월부터 11월까지</h2>
+  <p class="desc">최종 결과보고서에서 공개해도 되는 일정과 성과만 옮겼습니다. 담당자 정보, 사업비 집행 내역은 싣지 않습니다.</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>시기</th><th>한 일</th></tr>
+    <tr><td>4월</td><td>기능·프로세스 설계: 크롤링 → 분석 → 작성 → 게시 → 봇 프로시저 정의</td></tr>
+    <tr><td>5월</td><td>서비스 주요 기능 정의(검색 값·검색 범위), 크롤링 프로시저와 로컬·클라우드 DB 구축</td></tr>
+    <tr><td>6월</td><td>크롤링 대상 선정: 금융감독원 기업공시(DART), 거래소 공시(KIND). 파이썬 크롤러 작성</td></tr>
+    <tr><td>7월</td><td>성능 시험: 기업 실적 발표 이벤트에서 오류 없이 데이터를 뽑아 리포팅</td></tr>
+    <tr><td>8월</td><td>DB 설계: Search DB(메타데이터)·Main DB(세부 내용)로 나눔</td></tr>
+    <tr><td>9월</td><td>API 모듈 설계: 목업(Mocking)용 흐름 구성</td></tr>
+    <tr><td>10월</td><td>API 모듈 구축: 인증키 시험, 사용자 시나리오와 이벤트 연결</td></tr>
+    <tr><td>11월</td><td>API 서비스 개발 완료, 챗봇 연동 시험</td></tr>
+  </table></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="box"><b>성과</b><p>미디어 분야에서 첫 매출을 냈고, 같은 해 창업선도대학에 선정됐습니다. 연말에는 말레이시아 핀테크 로드 데모데이 발표 기업으로 뽑혔고, 이 기술은 「로봇저널리즘을 이용한 투자정보 큐레이션」 특허 출원으로 이어졌습니다.</p></div>
+    <div class="box"><b>배운 점 → 다시 구현에 반영</b><p>원천 API가 막히는 문제를 겪었기에, 다시 구현한 서버는 원천과 분리된 저장소에서 응답하고, 원천 연동(OpenDART)은 선택 모듈로 떼어 냈습니다.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">직접 실행</p>
+  <h2>내 컴퓨터에서 서버 띄우기</h2>
+  <p class="desc">파이썬 3.9 이상만 있으면 됩니다. 추가 설치는 없습니다.</p>
+<pre class="code">git clone https://github.com/adminmrobo/mrobo_legacy_01_kisa
+cd mrobo_legacy_01_kisa/KISA_API_2017
+python -m moneyrobo articles          # 예시 기사 출력
+python -m moneyrobo serve --port 8017 # API 서버
+curl -H "X-API-Key: demo-key-2017" "http://localhost:8017/api/v1/articles?crp_cd=900010"
+python -m unittest discover -s tests  # 시험</pre>
+  <details><summary>실제 공시로 바꾸려면 (몰라도 됩니다)</summary><pre class="code">DART_API_KEY=발급받은키 python -m moneyrobo dart --date 20171101</pre><p>OpenDART 인증키로 그날 공시 목록을 받아 같은 다섯 이벤트 규칙으로 고릅니다.</p></details>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">지식 색인</p>
+  <div class="kg"><span>#로봇저널리즘</span><span>#기업공시</span><span>#DART</span><span>#증감률</span><span>#무결성검사</span><span>#SearchDB</span><span>#MainDB</span><span>#링크드오픈데이터</span><span>#인증키</span><span>#핀테크API</span></div>
+</section>
+
+<div class="talk" data-talk='[["doctor","happy","공시 한 건이 기사 한 편이 되는 길, 끝까지 따라오셨어요. 다음은 2019년, 같은 기술을 암호화폐로 넓힌 이야기입니다."],["jupanbot","cheer","선배 로봇기자가 코인 기사도 썼다고요? 보러 가요!"]]'></div>
+<p><a href="../KISA_API_2019/">→ 2019 · 암호화폐 Token 데이터 API</a></p>
+</main>
+
+<footer><div class="wrap">글 · 안상선 (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · (주)M-Robo<br>
+2017년 KISA 핀테크 API 개발지원사업 결과물을 당시 소스코드를 바탕으로 다시 구현했습니다. 기업명에 (가상)이 붙은 데이터는 모두 예시이며 투자 권유가 아닙니다.</div></footer>
+
+<script>
+(function(){
+  var co=document.getElementById('co'),art=document.getElementById('art'),raw=document.getElementById('raw'),chart=document.getElementById('chart'),info=document.getElementById('coinfo');
+  var EV={EARNINGS:'실적',SUPPLY_CONTRACT:'계약',BUYBACK:'자사주',RIGHTS_OFFERING:'증자',MAJOR_HOLDER:'최대주주'};
+  Lab.getJSON('api/v1/companies.json').then(function(d){
+    d.items.forEach(function(c){var o=document.createElement('option');o.value=c.crp_cd;o.textContent=c.name+' ('+c.crp_cd+')';o.dataset.info=c.market+' · '+c.sector;co.appendChild(o);});
+    var want=(location.hash.match(/crp=(\d{6})/)||[])[1];if(want)co.value=want;
+    co.addEventListener('change',show);show();
+  }).catch(function(e){art.textContent='데이터를 읽지 못했습니다: '+e.message;});
+  function show(){
+    var cd=co.value;info.textContent=co.selectedOptions[0].dataset.info;
+    Promise.all([Lab.getJSON('api/v1/prices/'+cd+'.json'),Lab.getJSON('api/v1/articles/by_company/'+cd+'.json')]).then(function(r){
+      var p=r[0].items,a=r[1].items;
+      chart.innerHTML=Lab.lineChart(p.map(function(x){return {x:x.date,y:x.close};}),{label:'종가 그래프',marks:a.map(function(x){return {x:x.date,label:EV[x.event]};})});
+      art.textContent='';
+      a.forEach(function(x){var h=Lab.el('h4','',x.headline);art.appendChild(h);x.paragraphs.forEach(function(t){art.appendChild(Lab.el('p','',t));});
+        art.appendChild(Lab.el('small','',x.byline+' · '+x.date+' · '+x.notice));art.appendChild(Lab.el('hr'));});
+      raw.textContent='GET /api/v1/articles?crp_cd='+cd+'\nX-API-Key: demo-key-2017\n\n'+JSON.stringify({items:a.map(function(x){return {id:x.id,date:x.date,event:x.event,headline:x.headline,uri:x.uri,source:x.source};})},null,1);
+    }).catch(function(e){art.textContent='데이터를 읽지 못했습니다: '+e.message;});
+  }
+})();
+</script>
+</body>
+</html>

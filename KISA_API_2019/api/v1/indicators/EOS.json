@@ -1,0 +1,16 @@
+{
+ "concentration": {
+  "coin": "EOS",
+  "addresses": 500,
+  "hhi": 696.6,
+  "top10_share_pct": 62.96,
+  "gini": 0.8015,
+  "level": "낮음"
+ },
+ "volatility": {
+  "coin": "EOS",
+  "window_hours": 24,
+  "hourly_pct": 1.523,
+  "annualized_pct": 142.6
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "concentration": {
+  "coin": "BTC",
+  "addresses": 500,
+  "hhi": 128.8,
+  "top10_share_pct": 27.2,
+  "gini": 0.5181,
+  "level": "낮음"
+ },
+ "volatility": {
+  "coin": "BTC",
+  "window_hours": 24,
+  "hourly_pct": 0.8,
+  "annualized_pct": 74.8
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "concentration": {
+  "coin": "XRP",
+  "addresses": 500,
+  "hhi": 1590.4,
+  "top10_share_pct": 61.16,
+  "gini": 0.8439,
+  "level": "보통"
+ },
+ "volatility": {
+  "coin": "XRP",
+  "window_hours": 24,
+  "hourly_pct": 1.104,
+  "annualized_pct": 103.3
+ }
+}

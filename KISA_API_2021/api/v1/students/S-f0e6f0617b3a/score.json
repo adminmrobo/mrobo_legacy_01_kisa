@@ -1,0 +1,23 @@
+{
+ "score": 724,
+ "grade": "C",
+ "rate_discount_pp": 0.5,
+ "contrib": {
+  "attendance": 141.7,
+  "punctuality": 60.8,
+  "work": 131.5,
+  "wage_match": 60.0,
+  "tenure": 30.0
+ },
+ "features": {
+  "attendance": 0.7872,
+  "punctuality": 0.6757,
+  "work": 0.7308,
+  "wage_match": 0.6667,
+  "tenure": 0.5
+ },
+ "notice": "교육용 예시 모형입니다. 실제 신용평가나 대출 심사 결과가 아닙니다.",
+ "sid": "S-f0e6f0617b3a",
+ "alias": "들쭉날쭉 학생",
+ "ledger_head": "49ed996d05df8d32fb64c288b25fd3c6b3c4bf8e8b631f96a67ebbcedb0d7eff"
+}

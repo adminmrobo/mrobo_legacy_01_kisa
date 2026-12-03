@@ -1,0 +1,34 @@
+{
+ "items": [
+  {
+   "crp_cd": "900010",
+   "name": "한빛반도체(가상)",
+   "market": "KOSDAQ",
+   "sector": "반도체 장비"
+  },
+  {
+   "crp_cd": "900020",
+   "name": "누리바이오(가상)",
+   "market": "KOSDAQ",
+   "sector": "바이오"
+  },
+  {
+   "crp_cd": "900030",
+   "name": "다온식품(가상)",
+   "market": "KOSPI",
+   "sector": "음식료"
+  },
+  {
+   "crp_cd": "900040",
+   "name": "새솔에너지(가상)",
+   "market": "KOSDAQ",
+   "sector": "2차전지 소재"
+  },
+  {
+   "crp_cd": "900050",
+   "name": "가람게임즈(가상)",
+   "market": "KOSDAQ",
+   "sector": "게임"
+  }
+ ]
+}

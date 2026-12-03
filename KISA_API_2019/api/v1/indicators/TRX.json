@@ -1,0 +1,16 @@
+{
+ "concentration": {
+  "coin": "TRX",
+  "addresses": 500,
+  "hhi": 1523.9,
+  "top10_share_pct": 67.74,
+  "gini": 0.862,
+  "level": "보통"
+ },
+ "volatility": {
+  "coin": "TRX",
+  "window_hours": 24,
+  "hourly_pct": 1.528,
+  "annualized_pct": 143.0
+ }
+}

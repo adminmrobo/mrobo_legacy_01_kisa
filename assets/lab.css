@@ -1,0 +1,112 @@
+/* KISA 핀테크 API 연구실 — 공통 모양 (흰 배경 · 연구실 식구) */
+:root{
+  --ink:#1d2433;--sub:#566078;--line:#e3e7ef;--bg:#ffffff;--soft:#f6f8fb;
+  --c:#2f5f9e;--c2:#e9f0fa;--ok:#1f8a4c;--bad:#c0392b;--warn:#a07d12;
+  --r:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--c)}
+img{max-width:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;gap:12px;align-items:center;min-height:52px;flex-wrap:wrap}
+header.top b{font-size:15px}
+header.top nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+header.top nav a{font-size:13px;padding:4px 9px;border-radius:999px;text-decoration:none;color:var(--sub)}
+header.top nav a:hover{background:var(--c2);color:var(--c)}
+.hero{padding:56px 0 28px;background:linear-gradient(180deg,var(--c2),#fff)}
+.hero .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--c);background:#fff;border:1px solid var(--c);border-radius:999px;padding:2px 12px}
+.hero h1{font-size:clamp(26px,5vw,40px);line-height:1.3;margin:14px 0 10px}
+.hero p.lead{font-size:18px;color:var(--sub);max-width:760px;margin:0}
+.hero .crewrow{display:flex;gap:10px;margin-top:22px;align-items:flex-end;flex-wrap:wrap}
+.hero .crewrow img{width:76px;height:76px;object-fit:contain}
+.note-origin{margin-top:18px;font-size:14px;color:var(--sub);background:#fff;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;max-width:760px}
+section.blk{padding:64px 0 8px;scroll-margin-top:60px}
+section.blk>h2,.blk h2{font-size:clamp(21px,3.4vw,27px);margin:0 0 6px}
+.blk .kicker{font-size:13px;font-weight:700;color:var(--c);letter-spacing:.04em}
+.blk p.desc{color:var(--sub);margin:4px 0 18px}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.three{border:2px solid var(--c);background:#fff}
+.three ol{margin:6px 0 0;padding-left:22px}
+.three ol li{margin:4px 0}
+details{margin-top:10px}
+details summary{cursor:pointer;color:var(--c);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+.crew{display:flex;gap:12px;align-items:flex-start}
+.crew img{width:64px;height:64px;object-fit:contain;flex:none}
+.crew b{display:block}
+.crew span{font-size:14px;color:var(--sub)}
+/* 대화 */
+.talk{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say img{width:52px;height:52px;object-fit:contain;flex:none;background:#fff;border:1px solid var(--line);border-radius:12px}
+.say .bub{background:#fff;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 14px;max-width:720px}
+.say .bub b{font-size:13px;color:var(--c);display:block;line-height:1.4}
+/* 왜 · 조수 수식 상자 */
+.why{border-left:5px solid var(--c);background:#fff}
+.why h3,.math h3{margin:0 0 8px;font-size:17px}
+.math{border-left:5px solid #a33d6b;background:#fff}
+.math table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+.math td,.math th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.math .f{font-family:var(--mono);background:var(--soft);border-radius:8px;padding:8px 12px;display:block;margin:8px 0;overflow-x:auto}
+.easy{font-size:14px;color:var(--sub);background:var(--c2);border-radius:8px;padding:6px 12px;margin-top:8px}
+.daily{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media (max-width:860px){.daily{grid-template-columns:1fr}}
+.daily div{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:15px}
+.daily b{display:block;font-size:13px;color:var(--sub)}
+.step{margin-top:88px;scroll-margin-top:60px}
+@media (max-width:860px){.step{margin-top:64px}}
+.step h3.t{font-size:21px;margin:0}
+.step .chip{display:inline-block;font-size:12px;background:var(--c2);color:var(--c);border-radius:999px;padding:1px 10px;margin:6px 0 10px}
+.limit{font-size:15px;color:var(--sub);border-top:1px dashed var(--line);margin-top:14px;padding-top:10px}
+/* 흐름도 */
+.flow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.flow a{flex:1 1 150px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}
+.flow a b{display:block;color:var(--c);font-size:13px}
+.flow a:hover{border-color:var(--c)}
+/* 실험 패널 */
+.lab{border:2px solid var(--c);border-radius:var(--r);padding:18px;background:#fff}
+.lab .ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.lab select,.lab input,.lab button{font:inherit;font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.lab button{background:var(--c);color:#fff;border-color:var(--c);cursor:pointer}
+.lab button.ghost{background:#fff;color:var(--c)}
+.lab input[type=range]{padding:0;width:160px}
+.out{background:var(--soft);border-radius:10px;padding:14px;min-height:60px}
+.article h4{margin:0 0 8px;font-size:19px;line-height:1.45}
+.article p{margin:6px 0}
+.article small{color:var(--sub)}
+pre.code{font-family:var(--mono);font-size:13px;line-height:1.55;background:#10172a;color:#e6ecff;border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre;margin:8px 0}
+.tbl{border-collapse:collapse;width:100%;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.tbl th{background:var(--soft)}
+.scroll{overflow-x:auto}
+.good{color:var(--ok);font-weight:700}.badc{color:var(--bad);font-weight:700}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
+.pill.ok{background:#e4f5ea;color:var(--ok)}.pill.no{background:#fbe6e3;color:var(--bad)}
+.bar{height:12px;background:var(--c2);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c)}
+svg.chart{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
+/* AI 판단 코너 · 퀴즈 */
+.aicheck{border:2px dashed var(--warn);background:#fffaf0}
+.quiz .q{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.quiz button{font:inherit;font-size:14px;margin:4px 6px 0 0;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.quiz button.right{background:#e4f5ea;border-color:var(--ok)}
+.quiz button.wrong{background:#fbe6e3;border-color:var(--bad)}
+.quiz .ex{font-size:14px;color:var(--sub);margin-top:6px}
+.kg{display:flex;flex-wrap:wrap;gap:6px}
+.kg span{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.endpoints td:first-child{font-family:var(--mono);font-size:13px;white-space:nowrap}
+footer{margin-top:80px;padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+.tg{background:#e8f1f9;border-radius:14px;padding:14px;max-width:560px}
+.tg .msg{background:#fff;border-radius:4px 14px 14px 14px;padding:10px 14px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.tg .msg b{display:block;margin-bottom:6px}
+.tg .msg small{display:block;color:var(--sub);margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:860px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:18px;text-decoration:none;color:var(--ink);background:#fff;display:block}
+.card:hover{border-color:var(--c)}
+.card .yr{font-weight:800;color:var(--c)}
