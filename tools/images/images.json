@@ -1,0 +1,145 @@
+{
+ "model": "gpt-image-2.6-sunburst",
+ "quality": "high",
+ "style": "Hand-drawn at 1600px+ width: fine, dense 16-bit pixel art with small pixels; faces, hands and props drawn in fine detail. Bright, clean lab-explainer mood on a light background. Keep the four lab characters exactly as in the reference images: the Doctor (black hair with a white streak, glasses, white lab coat, black vest and tie), Assistant Haru (pink hair with navy streaks in two buns, lavender hoodie under a lab coat), Jupanbot (beige CRT-monitor robot with a green smiling face, holding an abacus, on tank treads), Fruit-fly researcher (fruit fly with a blue helmet, big red eyes, tiny lab coat). No readable text, letters, numbers, logos, brand marks, real company names, real people, phone numbers or emails anywhere in the image. Do not draw large chunky square blocks or an upscaled low-res grid.",
+ "refs": [
+  "refs/doctor_E13.webp",
+  "refs/haru_E13.webp",
+  "refs/jupanbot_E13.webp",
+  "refs/fruitfly_E13.webp"
+ ],
+ "spec": {
+  "cover": {
+   "api_size": "1536x864",
+   "final": [
+    1600,
+    900
+   ],
+   "max_kb": 220
+  },
+  "scene": {
+   "api_size": "1536x1024",
+   "final": [
+    1200,
+    800
+   ],
+   "max_kb": 180
+  }
+ },
+ "items": [
+  {
+   "id": "root-cover",
+   "path": "img/cover.webp",
+   "kind": "cover",
+   "prompt": "The four lab characters stand in front of three glowing doors in a bright research lab, each door hinting at one project: a newsroom with stock charts (2017), a coin-shaped data tower with a chat-bubble bot (2019), and a university campus with a chain of linked glass blocks (2021). Welcoming, wide composition with open sky space at top-left."
+  },
+  {
+   "id": "2017-cover",
+   "path": "KISA_API_2017/img/cover.webp",
+   "kind": "cover",
+   "prompt": "A cozy robot newsroom: Jupanbot types at a retro terminal while paper news sheets fly out of a printer; a big wall screen shows a rising candlestick stock chart and stacks of official filing folders. The Doctor points at the screen, Haru holds a coffee and a notebook, the Fruit-fly researcher inspects a sheet with a magnifier."
+  },
+  {
+   "id": "2017-s1",
+   "path": "KISA_API_2017/img/sc_step1.webp",
+   "kind": "scene",
+   "prompt": "Monitoring and crawling: a radar-like monitor pings when a new filing envelope arrives from a stylized government data building; Jupanbot eagerly holds a giant net trying to catch every envelope, the Fruit-fly researcher raises a hand to stop him, showing a gate that only opens for marked envelopes."
+  },
+  {
+   "id": "2017-s2",
+   "path": "KISA_API_2017/img/sc_step2.webp",
+   "kind": "scene",
+   "prompt": "Event sorting and integrity check: a conveyor belt carries envelopes into five labeled-by-icon bins (trophy for earnings, handshake for contract, shield for buyback, plus-sign stack for new shares, crown for major holder); Haru checks a candlestick card with a ruler, one crooked candle card is flagged red and set aside."
+  },
+  {
+   "id": "2017-s3",
+   "path": "KISA_API_2017/img/sc_step3.webp",
+   "kind": "scene",
+   "prompt": "Two databases like a library: on the left a small card-catalog cabinet (search index), on the right tall shelves of thick binders (main contents); glowing string threads connect a card to its binder like linked addresses. The Doctor explains with a pointer, Haru pulls out a catalog card."
+  },
+  {
+   "id": "2017-s4",
+   "path": "KISA_API_2017/img/sc_step4.webp",
+   "kind": "scene",
+   "prompt": "Robot journalist writing: Jupanbot at a desk fills a newspaper template, gears turning numbers into sentence ribbons; a chalkboard shows a simple bar comparing last year's small bar and this year's taller bar with an arrow. Haru looks surprised and understanding, the Doctor smiles."
+  },
+  {
+   "id": "2017-s5",
+   "path": "KISA_API_2017/img/sc_step5.webp",
+   "kind": "scene",
+   "prompt": "API delivery window: a service counter with a key-shaped slot; a friendly chat-bot app and a mobile phone receive neatly packed article parcels through the window, while a parcel without a key is politely turned away by the Fruit-fly researcher wearing a guard cap."
+  },
+  {
+   "id": "2019-cover",
+   "path": "KISA_API_2019/img/cover.webp",
+   "kind": "cover",
+   "prompt": "Night-time crypto data lab: a tall tower of glowing coin-shaped data disks, a large wall of hourly line charts, and a messenger-style paper airplane bot sending news every hour under a clock. The Fruit-fly researcher examines a coin with a magnifier, Jupanbot cheers, Haru takes notes, the Doctor watches the clock."
+  },
+  {
+   "id": "2019-s1",
+   "path": "KISA_API_2019/img/sc_step1.webp",
+   "kind": "scene",
+   "prompt": "Data source validation: two wall clocks side by side showing slightly different times, each connected to a pipe of coin data from two different market buildings; the Fruit-fly researcher compares them with a magnifier while Jupanbot offers a free box of messy data that the Doctor gently declines."
+  },
+  {
+   "id": "2019-s2",
+   "path": "KISA_API_2019/img/sc_step2.webp",
+   "kind": "scene",
+   "prompt": "Resampling hourly data: a row of 24 small hourglass jars being poured into one big daily jar; Haru stacks four hourly candlestick blocks into one bigger candle, keeping the first and last pieces highlighted; the Doctor guides her."
+  },
+  {
+   "id": "2019-s3",
+   "path": "KISA_API_2019/img/sc_step3.webp",
+   "kind": "scene",
+   "prompt": "Volatility: a wobbly ocean wave chart on a big screen next to a calm lake chart; Haru measures the wave height spread with a tape measure, Jupanbot holds a seismograph-like device, the Doctor explains."
+  },
+  {
+   "id": "2019-s4",
+   "path": "KISA_API_2019/img/sc_step4.webp",
+   "kind": "scene",
+   "prompt": "Holding concentration: a giant pie made of coins where one slice is huge and many slices are tiny; a magnifying glass over the big slice makes it look even bigger (squared emphasis). The Fruit-fly researcher points out that the big slice is actually a crowded exchange vault full of tiny people silhouettes."
+  },
+  {
+   "id": "2019-s5",
+   "path": "KISA_API_2019/img/sc_step5.webp",
+   "kind": "scene",
+   "prompt": "Hourly news bot: a wall clock striking the hour while Jupanbot launches a paper-airplane message toward a crowd of small smartphones; a stack of 24 airplanes waits in a tray labeled only with clock icons; the Fruit-fly researcher holds a safety switch."
+  },
+  {
+   "id": "2021-cover",
+   "path": "KISA_API_2021/img/cover.webp",
+   "kind": "cover",
+   "prompt": "Sunny university campus at a lab window: a student silhouette with a backpack walks past a classroom attendance beacon and a part-time cafe; above them a chain of transparent glass blocks links together like a bracelet, each block containing a tiny calendar check mark. The Doctor and Haru discuss a tablet showing a growing score bar."
+  },
+  {
+   "id": "2021-s1",
+   "path": "KISA_API_2021/img/sc_step1.webp",
+   "kind": "scene",
+   "prompt": "Pseudonymization: a student ID card passes through a little salt-shaker machine and comes out as an anonymous locker-number tag; the Fruit-fly researcher stamps the tag, Jupanbot tries to post the original ID card on a board and the Doctor stops him."
+  },
+  {
+   "id": "2021-s2",
+   "path": "KISA_API_2021/img/sc_step2.webp",
+   "kind": "scene",
+   "prompt": "Cross-check with bank data: a timecard and a bank passbook placed side by side on a balance scale; one month's pages match with a green check glow, another month mismatches with a red glow; Haru compares them with a ruler."
+  },
+  {
+   "id": "2021-s3",
+   "path": "KISA_API_2021/img/sc_step3.webp",
+   "kind": "scene",
+   "prompt": "Hash chain ledger: a row of glass blocks linked by glowing fingerprint-shaped seals; the Fruit-fly researcher tweaks one block and the seals of all following blocks crack and turn red, while the earlier blocks stay green. Jupanbot holds a tiny padlock looking confused."
+  },
+  {
+   "id": "2021-s4",
+   "path": "KISA_API_2021/img/sc_step4.webp",
+   "kind": "scene",
+   "prompt": "Weighted score: a big balance-like weighing machine with five weights of different sizes (attendance bell, clock, work apron, coin envelope, calendar) feeding into a gauge; Haru slides a weight, the Doctor watches the gauge needle move."
+  },
+  {
+   "id": "2021-s5",
+   "path": "KISA_API_2021/img/sc_step5.webp",
+   "kind": "scene",
+   "prompt": "Web report: a large one-page report on an easel with bar charts and a green verified seal, shown to a friendly bank clerk silhouette; the Fruit-fly researcher holds a broken-chain sign beside a closed report to show that tampered records produce no score."
+  }
+ ]
+}
