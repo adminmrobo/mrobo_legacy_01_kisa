@@ -27,7 +27,7 @@
   <h1>IT's Me 신용 분석 API<br>성실함도 신용이 될 수 있을까</h1>
   <p class="lead">금융거래 기록이 얇은 대학생·사회초년생을 위해, 출결과 아르바이트 근태로 성실도를 보여 주고 그 기록을 분산원장(블록체인 장부)으로 위·변조에서 지키는 서비스입니다.</p>
   <div class="crewrow"><img data-crew="doctor:explain" alt="박사"><img data-crew="haru:cheer" alt="조수 하루"><img data-crew="jupanbot:think" alt="주판봇"><img data-crew="fruitfly:explain" alt="초파리 연구원"></div>
-  <figure class="cover"><img src="img/cover.webp" alt="대학 캠퍼스 위로 이어진 유리 블록 장부" onerror="this.parentNode.remove()"></figure>
+  <figure class="cover"><img src="img/cover.webp" alt="캠퍼스가 보이는 연구실에 모인 연구실 식구 아홉 — 태블릿 점수를 보는 박사와 하루, 깃발을 든 모아" onerror="this.parentNode.remove()"></figure>
   <p class="note-origin">이 서비스는 2021년 한국인터넷진흥원(KISA) 핀테크 개발 지원사업 과제 「분산원장을 활용한 대학생 생활데이터를 이용한 신용 분석 서비스 : IT's Me」를, <b>당시 만들어진 소스코드를 바탕으로 지금 다시 구현한 것</b>입니다. 학생 세 명과 모든 기록은 가상 예시이며, 점수는 교육용 예시 모형입니다.</p>
 </div></div>
 
@@ -73,7 +73,7 @@
 
 <section class="step" id="step-1">
   <h3 class="t">① 생활데이터 모으기 — 이름 대신 가명으로</h3><span class="chip">방법: 비콘 전자출결 · 출퇴근 기록기 · 가명 처리</span>
-  <figure class="scene"><img src="img/sc_step1.webp" alt="학생증을 가명 꼬리표로 바꾸는 장치" onerror="this.parentNode.remove()"></figure>
+  <figure class="scene"><img src="img/sc_step1.webp" alt="학생증을 가명 번호표로 바꾸는 장치 — 시아가 기계를 돌리고 모아가 번호표 쟁반을 든다" onerror="this.parentNode.remove()"></figure>
   <div class="talk" data-talk='[["doctor","explain","요즘 대학 출결은 블루투스·비콘으로 자동 기록되고, 알바 출퇴근도 기계가 찍어요. 이미 쌓이는 데이터죠."],["jupanbot","cheer","그럼 학번이랑 이름 그대로 장부에 올리면 되겠네요!"],["fruitfly","think","한 번 적으면 못 지우는 장부에 학번을? 그건 위험해. 기관만 아는 비밀 값을 섞어 해시로 바꿔야지."]]'></div>
   <div class="box why"><h3>왜 가명으로 바꾸나</h3>
     <p>분산원장은 한 번 적으면 지우기 어렵습니다. 그래서 학번 같은 원래 식별자는 넣지 않고, 기관만 아는 비밀 값(소금)을 섞어 만든 해시 앞 12자리 <code>S-12d7b20fc908</code> 같은 가명만 씁니다. 같은 학생은 늘 같은 가명이 되지만, 가명에서 학번을 거꾸로 알아낼 수는 없습니다.</p>
@@ -84,7 +84,7 @@
 
 <section class="step" id="step-2">
   <h3 class="t">② 오픈뱅킹으로 교차 확인</h3><span class="chip">방법: 근무시간 × 시급 ≈ 실제 입금액</span>
-  <figure class="scene"><img src="img/sc_step2.webp" alt="근무 기록과 통장을 저울에 올려 비교하는 하루" onerror="this.parentNode.remove()"></figure>
+  <figure class="scene"><img src="img/sc_step2.webp" alt="근무 기록과 통장을 저울에 올려 비교하는 하루와 박사, 통장을 든 시아와 근태 카드를 든 모아" onerror="this.parentNode.remove()"></figure>
   <div class="talk" data-talk='[["doctor","explain","사장님이 「이 학생 한 달에 60시간 일했어요」라고 올렸어요. 이걸 다른 쪽에서 확인할 방법이 있을까요?"],["haru","think","월급 통장이요! 60시간 일했으면 그만큼 돈이 들어왔겠죠."],["doctor","happy","바로 그거예요. 당시 은행 오픈API로 실제 지급 이력을 조회해 근태와 맞춰 봤어요."]]'></div>
   <div class="grid2">
     <div class="box why"><h3>왜 맞춰 보나</h3>
@@ -106,7 +106,7 @@
 
 <section class="step" id="step-3">
   <h3 class="t">③ 분산원장 — 고치면 티가 나는 장부</h3><span class="chip">설정: 해시 체인 + 기관 서명</span>
-  <figure class="scene"><img src="img/sc_step3.webp" alt="한 블록을 고치자 뒤 블록 봉인이 붉게 깨지는 해시 체인" onerror="this.parentNode.remove()"></figure>
+  <figure class="scene"><img src="img/sc_step3.webp" alt="초파리 연구원이 한 블록을 고치자 뒤 블록 봉인이 붉게 깨지는 해시 체인과 놀라는 모아" onerror="this.parentNode.remove()"></figure>
   <div class="talk" data-talk='[["doctor","explain","결석 한 번을 출석으로 몰래 바꾸고 싶은 유혹, 있을 수 있죠. 장부가 그걸 어떻게 막을까요?"],["jupanbot","cheer","비밀번호를 걸면 되죠!"],["fruitfly","explain","비밀번호를 아는 사람이 고치면 끝이잖아. 블록마다 앞 블록의 지문을 품게 하면, 한 칸만 고쳐도 뒤가 줄줄이 어긋나. 아래에서 직접 고쳐 봐."]]'></div>
   <div class="box why"><h3>왜 이 구조를 쓰나</h3>
     <p>① 기록 하나가 블록 하나입니다. ② 블록의 지문(해시)은 내용과 「앞 블록의 지문」을 함께 넣어 계산합니다. ③ 그래서 중간 블록 내용을 바꾸면 그 블록 지문이 바뀌고, 다음 블록이 품고 있던 지문과 맞지 않게 됩니다. 기록을 올린 기관(대학·사업장)의 서명도 함께 남깁니다.</p>
@@ -118,7 +118,7 @@
 
 <section class="step" id="step-4">
   <h3 class="t">④ 성실도 점수 — 다섯 항목을 저울에</h3><span class="chip">방법: 가중합(항목마다 무게를 달리해 더하기)</span>
-  <figure class="scene"><img src="img/sc_step4.webp" alt="다섯 추를 단 성실도 저울과 점수 게이지" onerror="this.parentNode.remove()"></figure>
+  <figure class="scene"><img src="img/sc_step4.webp" alt="다섯 추를 단 성실도 저울과 점수 게이지 — 모아가 추를 올리고 시아와 박사가 바늘을 본다" onerror="this.parentNode.remove()"></figure>
   <div class="talk" data-talk='[["doctor","explain","출석률, 정시 출석, 근무 이행률, 급여 일치율, 기록 기간. 다섯 가지를 어떻게 한 점수로 만들까요?"],["haru","think","다 더해서 5로 나누면 안 돼요?"],["doctor","calm","그러면 「지각 몇 번」과 「아예 안 나간 근무」가 같은 무게가 돼요. 중요한 항목에 더 큰 무게를 주는 게 가중합이에요. 여기서는 단순하게 정한 예시 무게입니다."]]'></div>
   <div class="grid2">
     <div class="box why"><h3>왜 가중합을 쓰나</h3>
@@ -142,7 +142,7 @@
 
 <section class="step" id="step-5">
   <h3 class="t">⑤ 웹 보고서 — 점수의 이유까지</h3><span class="chip">방법: 항목별 기여 점수 + 원장 검증 결과</span>
-  <figure class="scene"><img src="img/sc_step5.webp" alt="검증 도장이 찍힌 웹 보고서" onerror="this.parentNode.remove()"></figure>
+  <figure class="scene"><img src="img/sc_step5.webp" alt="검증 도장이 찍힌 웹 보고서를 은행 직원에게 설명하는 시아와 박사, 서류철을 건네는 모아" onerror="this.parentNode.remove()"></figure>
   <div class="talk" data-talk='[["doctor","explain","당시 서비스 형태는 「웹 기반 보고서」였어요. 점수와 함께 항목별로 몇 점씩 보탰는지, 장부 검증을 통과했는지를 한 장에 담습니다."],["fruitfly","think","장부가 깨졌으면 아예 점수를 안 내게 했어. 고친 흔적이 있는 기록으로 점수를 내면 안 되니까."]]'></div>
   <p>API는 학생 가명 ID로 기록·교차 확인·점수·보고서를 돌려주고, 기록을 올리는 일은 대학(출결)과 사업장(근태)만 할 수 있게 기관 키를 따로 확인합니다.</p>
 </section>
