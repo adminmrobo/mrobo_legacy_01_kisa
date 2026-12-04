@@ -8,7 +8,7 @@
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <meta property="og:title" content="암호화폐 Token 데이터 API (2019)">
 <meta property="og:description" content="시간 단위 코인 시세 API, 보유 집중도·변동성 지표, 텔레그램 뉴스봇">
-<meta property="og:image" content="https://adminmrobo.github.io/ahnboat_lab_cover_status/thumbs/chars/hero/fruitfly.webp">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_01_kisa/KISA_API_2019/img/cover.webp">
 <link rel="stylesheet" href="../assets/lab.css">
 <script src="../assets/lab.js"></script>
 <style>:root{--c:#7a4bb0;--c2:#f1eafa}</style>
@@ -22,6 +22,7 @@
   <h1>암호화폐 Token 데이터 API<br>코인 시세를 뉴스로, 한 시간에 한 번</h1>
   <p class="lead">언론·미디어가 암호화폐 기사를 빠르게 쓸 수 있도록 시세·거래 데이터와 지표를 주고, 그 데이터로 시황 기사를 만들어 텔레그램으로 보내는 서비스입니다.</p>
   <div class="crewrow"><img data-crew="doctor:explain" alt="박사"><img data-crew="haru:think" alt="조수 하루"><img data-crew="jupanbot:cheer" alt="주판봇"><img data-crew="fruitfly:explain" alt="초파리 연구원"></div>
+  <figure class="cover"><img src="img/cover.webp" alt="밤의 코인 데이터 탑 앞에 모인 연구실 식구 아홉과 매시 뉴스 종이비행기" onerror="this.parentNode.remove()"></figure>
   <p class="note-origin">이 서비스는 2019년 한국인터넷진흥원(KISA) 핀테크 API 개발지원사업 과제 「암호화폐 뉴스데이터 분석을 위한 Token 데이터 API 개발」을, <b>당시 만들어진 소스코드를 바탕으로 지금 다시 구현한 것</b>입니다. 화면의 시세는 실제 거래 기록이 아닌 시뮬레이션 예시 값입니다.</p>
 </div></div>
 
@@ -67,6 +68,7 @@
 
 <section class="step" id="step-1">
   <h3 class="t">① 데이터 소스 검증 — 숫자를 믿기 전에</h3><span class="chip">방법: 국외·국내 두 원천을 맞대어 보기</span>
+  <figure class="scene"><img src="img/sc_step1.webp" alt="시각이 조금 다른 두 시계를 비교하며 데이터 출처를 검증하는 초파리 연구원과 박사, 기록하는 시아" onerror="this.parentNode.remove()"></figure>
   <div class="talk" data-talk='[["doctor","explain","같은 비트코인이라도 거래소마다 값이 조금씩 달라요. 어떤 숫자를 기사에 써야 할까요?"],["jupanbot","cheer","무료로 받을 수 있는 거 아무거나요! 다 비슷하잖아요."],["fruitfly","think","당시에 무료로 받은 데이터에 오류가 많아서 시행착오가 컸다던데. 결국 유료 데이터를 샀다고."]]'></div>
   <div class="box why"><h3>왜 이렇게 하나</h3>
     <p>① 국외 시세(코인마켓캡)와 ② 국내 시세(업비트)를 함께 받아 ③ 서로 크게 어긋나는 시간을 골라냈습니다. 기사의 숫자가 틀리면 신뢰가 바로 무너지기 때문입니다.</p>
@@ -78,6 +80,7 @@
 
 <section class="step" id="step-2">
   <h3 class="t">② 시간 단위 시세와 주기 바꾸기</h3><span class="chip">설정: 1시간 · 4시간 · 1일</span>
+  <figure class="scene"><img src="img/sc_step2.webp" alt="1시간 모래병을 하루치 큰 병으로 묶는 장면 — 모아가 시세 블록을 쌓고 시아와 박사가 첫 조각과 끝 조각을 가리킨다" onerror="this.parentNode.remove()"></figure>
   <div class="talk" data-talk='[["doctor","explain","기자는 1시간 단위, 분석가는 하루 단위를 원해요. 1시간 데이터 24개로 하루치 한 줄을 어떻게 만들까요?"],["haru","think","전부 더해서 24로 나누면 되나요?"],["fruitfly","explain","평균을 내면 그날 시작값도, 마지막 값도 사라져. 칸마다 규칙이 달라."]]'></div>
   <div class="grid2">
     <div class="box why"><h3>왜 칸마다 규칙이 다른가</h3>
@@ -100,6 +103,7 @@
 
 <section class="step" id="step-3">
   <h3 class="t">③ 변동성 — 얼마나 출렁였나</h3><span class="chip">방법: 시간별 수익률의 표준편차</span>
+  <figure class="scene"><img src="img/sc_step3.webp" alt="출렁이는 파도 수조의 폭을 재는 하루와 기록하는 모아, 시계를 든 시아" onerror="this.parentNode.remove()"></figure>
   <div class="talk" data-talk='[["doctor","explain","가격이 오르내린 폭이 크면 위험하다고 하죠. 그 「폭」을 숫자 하나로 만들어 볼까요?"],["jupanbot","cheer","최고가에서 최저가를 빼면 끝이에요!"],["doctor","calm","그건 딱 두 순간만 보는 거예요. 매시간 얼마나 흔들렸는지를 전부 반영하려고 표준편차를 씁니다. 당시 이 방법으로 변동성 측정 특허도 냈어요."]]'></div>
   <div class="grid2">
     <div class="box why"><h3>왜 이 방법을 쓰나</h3>
@@ -123,6 +127,7 @@
 
 <section class="step" id="step-4">
   <h3 class="t">④ 보유 집중도 — 얼마나 쏠려 있나</h3><span class="chip">방법: HHI(비중의 제곱합) · 상위 10 비중 · 지니 계수</span>
+  <figure class="scene"><img src="img/sc_step4.webp" alt="큰 조각 하나가 돋보이는 코인 파이와 돋보기 속 거래소 금고 — 시아가 들여다보고 모아가 동전을 센다" onerror="this.parentNode.remove()"></figure>
   <div class="talk" data-talk='[["doctor","explain","당시 우리가 직접 만들어 학회와 개발자 컨퍼런스에서 발표한 지표가 이거예요. 물량이 몇 곳에 몰려 있는지를 잽니다."],["haru","think","그냥 「상위 10곳이 몇 % 갖고 있다」면 되지 않아요? 왜 제곱을 해요?"],["doctor","calm","제곱하면 큰 덩어리가 훨씬 크게 반영돼요. 한 곳이 반을 쥔 것과 열 곳이 나눠 쥔 것을 확실히 갈라 줍니다."]]'></div>
   <div class="grid2">
     <div class="box why"><h3>왜 이 지표를 쓰나</h3>
@@ -144,6 +149,7 @@
 
 <section class="step" id="step-5">
   <h3 class="t">⑤ 뉴스봇 — 하루 24번, 텔레그램으로</h3><span class="chip">방법: 시황 기사 틀 + 텔레그램 봇 API</span>
+  <figure class="scene"><img src="img/sc_step5.webp" alt="매시 정각 뉴스 종이비행기를 띄우는 주판봇과 손 흔드는 모아, 안전 스위치 옆의 초파리 연구원과 시아" onerror="this.parentNode.remove()"></figure>
   <div class="talk" data-talk='[["doctor","explain","매시 정각, 9개 코인의 1시간·24시간 등락과 변동성을 모아 기사 한 편을 씁니다."],["jupanbot","cheer","2% 넘게 움직인 코인은 따로 뽑아 주니까 속보 감도 놓치지 않아요!"],["fruitfly","think","보낼 토큰이 없으면 실제로 보내지 않고 미리보기만 보여 주게 했어. 실수로 남의 채널에 쏘면 안 되니까."]]'></div>
   <p>당시에는 8월 30일 데이터 API를 완성하고, 텔레그램 뉴스봇을 만들어 12월 1일 서비스를 시작했습니다. 다시 구현한 봇은 환경변수에 봇 토큰과 채널을 넣으면 실제로 보내고, 없으면 보낼 내용만 보여 줍니다. 대량 데이터는 사용 설명서대로 XML 문서로도 내려받습니다.</p>
 </section>

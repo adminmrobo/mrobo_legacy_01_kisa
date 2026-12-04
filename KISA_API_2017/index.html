@@ -8,7 +8,7 @@
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <meta property="og:title" content="Money-Robo 투자비서 API (2017)">
 <meta property="og:description" content="공시·시세 데이터를 증권 기사로 바꿔 주는 로봇저널리즘 API">
-<meta property="og:image" content="https://adminmrobo.github.io/ahnboat_lab_cover_status/thumbs/chars/hero/jupanbot.webp">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_01_kisa/KISA_API_2017/img/cover.webp">
 <link rel="stylesheet" href="../assets/lab.css">
 <script src="../assets/lab.js"></script>
 </head>
@@ -21,6 +21,7 @@
   <h1>Money-Robo 투자비서 API<br>공시 한 건이 기사 한 편이 되기까지</h1>
   <p class="lead">금융감독원 공시와 거래소 시세를 모아, 개인 투자자가 읽기 쉬운 증권 기사로 바꿔 주는 로봇저널리즘 API입니다.</p>
   <div class="crewrow"><img data-crew="doctor:happy" alt="박사"><img data-crew="haru:explain" alt="조수 하루"><img data-crew="jupanbot:cheer" alt="주판봇"><img data-crew="fruitfly:think" alt="초파리 연구원"></div>
+  <figure class="cover"><img src="img/cover.webp" alt="로봇 뉴스룸의 연구실 식구들 — 차트를 가리키는 박사, 기사를 교정하는 시아, 찻잔을 나르는 모아, 구경하는 X1·X2·X3" onerror="this.parentNode.remove()"></figure>
   <p class="note-origin">이 서비스는 2017년 한국인터넷진흥원(KISA) 핀테크 API 개발지원사업에서 (주)M-Robo가 만든 「투자자를 위한 맞춤형 투자비서 서비스」를, <b>당시 만들어진 소스코드를 바탕으로 지금 다시 구현한 것</b>입니다. 데이터는 이름 끝에 (가상)을 붙인 가상 기업의 예시 값입니다.</p>
 </div></div>
 
@@ -77,6 +78,7 @@
 
 <section class="step" id="step-1">
   <h3 class="t">① 데이터 모니터링과 크롤링</h3><span class="chip">방법: 정해진 이벤트가 생기면 가져오기</span>
+  <figure class="scene"><img src="img/sc_step1.webp" alt="공시가 오면 반응하는 모니터를 시아가 지키고, 모아가 들어온 공시 봉투를 바구니에 모은다" onerror="this.parentNode.remove()"></figure>
   <div class="talk" data-talk='[["doctor","explain","하루에 올라오는 공시는 수백 건이에요. 사람이 계속 새로고침할 수는 없겠죠?"],["jupanbot","cheer","그럼 1초마다 전부 다 긁어 오면 되죠! 많을수록 좋잖아요!"],["fruitfly","think","잠깐, 너무 자주 부르면 공시 쪽에서 막아 버려. 당시에도 그런 일이 있었다던데?"]]'></div>
   <div class="grid2">
     <div class="box why"><h3>왜 이 방법을 쓰나</h3>
@@ -90,6 +92,7 @@
 
 <section class="step" id="step-2">
   <h3 class="t">② 이벤트 추출과 무결성 검사</h3><span class="chip">방법: 공시 제목 규칙으로 분류 + 시세 검사</span>
+  <figure class="scene"><img src="img/sc_step2.webp" alt="다섯 상자로 공시를 나누는 컨베이어 — 하루가 시세 카드를 자로 재고, 시아가 이상한 카드를 들어 보인다" onerror="this.parentNode.remove()"></figure>
   <div class="talk" data-talk='[["doctor","explain","기사가 되는 공시는 다섯 가지로 정했어요. 실적 발표, 공급계약, 자사주 취득, 유상증자, 최대주주 변경."],["haru","think","시세는 숫자니까 그냥 믿으면 되는 거 아니에요?"],["fruitfly","explain","크롤링하다 숫자가 한 칸 밀리면 고가가 종가보다 낮게 들어오기도 해. 그걸 먼저 걸러야 기사가 틀리지 않아."]]'></div>
   <div class="grid2">
     <div class="box why"><h3>왜 검사부터 하나</h3>
@@ -111,6 +114,7 @@
 
 <section class="step" id="step-3">
   <h3 class="t">③ 찾기용 DB와 내용용 DB, 그리고 주소 붙이기</h3><span class="chip">설정: Search DB · Main DB · LOD 주소</span>
+  <figure class="scene"><img src="img/sc_step3.webp" alt="색인 카드함과 본문 책장이 실로 이어진 두 개의 DB — 박사가 설명하고 시아·모아·하루가 카드와 바인더를 나른다" onerror="this.parentNode.remove()"></figure>
   <div class="talk" data-talk='[["doctor","explain","도서관을 떠올려 볼까요? 색인 카드함과 책장이 따로 있죠."],["jupanbot","happy","한 테이블에 다 넣으면 더 간단하지 않나요?"],["doctor","calm","검색은 가벼운 색인만 훑어야 빠릅니다. 본문은 필요할 때만 꺼내요. 당시에도 이렇게 둘로 나눴어요."]]'></div>
   <div class="box why"><h3>왜 이렇게 나누나</h3>
     <p>① Search DB에는 회사·날짜·이벤트 종류·제목 같은 메타데이터만 둡니다. ② Main DB에는 공시 본문, 시세, 만든 기사를 둡니다. ③ 모든 자원에 <code>…/lod/article/A2017…</code> 같은 고유 주소(URI)를 붙여, 기사에서 원래 공시로 바로 거슬러 갈 수 있게 했습니다.</p>
@@ -122,6 +126,7 @@
 
 <section class="step" id="step-4">
   <h3 class="t">④ 숫자를 문장으로 — 로봇기자</h3><span class="chip">방법: 이벤트별 기사 틀(템플릿) + 계산</span>
+  <figure class="scene"><img src="img/sc_step4.webp" alt="숫자를 문장으로 바꾸는 로봇기자 주판봇과 완성 기사를 교정하는 시아, 박수 치는 모아" onerror="this.parentNode.remove()"></figure>
   <div class="talk" data-talk='[["doctor","explain","기사 제목에 「영업이익 39.7% 늘어」가 들어가려면 무엇을 계산해야 할까요?"],["haru","think","올해 숫자랑 작년 숫자를 비교하는 거죠? 그런데 왜 빼고 나서 또 나눠요?"],["doctor","calm","좋은 질문이에요. 여기서 한 번 멈춰도 괜찮아요. 아래 상자에서 같이 해 봐요."]]'></div>
   <div class="grid2">
     <div class="box why"><h3>왜 이 계산을 쓰나</h3>
@@ -146,6 +151,7 @@
 
 <section class="step" id="step-5">
   <h3 class="t">⑤ API로 내보내기 — 인증키 한 개면 끝</h3><span class="chip">설정: 인증키(User Key) · JSON 응답</span>
+  <figure class="scene"><img src="img/sc_step5.webp" alt="기사 소포를 건네는 창구 — 시아가 열쇠 구멍을 확인하고 모아가 소포를 포장해 열쇠를 든 챗봇에게 보낸다" onerror="this.parentNode.remove()"></figure>
   <div class="talk" data-talk='[["doctor","explain","챗봇을 만드는 회사가 「오늘 새솔에너지 소식」을 묻는다면, 우리 API는 무엇을 돌려줘야 할까요?"],["jupanbot","cheer","기사 전문이요! 제목, 본문, 날짜까지 한 번에요!"],["fruitfly","think","그리고 아무나 못 쓰게 키 확인도. 키 없이 부르면 401로 돌려보내는지 아래에서 눌러 봐."]]'></div>
   <p>당시 10월에 「User Key 테스트」와 사용자 시나리오별 이벤트 연결을 마쳤고, 11월에 API 서비스와 챗봇 연동 시험을 끝냈습니다. 다시 구현한 서버도 같은 순서로 인증키를 확인한 뒤 JSON을 돌려줍니다.</p>
 </section>
