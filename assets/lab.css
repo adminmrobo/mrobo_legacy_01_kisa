@@ -110,3 +110,8 @@ footer{margin-top:80px;padding:28px 0 40px;border-top:1px solid var(--line);font
 .card{border:1px solid var(--line);border-radius:var(--r);padding:18px;text-decoration:none;color:var(--ink);background:#fff;display:block}
 .card:hover{border-color:var(--c)}
 .card .yr{font-weight:800;color:var(--c)}
+/* 그림 자리 (img/ 에 파일이 없으면 자리째 사라진다) */
+figure.cover{margin:22px 0 0;max-width:860px}
+figure.cover img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);border:1px solid var(--line);display:block}
+figure.scene{margin:6px 0 14px;max-width:720px}
+figure.scene img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
