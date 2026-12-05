@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "mrobo_legacy_01_kisa_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API phân tích tín dụng IT's Me · 2021</title>
+<meta name="description" content="Giới thiệu dịch vụ tái hiện, dựa trên mã nguồn lúc đó, dịch vụ IT's Me phân tích tín dụng từ dữ liệu sinh hoạt sinh viên trên sổ cái phân tán, thuộc dự án hỗ trợ phát triển fintech KISA năm 2021">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="API phân tích tín dụng sổ cái phân tán IT's Me (2021)">
+<meta property="og:description" content="API cho thấy độ chuyên cần của người mỏng hồ sơ tín dụng qua điểm danh và chấm công làm thêm, đồng thời chống sửa đổi bằng chuỗi băm">
+<meta property="og:image" content="https://adminmrobo.github.io/ahnboat_lab_cover_status/thumbs/chars/hero/labpair.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<script src="../assets/lab.js"></script>
+<style>:root{--c:#1f7a6a;--c2:#e5f4f1}
+.chain{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.blkc{flex:0 0 170px;border:2px solid var(--line);border-radius:12px;padding:10px;font-size:13px;background:#fff}
+.blkc.ok{border-color:var(--ok)}.blkc.no{border-color:var(--bad);background:#fdf1ef}
+.blkc code{display:block;font-size:11px;word-break:break-all;color:var(--sub)}
+.blkc select{font-size:13px;padding:2px 4px}</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="API phân tích tín dụng IT&amp;#x27;s Me · 2021">
+<meta name="dc.title" content="API phân tích tín dụng IT&amp;#x27;s Me · 2021">
+<meta name="dc.date" content="2026-12-06">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Ba API fintech KISA">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>API fintech KISA · 2021</b>
+<nav><a href="#summary">Tóm tắt 3 dòng</a><a href="#flow">Bức tranh chung</a><a href="#step-1">Các bước</a><a href="#demo">Tự thử</a><a href="#api">Đặc tả API</a><a href="#history">Ghi chép thời đó</a><a href="#run">Chạy thử</a><a href="../">← Danh sách 3 API</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">2021 · Chương trình hỗ trợ phát triển fintech</span>
+  <h1>API phân tích tín dụng IT's Me<br>Chăm chỉ cũng có thể thành tín dụng chăng?</h1>
+  <p class="lead">Dành cho sinh viên đại học và người mới đi làm có ít lịch sử tài chính, dịch vụ cho thấy độ chuyên cần qua điểm danh và chấm công làm thêm, rồi giữ bản ghi đó trên sổ cái phân tán (sổ cái blockchain) để chống sửa đổi.</p>
+  <div class="crewrow"><img data-crew="doctor:explain" alt="Tiến sĩ"><img data-crew="haru:cheer" alt="Trợ lý Haru"><img data-crew="jupanbot:think" alt="AbaBot"><img data-crew="fruitfly:explain" alt="Nhà nghiên cứu Ruồi giấm"></div>
+  <p class="note-origin">Dịch vụ này là đề tài "IT's Me: phân tích tín dụng bằng dữ liệu sinh hoạt sinh viên trên sổ cái phân tán" thuộc chương trình hỗ trợ phát triển fintech KISA (Viện An toàn Internet Hàn Quốc) năm 2021, được <b>tái hiện dựa trên mã nguồn đã tạo ra lúc đó</b>. Ba sinh viên và mọi bản ghi đều là ví dụ hư cấu, điểm số là mô hình ví dụ phục vụ giáo dục.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>Dành cho người mới — trang này trong 3 dòng</b>
+    <ol>
+      <li><b>Làm gì:</b> Dùng bản ghi điểm danh lớp, giờ ra vào làm thêm và lịch sử lương chuyển khoản để cho điểm xem một người có "đều đặn" không.</li>
+      <li><b>Vì sao quan trọng:</b> Người gần như không có lịch sử vay hay thẻ tín dụng thường thiếu thông tin tín dụng và dễ bị lãi suất cao.</li>
+      <li><b>Trong công việc:</b> Tổ chức tài chính dùng để cân nhắc giảm lãi suất, doanh nghiệp tham khảo khi tuyển dụng, và việc giả mạo bản ghi bị sổ cái chặn lại.</li>
+    </ol>
+    <p style="margin:10px 0 0">Bạn không cần biết mã hay công thức vẫn đọc hết được.</p>
+    <details><summary>Giải thích viết tắt</summary>
+      <p>Thin-filer (người mỏng hồ sơ tín dụng) = người có hồ sơ tín dụng ít · Sổ cái phân tán = cách ghi chép mà nhiều bên cùng giữ một sổ và cùng kiểm tra (blockchain) · Hash = giá trị duy nhất giống dấu vân tay, tạo ra khi đưa nội dung vào · Open Banking = API tài chính chung để tra cứu nhiều tài khoản ngân hàng qua một cửa · MyData = chế độ người dùng tự chọn thông tin của mình để gửi cho bên khác</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">Vì sao làm ra</p>
+  <h2>Không có lịch sử thì không có tín dụng?</h2>
+  <div class="talk" data-talk='[["doctor","explain","카드도 대출도 써 본 적 없는 새내기가 처음으로 학자금 대출을 받으려 해요. 은행은 무엇을 보고 금리를 정할까요?"],["haru","think","…볼 게 없겠네요. 그럼 그냥 높은 금리를 받는 거예요?"],["doctor","calm","그래서 제2, 제3금융권으로 밀리고 연체가 늘어나는 악순환이 생겨요. 이 학생이 수업에 빠짐없이 나오고 알바도 성실히 했다면, 그것도 믿을 만한 정보 아닐까요?"]]'></div>
+  <div class="daily">
+    <div><b>Trong đời thường</b>Chủ tiệm chưa từng gặp khách, nhưng tin lời xác nhận "khách này là khách quen" từ tiệm bên cạnh và cho nợ</div>
+    <div><b>Ngoài hiện trường</b>Dùng dữ liệu thay thế để quyết định có giảm lãi suất cho khách có lịch sử tín dụng mỏng hay không</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">Bức tranh chung</p>
+  <h2>Năm bước từ bản ghi đến báo cáo</h2>
+  <p class="desc">Chúng tôi áp dụng "thu thập dữ liệu đáng tin và biến thành nội dung hữu ích" của năm 2017·2019 vào độ chuyên cần của từng cá nhân.</p>
+  <div class="flow">
+    <a href="#step-1"><b>① Dữ liệu sinh hoạt</b>Gom điểm danh·chấm công dưới dạng bí danh</a>
+    <a href="#step-2"><b>② Đối chiếu chéo</b>So với tiền chuyển vào qua Open Banking</a>
+    <a href="#step-3"><b>③ Sổ cái phân tán</b>Ghi vào sổ mà sửa là lộ</a>
+    <a href="#step-4"><b>④ Điểm chuyên cần</b>Cân năm mục</a>
+    <a href="#step-5"><b>⑤ Báo cáo web</b>Tổ chức tài chính đọc</a>
+  </div>
+</section>
+
+<section class="step" id="step-1">
+  <h3 class="t">① Gom dữ liệu sinh hoạt — đổi tên thành bí danh</h3><span class="chip">Cách: điểm danh điện tử bằng beacon · máy ghi giờ ra vào · xử lý bí danh</span>
+  <div class="talk" data-talk='[["doctor","explain","요즘 대학 출결은 블루투스·비콘으로 자동 기록되고, 알바 출퇴근도 기계가 찍어요. 이미 쌓이는 데이터죠."],["jupanbot","cheer","그럼 학번이랑 이름 그대로 장부에 올리면 되겠네요!"],["fruitfly","think","한 번 적으면 못 지우는 장부에 학번을? 그건 위험해. 기관만 아는 비밀 값을 섞어 해시로 바꿔야지."]]'></div>
+  <div class="box why"><h3>Vì sao đổi sang bí danh</h3>
+    <p>Đã ghi vào sổ phân tán thì khó xóa. Vì vậy không đưa mã sinh viên gốc vào, mà chỉ dùng bí danh như <code>S-12d7b20fc908</code>, là 12 ký tự đầu của hash trộn với một giá trị bí mật chỉ tổ chức biết. Cùng một sinh viên luôn có cùng bí danh, nhưng không thể truy ngược mã sinh viên từ bí danh.</p>
+    <p class="easy">Nói đơn giản: Thay vì ghi tên trên sổ điểm danh, ghi số tủ đồ mà chỉ chính mình biết</p>
+  </div>
+  <p class="limit">Giới hạn của bước này: Bản ghi chấm công do tổ chức tải lên có thật không? Cần có cách xác nhận tiền đã thực sự chuyển. → ② Đối chiếu chéo</p>
+</section>
+
+<section class="step" id="step-2">
+  <h3 class="t">② Đối chiếu chéo qua Open Banking</h3><span class="chip">Cách: số giờ làm × lương giờ ≈ tiền thực nhận</span>
+  <div class="talk" data-talk='[["doctor","explain","사장님이 「이 학생 한 달에 60시간 일했어요」라고 올렸어요. 이걸 다른 쪽에서 확인할 방법이 있을까요?"],["haru","think","월급 통장이요! 60시간 일했으면 그만큼 돈이 들어왔겠죠."],["doctor","happy","바로 그거예요. 당시 은행 오픈API로 실제 지급 이력을 조회해 근태와 맞춰 봤어요."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>Vì sao phải đối chiếu</h3>
+      <p>Chỉ tin vào bản ghi của một nơi thì không biết được khi nó sai. Khi hai nơi khác nhau (chấm công nơi làm việc, tiền gửi từ ngân hàng) cùng kể một câu chuyện thì đáng tin. Vì có chênh lệch làm tròn và khấu trừ, chênh lệch trong 1% được coi là khớp.</p>
+      <p class="easy">Nói đơn giản: Đặt biên lai và sao kê thẻ cạnh nhau và đối chiếu số tiền</p></div>
+    <div class="box math"><h3>Trợ lý Haru, vốn ngại công thức toán, hỏi thay</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Trợ lý Haru</b>Viết "trong 1%" thành công thức thì sao hả?</div></div>
+      <span class="f">|tiền nhận − số giờ làm × lương giờ| ≤ số giờ làm × lương giờ × 0,01</span>
+      <table><tr><th>đoạn</th><th>Cách đọc và ý nghĩa</th></tr>
+        <tr><td>số giờ làm × lương giờ</td><td>số tiền lẽ ra phải nhận (lương dự kiến)</td></tr>
+        <tr><td>| |</td><td>Giá trị tuyệt đối. Dù nhận nhiều hay ít hơn, chỉ xem độ lớn của chênh lệch</td></tr>
+        <tr><td>≤ … × 0.01</td><td>Nếu chênh lệch không vượt 1% lương dự kiến thì khớp</td></tr></table>
+      <p><b>Thử với con số</b> Với mức lương tối thiểu 8.720 won năm 2021 và 60 giờ, số tiền là 523.200 won. 1% là 5.232 won, nên nhận từ 517.968 đến 528.432 won là khớp. Nếu chỉ nhận 313.920 won thì hiển thị "không khớp".</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Trợ lý Haru</b>Thì ra là dựng một hàng rào nhỏ quanh giá trị dự kiến, vào trong hàng rào thì qua!</div></div>
+    </div>
+  </div>
+  <p class="limit">Giới hạn của bước này: Kết quả đối chiếu cũng vô nghĩa nếu ai đó sửa lại sau này. → ③ Sổ cái phân tán</p>
+</section>
+
+<section class="step" id="step-3">
+  <h3 class="t">③ Sổ cái phân tán — sổ mà sửa là lộ</h3><span class="chip">Thiết lập: chuỗi băm + chữ ký tổ chức</span>
+  <div class="talk" data-talk='[["doctor","explain","결석 한 번을 출석으로 몰래 바꾸고 싶은 유혹, 있을 수 있죠. 장부가 그걸 어떻게 막을까요?"],["jupanbot","cheer","비밀번호를 걸면 되죠!"],["fruitfly","explain","비밀번호를 아는 사람이 고치면 끝이잖아. 블록마다 앞 블록의 지문을 품게 하면, 한 칸만 고쳐도 뒤가 줄줄이 어긋나. 아래에서 직접 고쳐 봐."]]'></div>
+  <div class="box why"><h3>Vì sao chọn cấu trúc này</h3>
+    <p>① Mỗi bản ghi là một khối. ② Dấu vân tay (hash) của khối được tính từ nội dung cộng với "dấu vân tay của khối trước". ③ Vì vậy nếu sửa nội dung một khối giữa chừng, dấu vân tay của khối đó đổi, và khối kế tiếp không còn khớp với dấu vân tay nó đang giữ. Chữ ký của tổ chức đã ghi bản ghi (trường học·nơi làm việc) cũng được lưu kèm.</p>
+    <p class="easy">Nói đơn giản: Mỗi trang nhật ký đều chép lại câu cuối của trang trước, nên khi ai thay một trang là phát hiện ngay</p>
+  </div>
+  <div class="daily"><div><b>Khi đó</b>Kết nối API sổ cái phân tán Klaytn</div><div><b>Tái hiện</b>Chuỗi băm nội bộ cùng tính chất. Ghi hash cuối (anchor) lên chuỗi công khai để có thể xác minh từ bên ngoài</div></div>
+  <p class="limit">Giới hạn của bước này: Đã có bản ghi đáng tin, nhưng tổ chức tài chính vẫn hỏi "vậy được bao nhiêu điểm". → ④ Điểm chuyên cần</p>
+</section>
+
+<section class="step" id="step-4">
+  <h3 class="t">④ Điểm chuyên cần — cân năm mục</h3><span class="chip">Cách: tổng có trọng số (mỗi mục một trọng số rồi cộng lại)</span>
+  <div class="talk" data-talk='[["doctor","explain","출석률, 정시 출석, 근무 이행률, 급여 일치율, 기록 기간. 다섯 가지를 어떻게 한 점수로 만들까요?"],["haru","think","다 더해서 5로 나누면 안 돼요?"],["doctor","calm","그러면 「지각 몇 번」과 「아예 안 나간 근무」가 같은 무게가 돼요. 중요한 항목에 더 큰 무게를 주는 게 가중합이에요. 여기서는 단순하게 정한 예시 무게입니다."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>Vì sao dùng tổng có trọng số</h3>
+      <p>Vì quan trọng nhất là có đi đều không (tỷ lệ đi học·hoàn thành công việc), mỗi mục 30%; đi học đúng giờ và khớp lương mỗi mục 15%; thời gian ghi nhận 10%. Tổng từ 0 đến 1 được trải ra thang 600 điểm rồi cộng thêm sàn 300 điểm.</p>
+      <p class="easy">Nói đơn giản: Khi chấm điểm, quy định tỷ lệ như thi cuối kỳ 40%, bài tập 30%</p></div>
+    <div class="box math"><h3>Trợ lý Haru, vốn ngại công thức toán, hỏi thay</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Trợ lý Haru</b>Phần trong ngoặc dài quá, em sợ. Em xem từng ô một được không ạ?</div></div>
+      <span class="f">Điểm = 300 + 600 × (0,30·tỷ lệ đi học + 0,15·tỷ lệ đúng giờ + 0,30·tỷ lệ hoàn thành công việc + 0,15·tỷ lệ khớp lương + 0,10·thời gian ghi nhận)</span>
+      <table><tr><th>đoạn</th><th>Cách đọc và ý nghĩa</th></tr>
+        <tr><td>0,30·tỷ lệ đi học</td><td>Nhân tỷ lệ đi học (0~1) với trọng số 0,30</td></tr>
+        <tr><td>Toàn bộ ngoặc</td><td>Giá trị từ 0 đến 1. Vì tổng trọng số bằng 1 nên</td></tr>
+        <tr><td>300 + 600 ×</td><td>Trải điểm ra khoảng 300~900</td></tr></table>
+      <p><b>Thử với con số</b> Nếu tỷ lệ đi học 0,9, đúng giờ 0,8, hoàn thành công việc 0,9, khớp lương 1, thời gian ghi nhận 0,5 thì 0,27 + 0,12 + 0,27 + 0,15 + 0,05 = 0,86. 300 + 600 × 0,86 = <b>816 điểm</b>, hạng B (từ 740 điểm trở lên).</p>
+      <p class="easy">Nhìn theo toán học ở trường: hàm bậc nhất y = ax + b và trung bình có trọng số</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Trợ lý Haru</b>Thì ra nhân với trọng số, cộng lại, rồi kéo dãn bằng thước.</div></div>
+    </div>
+  </div>
+  <p>816 điểm trong công việc nghĩa là "có căn cứ để giảm lãi suất 1,0%p theo ví dụ". Mức giảm theo hạng ví dụ: A 1,5%p, B 1,0%p, C 0,5%p.</p>
+  <p class="limit">Giới hạn của bước này: Chỉ đưa một con số thì không biết vì sao lại là số đó. → ⑤ Báo cáo web</p>
+</section>
+
+<section class="step" id="step-5">
+  <h3 class="t">⑤ Báo cáo web — cả lý do của điểm số</h3><span class="chip">Cách: đóng góp điểm từng mục + kết quả kiểm chứng sổ cái</span>
+  <div class="talk" data-talk='[["doctor","explain","당시 서비스 형태는 「웹 기반 보고서」였어요. 점수와 함께 항목별로 몇 점씩 보탰는지, 장부 검증을 통과했는지를 한 장에 담습니다."],["fruitfly","think","장부가 깨졌으면 아예 점수를 안 내게 했어. 고친 흔적이 있는 기록으로 점수를 내면 안 되니까."]]'></div>
+  <p>API trả về kết quả theo ID bí danh sinh viên cho bản ghi, đối chiếu chéo, điểm và báo cáo, còn việc tải bản ghi lên chỉ cho trường (điểm danh) và nơi làm việc (chấm công) với khóa tổ chức riêng.</p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">Tự thử</p>
+  <h2>Chọn sinh viên, thử sửa sổ, và thay đổi điểm</h2>
+  <p class="desc">Kết quả của từng sinh viên là bản sao cố định của phản hồi do máy chủ tạo (<code>api/v1/</code>), còn thử nghiệm sổ và máy tính điểm được tính trên trình duyệt theo cùng quy tắc.</p>
+  <div class="lab">
+    <div class="ctl"><label>Sinh viên <select id="st"></select></label><a id="rep" target="_blank" rel="noopener">Mở báo cáo web</a></div>
+    <div class="grid2"><div class="out" id="score"></div><div class="out scroll" id="cc"></div></div>
+    <details><summary>Xem API mà màn hình này đã gọi và phản hồi</summary><pre class="code" id="raw"></pre></details>
+  </div>
+  <div class="lab" style="margin-top:16px" id="ledger-lab">
+    <b>Thử nghiệm sổ — chuỗi băm từ 5 bản ghi đầu của sinh viên này</b>
+    <p style="font-size:14px;color:var(--sub);margin:4px 0 10px">Thử đổi trạng thái điểm danh của một khối bất kỳ. Sẽ thấy khối đó và các khối sau thay đổi ra sao.</p>
+    <div class="chain" id="chain"></div>
+    <div class="ctl" style="margin-top:10px"><button type="button" id="verify">Kiểm chứng từ đầu</button><button type="button" class="ghost" id="reset">Trở lại ban đầu</button><span id="vres"></span></div>
+  </div>
+  <div class="lab" style="margin-top:16px">
+    <b>Máy tính điểm — thử di chuyển các mục</b>
+    <div id="sliders" style="margin-top:8px"></div>
+    <div class="out" id="calc"></div>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">Góc phán đoán AI</p>
+    <h2 style="margin-top:0">"Tỷ lệ đi học thấp = không chăm chỉ = tăng lãi suất", cứ tin vậy có được không?</h2>
+    <p>Trong ví dụ, "sinh viên thất thường" có 724 điểm, hạng C. Tỷ lệ khớp lương cũng thấp, 67%.</p>
+    <div class="talk" data-talk='[["jupanbot","cheer","점수가 낮으니 금리를 올리면 돼요! 숫자는 거짓말을 안 하잖아요!"],["fruitfly","think","급여 불일치는 학생 잘못일까, 사장님이 덜 준 걸까? 결석도 병원에 다녀온 거라면?"],["doctor","explain","좋은 질문이에요. 이 모형은 「성실함의 증거가 있으면 깎아 준다」는 쪽으로만 써야 합니다. 점수가 낮다고 불이익을 주면, 기록이 없거나 사정이 있는 사람을 한 번 더 밀어내요. 그리고 학생 본인이 동의해서 보낸 데이터인지도 먼저 확인해야 합니다."]]'></div>
+    <p>Mục tiêu ban đầu của dịch vụ này cũng là "thêm căn cứ cho việc giảm lãi suất". Khi dùng điểm do AI hoặc mô hình đưa ra, hãy kiểm tra: ① dữ liệu có đến từ sự đồng ý của chính chủ không ② nguyên nhân điểm thấp có nằm ở chính người đó không ③ có dùng để mang lại lợi ích thay vì bất lợi không.</p>
+  </div>
+</section>
+
+<section class="blk" id="api">
+  <p class="kicker">Đặc tả API</p>
+  <h2>Endpoint</h2>
+  <p class="desc">Truy vấn cần tiêu đề <code>X-API-Key</code> (khóa demo <code>demo-key-2021</code>), còn ghi bản ghi cần <code>X-Issuer</code> và <code>X-Issuer-Key</code>.</p>
+  <div class="scroll"><table class="tbl endpoints">
+    <tr><th>Yêu cầu</th><th>Trả về</th></tr>
+    <tr><td>GET /api/v1/students</td><td>ID bí danh và tên hiển thị</td></tr>
+    <tr><td>GET /api/v1/students/{sid}/records</td><td>Bản ghi điểm danh·chấm công đã vào sổ</td></tr>
+    <tr><td>GET /api/v1/students/{sid}/crosscheck</td><td>Lương dự kiến và tiền nhận theo tháng, khớp hay không</td></tr>
+    <tr><td>GET /api/v1/students/{sid}/score</td><td>Điểm·hạng·mức giảm ví dụ·đóng góp từng mục (409 nếu sổ bị phá)</td></tr>
+    <tr><td>GET /api/v1/students/{sid}/report</td><td>Báo cáo web (HTML)</td></tr>
+    <tr><td>GET /api/v1/ledger · /ledger/verify · /ledger/anchor</td><td>Khối gần nhất, kết quả kiểm chứng toàn bộ, dấu vân tay cuối</td></tr>
+    <tr><td>POST /api/v1/records</td><td>Ghi bản ghi. Trường = ATTENDANCE, nơi làm việc = chỉ WORK</td></tr>
+  </table></div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">Câu hỏi kiểm tra</p>
+  <h2>Tổng kết bằng ba câu hỏi</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. Trong chuỗi băm, nếu sửa nội dung một khối giữa chừng thì sao?</p>
+      <button>Chỉ khối đó lệch, các khối sau vẫn bình thường</button><button>Dấu vân tay khối đó đổi, không còn khớp với khối kế tiếp</button><button>Không có gì xảy ra</button>
+      <p class="ex" hidden>Khối kế tiếp giữ dấu vân tay gốc của khối trước, nên không khớp với dấu vân tay đã đổi.</p></div>
+    <div class="q" data-answer="2"><p>2. Làm 40 giờ × 8.720 won nhưng nhận 345.000 won, đối chiếu thế nào? (dung sai 1%)</p>
+      <button>Khớp</button><button>Không thể kết luận</button><button>Không khớp</button>
+      <p class="ex" hidden>Dự kiến 348.800 won, 1% là 3.488 won. Chênh lệch 3.800 won vượt hàng rào nên là không khớp.</p></div>
+    <div class="q" data-answer="0"><p>3. Vì sao sổ dùng bí danh thay vì mã sinh viên?</p>
+      <button>Để không để lại định danh cá nhân trên sổ khó xóa sau khi đã ghi</button><button>Để rút ngắn số ký tự</button><button>Để tăng điểm</button>
+      <p class="ex" hidden>Vì sổ phân tán khó xóa, định danh gốc chỉ để ở phía tổ chức.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">Ghi chép thời đó</p>
+  <h2>Từ mẫu thử mùa đông 2020 đến dự án 2021</h2>
+  <p class="desc">Chỉ đưa vào những nội dung có thể công khai trong đơn đề xuất·kế hoạch dự án. Không đưa nhân sự tham gia, tỷ lệ tham gia, chi phí nhân công, thông tin doanh nghiệp, hay liên hệ.</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Thời gian</th><th>Việc đã làm</th></tr>
+    <tr><td>Tháng 11/2020</td><td>Đăng ký sáng chế liên quan: Phương pháp bảo vệ thông tin người dùng dựa trên blockchain và phương pháp cung cấp thông tin người dùng</td></tr>
+    <tr><td>Tháng 12/2020</td><td>Phát triển mẫu thử dùng Open API ngân hàng</td></tr>
+    <tr><td>Dự án năm 2021</td><td>① Phân tích phạm vi lập kế hoạch·phát triển dịch vụ → ② Tra cứu lịch sử·tiền xử lý → ③ Thuật toán xác nhận lịch sử → ④ Thử nghiệm thuật toán·kiểm chứng hiệu năng → ⑤ Nhập·tra cứu lịch sử trên sổ phân tán → ⑥ Thử nghiệm cuối</td></tr>
+  </table></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="box"><b>Ứng dụng đã dự kiến</b><p>Dự kiến đưa vào hệ thống học vụ đại học công lập và tư thục, mở rộng sang dự án MyData, và mở rộng dịch vụ tra cứu hoạt động ngoại khóa, việc làm thêm, kinh nghiệm đặc biệt cho người chuẩn bị đi làm. Sản phẩm cuối là phần mềm API, tài liệu hướng dẫn và kết quả kiểm chứng lịch sử.</p></div>
+    <div class="box"><b>Những gì giữ lại khi tái hiện</b><p>Định danh gốc để ngoài sổ, chỉ ghi bí danh; tách quyền ghi theo tổ chức; quy tắc không chấm điểm khi sổ bị phá đều được cố định trong mã nguồn và bài kiểm thử.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">Chạy trực tiếp</p>
+  <h2>Dựng máy chủ trên máy tính của bạn</h2>
+  <p class="desc">Chỉ cần có Python 3.9 trở lên. Không cần cài thêm gì.</p>
+<pre class="code">cd mrobo_legacy_01_kisa/KISA_API_2021
+python -m itsme scores        # điểm 3 sinh viên ví dụ
+python -m itsme tamper-demo   # sửa một ô trên sổ thì sao?
+python -m itsme serve --port 8021
+curl -H "X-API-Key: demo-key-2021" http://localhost:8021/api/v1/students
+curl -X POST http://localhost:8021/api/v1/records \
+  -H "X-Issuer: workplace" -H "X-Issuer-Key: demo-shop-key" -H "Content-Type: application/json" \
+  -d '{"sid":"S-12d7b20fc908","type":"WORK","date":"2021-08-30","hours":4,"status":"đi làm"}'
+python -m unittest discover -s tests</pre>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">Chỉ mục tri thức</p>
+  <div class="kg"><span>#thinfiler</span><span>#dữliệuthaythế</span><span>#sổcáiphântán</span><span>#chuỗibăm</span><span>#bíanhóa</span><span>#OpenBanking</span><span>#đốichiếuchéo</span><span>#tổngcótrọngsố</span><span>#điểmchuyêncần</span><span>#MyData</span><span>#blockchain</span></div>
+</section>
+
+<div class="talk" data-talk='[["doctor","happy","2017년 공시 기사, 2019년 코인 뉴스, 2021년 성실도 장부까지. 세 사업 모두 「믿을 수 있는 데이터를 쓸모 있는 이야기로」라는 하나로 잇는 흐름이었어요."],["haru","cheer","데이터를 믿기 전에 확인하고, 숫자는 말로 풀고. 이제 저도 할 수 있을 것 같아요!"]]'></div>
+<p><a href="../KISA_API_2019/">← 2019 · API dữ liệu Token</a> · <a href="../">Danh sách 3 API</a></p>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">Tập hợp các khái niệm, phương pháp, phép tương ứng sinh học, luận điểm và câu hỏi mở xuất hiện trong trang này. Tìm kiếm, bấm mục để xem quan hệ láng giềng, rồi "Xem giải thích" để quay lại nội dung.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn về dưới dạng tệp. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), và gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "KISA_API_2021__index", "nodes": [{"id": "lab:concept/block", "type": "Concept", "label": {"ko": "블록", "en": "block", "vi": "Khối"}, "page": "KISA_API_2021__index", "anchor": "#step-3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "거래 기록을 묶어 저장하는 단위. 자기 데이터와 이전 블록의 해시를 함께 담는다.", "vi": "Đơn vị gom bản ghi giao dịch để lưu. Chứa dữ liệu của chính nó và hash của khối trước."}}, {"id": "lab:method/distributed-ledger", "type": "Method", "label": {"ko": "분산원장", "en": "distributed ledger", "vi": "Sổ cái phân tán"}, "page": "KISA_API_2021__index", "anchor": "#flow", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "같은 거래 장부를 네트워크 참여자들이 각자 한 부씩 저장하고 함께 검증하는 방식.", "vi": "Cách mọi bên tham gia mạng đều giữ một bản sổ giao dịch và cùng xác minh."}}, {"id": "lab:concept/ledger", "type": "Concept", "label": {"ko": "장부", "en": "ledger", "vi": "Sổ"}, "page": "KISA_API_2021__index", "anchor": "#step-3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "거래가 언제, 누구에서 누구에게, 얼마였는지 적어 두는 기록.", "vi": "Bản ghi ghi lại giao dịch xảy ra khi nào, từ ai đến ai, và bao nhiêu."}}, {"id": "lab:concept/hash-function", "type": "Concept", "label": {"ko": "해시", "en": "hash", "vi": "Hash"}, "page": "KISA_API_2021__index", "anchor": "#ledger-lab", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "임의 길이의 데이터를 고정 길이 문자열로 바꾸는 단방향 함수의 결과. 입력이 조금만 바뀌어도 전혀 다른 값이 나온다.", "vi": "Kết quả của hàm một chiều biến dữ liệu độ dài bất kỳ thành chuỗi có độ dài cố định. Chỉ thay đổi nhỏ đầu vào cũng cho giá trị hoàn toàn khác."}}, {"id": "lab:concept/fintech", "type": "Concept", "label": {"ko": "핀테크", "en": "fintech", "vi": "Fintech"}, "page": "KISA_API_2021__index", "anchor": "#run", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "금융과 기술의 결합. 금융 서비스를 인터넷·모바일로 옮기고 데이터로 운영하는 사업.", "vi": "Sự kết hợp giữa tài chính và công nghệ. Kinh doanh dịch vụ tài chính đưa lên internet·di động và vận hành bằng dữ liệu."}}, {"id": "lab:concept/weighted-sum", "type": "Concept", "label": {"ko": "가중합", "en": "Weighted sum", "vi": "Tổng có trọng số"}, "page": "KISA_API_2021__index", "anchor": "#step-4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "dl", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "입력마다 가중치를 곱해 더한 값. z = w·x + b.", "vi": "Nhân từng đầu vào với trọng số rồi cộng lại. z = w·x + b."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token", "vi": "Đơn vị (token)"}, "page": "KISA_API_2021__index", "anchor": "#step-2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.", "vi": "Đơn vị mô hình dùng để đọc văn bản. Đôi khi bị chia nhỏ hơn cả từ."}}, {"id": "lab:term/inconsistency", "type": "Concept", "label": {"ko": "불일치", "en": "inconsistency", "vi": "Không khớp"}, "page": "KISA_API_2021__index", "anchor": "#step-2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "data", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "중복 저장된 같은 데이터가 서로 다른 값을 갖는 상태.", "vi": "Trạng thái khi cùng một dữ liệu được lưu nhiều nơi nhưng mang giá trị khác nhau."}}, {"id": "lab:concept/curl", "type": "Concept", "label": {"ko": "회전", "en": "Curl", "vi": "Xoáy"}, "page": "KISA_API_2021__index", "anchor": "#run", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["fin", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "∇×F. 작은 바람개비가 가장 빨리 도는 축과 세기(빠르기의 두 배).", "vi": "∇×F. Trục và cường độ quay nhanh nhất của một chong chóng nhỏ (gấp đôi tốc độ quay)."}}, {"id": "lab:topic/blockchain-consensus", "type": "Topic", "label": {"ko": "합의 알고리즘", "en": "Consensus algorithms", "vi": "Thuật toán đồng thuận"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/ledger-evolution", "type": "Topic", "label": {"ko": "장부의 진화", "en": "Evolution of ledgers", "vi": "Sự tiến hóa của sổ sách"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/fintech-data", "type": "Topic", "label": {"ko": "금융 데이터 분석", "en": "Financial data analytics", "vi": "Phân tích dữ liệu tài chính"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/linear-algebra", "type": "Topic", "label": {"ko": "선형대수", "en": "Linear algebra", "vi": "Đại số tuyến tính"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization", "vi": "Tokenization"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normalization-db", "type": "Topic", "label": {"ko": "정규화", "en": "Normalization", "vi": "Chuẩn hóa"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization", "vi": "Toán học vi tích phân và tối ưu hóa"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/block", "p": "lab:broader", "o": "lab:topic/blockchain-consensus", "anchor": "#step-3", "confidence": "medium"}, {"s": "lab:method/distributed-ledger", "p": "lab:broader", "o": "lab:topic/ledger-evolution", "anchor": "#flow", "confidence": "medium"}, {"s": "lab:concept/ledger", "p": "lab:broader", "o": "lab:topic/ledger-evolution", "anchor": "#step-3", "confidence": "medium"}, {"s": "lab:concept/hash-function", "p": "lab:broader", "o": "lab:topic/blockchain-consensus", "anchor": "#ledger-lab", "confidence": "medium"}, {"s": "lab:concept/fintech", "p": "lab:broader", "o": "lab:topic/fintech-data", "anchor": "#run", "confidence": "medium"}, {"s": "lab:concept/weighted-sum", "p": "lab:broader", "o": "lab:topic/linear-algebra", "anchor": "#step-4", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#step-2", "confidence": "medium"}, {"s": "lab:term/inconsistency", "p": "lab:broader", "o": "lab:topic/normalization-db", "anchor": "#step-2", "confidence": "medium"}, {"s": "lab:concept/curl", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#run", "confidence": "medium"}, {"s": "lab:concept/block", "p": "lab:relatedTo", "o": "lab:concept/hash-function", "anchor": "#step-3", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"IT's Me 신용 분석 API · 2021","schema:dateCreated":"2026-12-06","schema:version":"1.1","dct:isPartOf":"KISA 핀테크 API 3종","schema:about":[{"@id":"lab:concept/block"},{"@id":"lab:method/distributed-ledger"},{"@id":"lab:concept/ledger"},{"@id":"lab:concept/hash-function"},{"@id":"lab:concept/fintech"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/block","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"블록","@language":"ko"},{"@value":"block","@language":"en"}],"skos:definition":[{"@value":"거래 기록을 묶어 저장하는 단위. 자기 데이터와 이전 블록의 해시를 함께 담는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#step-3","lab:broader":[{"@id":"lab:topic/blockchain-consensus"}],"skos:broader":[{"@id":"lab:topic/blockchain-consensus"}],"lab:relatedTo":[{"@id":"lab:concept/hash-function"}],"skos:related":[{"@id":"lab:concept/hash-function"}]},{"@id":"lab:method/distributed-ledger","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"분산원장","@language":"ko"},{"@value":"distributed ledger","@language":"en"}],"skos:definition":[{"@value":"같은 거래 장부를 네트워크 참여자들이 각자 한 부씩 저장하고 함께 검증하는 방식.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#flow","lab:broader":[{"@id":"lab:topic/ledger-evolution"}],"skos:broader":[{"@id":"lab:topic/ledger-evolution"}]},{"@id":"lab:concept/ledger","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"장부","@language":"ko"},{"@value":"ledger","@language":"en"}],"skos:definition":[{"@value":"거래가 언제, 누구에서 누구에게, 얼마였는지 적어 두는 기록.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#step-3","lab:broader":[{"@id":"lab:topic/ledger-evolution"}],"skos:broader":[{"@id":"lab:topic/ledger-evolution"}]},{"@id":"lab:concept/hash-function","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"해시","@language":"ko"},{"@value":"hash","@language":"en"}],"skos:definition":[{"@value":"임의 길이의 데이터를 고정 길이 문자열로 바꾸는 단방향 함수의 결과. 입력이 조금만 바뀌어도 전혀 다른 값이 나온다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#ledger-lab","lab:broader":[{"@id":"lab:topic/blockchain-consensus"}],"skos:broader":[{"@id":"lab:topic/blockchain-consensus"}]},{"@id":"lab:concept/fintech","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"핀테크","@language":"ko"},{"@value":"fintech","@language":"en"}],"skos:definition":[{"@value":"금융과 기술의 결합. 금융 서비스를 인터넷·모바일로 옮기고 데이터로 운영하는 사업.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#run","lab:broader":[{"@id":"lab:topic/fintech-data"}],"skos:broader":[{"@id":"lab:topic/fintech-data"}]},{"@id":"lab:concept/weighted-sum","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중합","@language":"ko"},{"@value":"Weighted sum","@language":"en"}],"skos:definition":[{"@value":"입력마다 가중치를 곱해 더한 값. z = w·x + b.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#step-4","lab:broader":[{"@id":"lab:topic/linear-algebra"}],"skos:broader":[{"@id":"lab:topic/linear-algebra"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#step-2","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:term/inconsistency","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"불일치","@language":"ko"},{"@value":"inconsistency","@language":"en"}],"skos:definition":[{"@value":"중복 저장된 같은 데이터가 서로 다른 값을 갖는 상태.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#step-2","lab:broader":[{"@id":"lab:topic/normalization-db"}],"skos:broader":[{"@id":"lab:topic/normalization-db"}]},{"@id":"lab:concept/curl","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"회전","@language":"ko"},{"@value":"Curl","@language":"en"}],"skos:definition":[{"@value":"∇×F. 작은 바람개비가 가장 빨리 도는 축과 세기(빠르기의 두 배).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#run","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:topic/blockchain-consensus","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"합의 알고리즘","@language":"ko"},{"@value":"Consensus algorithms","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"},{"@id":"lab:topic/ledger-evolution","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"장부의 진화","@language":"ko"},{"@value":"Evolution of ledgers","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"},{"@id":"lab:topic/fintech-data","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"금융 데이터 분석","@language":"ko"},{"@value":"Financial data analytics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"},{"@id":"lab:topic/linear-algebra","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"선형대수","@language":"ko"},{"@value":"Linear algebra","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"},{"@id":"lab:topic/normalization-db","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정규화","@language":"ko"},{"@value":"Normalization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "API phân tích tín dụng IT's Me · 2021", "number": "06", "series": "Ba API fintech KISA", "date": "2026-12-06", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/block", "lab:method/distributed-ledger", "lab:concept/ledger", "lab:concept/hash-function", "lab:concept/fintech"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/mrobo_legacy_01_kisa/KISA_API_2021/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). API phân tích tín dụng IT's Me · 2021. Ba API fintech KISA, v1.1.", "title_ko": "IT's Me 신용 분석 API · 2021", "series_ko": "KISA 핀테크 API 3종", "suggestedCitation_ko": "안상선 (2026). IT's Me 신용 분석 API · 2021. KISA 핀테크 API 3종, v1.1.", "language": ["vi"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">Viết bởi Ahn Sangsun (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · M-Robo Co., Ltd.<br>
+Dự án hỗ trợ phát triển Fintech KISA năm 2021 được triển khai lại dựa trên mã nguồn gốc. Sinh viên, dữ liệu và điểm số đều là ví dụ hư cấu, không phải đánh giá tín dụng thực tế.</div></footer>
+
+<script>
+(function(){
+  var st=document.getElementById('st'),sc=document.getElementById('score'),cc=document.getElementById('cc'),raw=document.getElementById('raw'),rep=document.getElementById('rep');
+  var NM={attendance:'Tỷ lệ đi học',punctuality:'Đi học đúng giờ',work:'Tỷ lệ hoàn thành công việc',wage_match:'Tỷ lệ khớp lương',tenure:'Thời gian ghi nhận'};
+  var W={attendance:.30,punctuality:.15,work:.30,wage_match:.15,tenure:.10};
+  function grade(s){return s>=820?['A',1.5]:s>=740?['B',1.0]:s>=660?['C',0.5]:['D',0];}
+  Lab.getJSON('api/v1/students.json').then(function(d){
+    d.items.forEach(function(s){var o=document.createElement('option');o.value=s.sid;o.textContent=s.alias+' ('+s.sid+')';st.appendChild(o);});
+    st.addEventListener('change',show);show();
+  });
+  function show(){
+    var sid=st.value,base='api/v1/students/'+sid+'/';rep.href=base+'report.html';
+    Promise.all([Lab.getJSON(base+'score.json'),Lab.getJSON(base+'crosscheck.json'),Lab.getJSON(base+'records.json')]).then(function(r){
+      var s=r[0];sc.textContent='';
+      var h=Lab.el('div','');h.style.fontSize='34px';h.style.fontWeight='800';h.textContent=s.score+'điểm · '+s.grade+'Hạng';sc.appendChild(h);
+      sc.appendChild(Lab.el('div','','Mức giảm lãi suất ví dụ '+s.rate_discount_pp+'%p'));
+      Object.keys(NM).forEach(function(k){var row=Lab.el('div','');row.style.margin='6px 0';
+        row.appendChild(Lab.el('small','',NM[k]+' '+(s.features[k]*100).toFixed(1)+'% → +'+s.contrib[k]+'điểm'));
+        var b=Lab.el('div','bar'),i=Lab.el('i');i.style.width=(s.features[k]*100)+'%';b.appendChild(i);row.appendChild(b);sc.appendChild(row);});
+      var t='<table class="tbl"><tr><th>Tháng</th><th>Lương dự kiến</th><th>Tiền nhận</th><th>Kết quả</th></tr>';
+      r[1].items.forEach(function(c){t+='<tr><td>'+c.month+'</td><td>'+c.expected.toLocaleString('ko-KR')+'</td><td>'+c.deposited.toLocaleString('ko-KR')+'</td><td>'+(c.match?'<span class="pill ok">Khớp</span>':'<span class="pill no">Không khớp</span>')+'</td></tr>';});
+      cc.innerHTML='<b>Đối chiếu chéo qua Open Banking</b>'+t+'</table>';
+      raw.textContent='GET /api/v1/students/'+sid+'/score\nX-API-Key: demo-key-2021\n\n'+JSON.stringify(s,null,1);
+      buildChain(sid,r[2].attendance.slice(0,5));
+    });
+  }
+  /* 장부 실험: 브라우저 SHA-256 (서버의 ledger.py와 같은 원리) */
+  var chainData=[],chainEl=document.getElementById('chain'),vres=document.getElementById('vres');
+  function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');}
+  function sha(s){if(!(window.crypto&&crypto.subtle))return Promise.reject(new Error('Trình duyệt này không hỗ trợ SHA-256'));return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(hex);}
+  function core(b){return JSON.stringify({index:b.index,payload:b.payload,prev_hash:b.prev_hash});}
+  function buildChain(sid,recs){
+    chainData=[];var prev='0'.repeat(64),p=Promise.resolve();
+    recs.forEach(function(r,i){p=p.then(function(){var b={index:i,payload:{sid:sid,date:r.date,course:r.course,status:r.status},prev_hash:prev,orig:r.status};
+      return sha(core(b)).then(function(h){b.hash=h;prev=h;chainData.push(b);});});});
+    p.then(function(){draw();vres.textContent='';}).catch(function(e){vres.textContent=e.message;});
+  }
+  function draw(bad){
+    chainEl.textContent='';
+    chainData.forEach(function(b,i){var d=Lab.el('div','blkc'+(bad==null?'':(i<bad?' ok':' no')));
+      d.appendChild(Lab.el('b','','Khối '+i));d.appendChild(Lab.el('div','',b.payload.date+' '+b.payload.course));
+      var s=document.createElement('select');['Có mặt','Muộn','Vắng'].forEach(function(v){var o=document.createElement('option');o.textContent=v;s.appendChild(o);});
+      s.value=b.payload.status;s.setAttribute('aria-label','Khối '+i+' điểm danh');s.addEventListener('change',function(){b.payload.status=s.value;check();});d.appendChild(s);
+      d.appendChild(Lab.el('code','','Dấu vân tay trước '+b.prev_hash.slice(0,10)+'…'));d.appendChild(Lab.el('code','','Dấu vân tay hiện tại '+b.hash.slice(0,10)+'…'));chainEl.appendChild(d);});
+  }
+  function check(){
+    var prev='0'.repeat(64),i=0;
+    function step(){if(i>=chainData.length){draw(chainData.length);vres.innerHTML='<span class="pill ok">Kiểm chứng đạt</span>';return;}
+      var b=chainData[i];
+      if(b.prev_hash!==prev){draw(i);vres.innerHTML='<span class="pill no">Khối '+i+'bị phá: dấu vân tay khối trước không khớp</span>';return;}
+      sha(core(b)).then(function(h){if(h!==b.hash){draw(i);vres.innerHTML='<span class="pill no">Khối '+i+'bị phá: nội dung đã thay đổi</span>';return;}prev=b.hash;i++;step();});}
+    step();
+  }
+  document.getElementById('verify').addEventListener('click',check);
+  document.getElementById('reset').addEventListener('click',function(){chainData.forEach(function(b){b.payload.status=b.orig;});check();});
+  /* 점수 계산기 */
+  var box=document.getElementById('sliders'),calc=document.getElementById('calc'),V={attendance:.9,punctuality:.8,work:.9,wage_match:1,tenure:.5};
+  Object.keys(NM).forEach(function(k){var row=Lab.el('div','ctl');var lab=Lab.el('label','',NM[k]+' ');lab.style.minWidth='120px';
+    var r=document.createElement('input');r.type='range';r.min=0;r.max=100;r.value=V[k]*100;r.setAttribute('aria-label',NM[k]);
+    var out=Lab.el('span','',r.value+'%');r.addEventListener('input',function(){V[k]=r.value/100;out.textContent=r.value+'%';calcIt();});
+    row.appendChild(lab);row.appendChild(r);row.appendChild(out);box.appendChild(row);});
+  function calcIt(){var sum=0,parts=[];Object.keys(W).forEach(function(k){sum+=W[k]*V[k];parts.push(W[k].toFixed(2)+'×'+V[k].toFixed(2));});
+    var s=Math.round(300+600*sum),g=grade(s);calc.innerHTML='';calc.appendChild(Lab.el('div','','300 + 600 × ('+parts.join(' + ')+') = 300 + 600 × '+sum.toFixed(4)));
+    calc.appendChild(Lab.el('b','',s+'điểm · '+g[0]+'hạng · giảm lãi suất ví dụ '+g[1]+'%p'));}
+  calcIt();
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

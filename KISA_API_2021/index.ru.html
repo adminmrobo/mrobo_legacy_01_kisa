@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "mrobo_legacy_01_kisa_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API кредитного анализа IT's Me · 2021</title>
+<meta name="description" content="Переработка на основе тогдашнего исходного кода сервиса IT's Me — анализа кредитоспособности студентов по данным, основанного на реестре распределённой книги записей, проекта поддержки разработки финтеха KISA 2021 года">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="API кредитного анализа IT's Me на распределённой книге записей (2021)">
+<meta property="og:description" content="API, которое показывает добросовестность студентов с тонкой кредитной историей по посещаемости и работе по подработке и защищает записи от подделки с помощью хеш-цепочки">
+<meta property="og:image" content="https://adminmrobo.github.io/ahnboat_lab_cover_status/thumbs/chars/hero/labpair.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<script src="../assets/lab.js"></script>
+<style>:root{--c:#1f7a6a;--c2:#e5f4f1}
+.chain{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.blkc{flex:0 0 170px;border:2px solid var(--line);border-radius:12px;padding:10px;font-size:13px;background:#fff}
+.blkc.ok{border-color:var(--ok)}.blkc.no{border-color:var(--bad);background:#fdf1ef}
+.blkc code{display:block;font-size:11px;word-break:break-all;color:var(--sub)}
+.blkc select{font-size:13px;padding:2px 4px}</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="API кредитного анализа IT&amp;#x27;s Me · 2021">
+<meta name="dc.title" content="API кредитного анализа IT&amp;#x27;s Me · 2021">
+<meta name="dc.date" content="2026-12-06">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="API финтех KISA 3 типа">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>API финтех KISA · 2021</b>
+<nav><a href="#summary">Кратко</a><a href="#flow">Общая картина</a><a href="#step-1">Этапы</a><a href="#demo">Попробовать</a><a href="#api">Описание API</a><a href="#history">История</a><a href="#run">Запуск</a><a href="../">← К списку из 3</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">2021 · Программа поддержки финтех-разработки</span>
+  <h1>API кредитного анализа IT's Me<br>Может ли добросовестность стать кредитом</h1>
+  <p class="lead">Сервис для студентов и начинающих работников с короткой финансовой историей: показывает добросовестность по посещаемости и подработке и защищает эти записи от подделки распределённой книгой записей (блокчейном).</p>
+  <div class="crewrow"><img data-crew="doctor:explain" alt="Доктор"><img data-crew="haru:cheer" alt="ассистент Хару"><img data-crew="jupanbot:think" alt="АбаБот"><img data-crew="fruitfly:explain" alt="Исследователь-дрозофила"></div>
+  <p class="note-origin">Этот сервис — <b>переработка по исходному коду, созданному в рамках проекта KISA 2021</b> «Сервис кредитного анализа на основе студенческих данных с распределённым реестром: IT's Me» (Программа поддержки финтех-разработки Корейского агентства интернета и безопасности). Три студента и все записи — вымышленные примеры, а баллы — учебная модель.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>Для тех, кто здесь впервые — эта страница в трёх строках</b>
+    <ol>
+      <li><b>Что:</b> по посещаемости занятий и записям о выходах на подработку, а также по поступлениям зарплаты показывает, насколько человек «постоянен», в виде баллов.</li>
+      <li><b>Почему важно:</b> у людей почти без кредитов и карт мало кредитной информации, поэтому им легче получить высокую ставку.</li>
+      <li><b>На практике:</b> финансовые организации используют это для решения о скидке по ставке, компании — как вспомогательный материал при найме, а подделку записей предотвращает книга.</li>
+    </ol>
+    <p style="margin:10px 0 0">Можно дочитать до конца, не зная кода и формул.</p>
+    <details><summary>Расшифровка английских сокращений</summary>
+      <p>Thin-Filer (тонкий файл) = человек с тонким кредитным досье · распределённый реестр = запись, которую разные участники хранят и проверяют вместе (блокчейн) · хеш (Hash) = уникальное значение, похожее на отпечаток, получаемое из данных · Открытый банкинг = общий финансовый API для просмотра счетов в разных банках одним окном · MY Data = система, по которой человек сам выбирает, какие свои данные передать другим</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">Зачем это сделали</p>
+  <h2>Нет истории — нет кредитоспособности?</h2>
+  <div class="talk" data-talk='[["doctor","explain","카드도 대출도 써 본 적 없는 새내기가 처음으로 학자금 대출을 받으려 해요. 은행은 무엇을 보고 금리를 정할까요?"],["haru","think","…볼 게 없겠네요. 그럼 그냥 높은 금리를 받는 거예요?"],["doctor","calm","그래서 제2, 제3금융권으로 밀리고 연체가 늘어나는 악순환이 생겨요. 이 학생이 수업에 빠짐없이 나오고 알바도 성실히 했다면, 그것도 믿을 만한 정보 아닐까요?"]]'></div>
+  <div class="daily">
+    <div><b>В быту</b>продавец незнакомого магазина даёт вам в долг, потому что сосед подтверждает: «Это постоянный покупатель»</div>
+    <div><b>В финансовой практике</b>решение о скидке по ставке для клиента с тонкой кредитной историей на основе альтернативных данных</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">Общая картина</p>
+  <h2>От записей до отчёта — пять шагов</h2>
+  <p class="desc">Тот же принцип «собрать данные, которым можно доверять, и превратить их в полезный текст», что и в 2017 и 2019 годах, теперь применён к добросовестности отдельного человека.</p>
+  <div class="flow">
+    <a href="#step-1"><b>① Данные жизни</b>собрать посещаемость и выходы в псевдониме</a>
+    <a href="#step-2"><b>② Перекрёстная проверка</b>сверить с поступлениями через открытый банкинг</a>
+    <a href="#step-3"><b>③ Распределённая книга</b>записать в книгу, которую трудно подделать</a>
+    <a href="#step-4"><b>④ Балл добросовестности</b>взвесить пять показателей</a>
+    <a href="#step-5"><b>⑤ Веб-отчёт</b>для чтения финансовыми организациями</a>
+  </div>
+</section>
+
+<section class="step" id="step-1">
+  <h3 class="t">① Сбор данных жизни — псевдонимы вместо имён</h3><span class="chip">Метод: электронная отметка через маячки · регистраторы приходов и уходов · псевдонимизация</span>
+  <div class="talk" data-talk='[["doctor","explain","요즘 대학 출결은 블루투스·비콘으로 자동 기록되고, 알바 출퇴근도 기계가 찍어요. 이미 쌓이는 데이터죠."],["jupanbot","cheer","그럼 학번이랑 이름 그대로 장부에 올리면 되겠네요!"],["fruitfly","think","한 번 적으면 못 지우는 장부에 학번을? 그건 위험해. 기관만 아는 비밀 값을 섞어 해시로 바꿔야지."]]'></div>
+  <div class="box why"><h3>Зачем заменять на псевдонимы</h3>
+    <p>Записи в распределённой книге трудно удалить после внесения. Поэтому исходные идентификаторы, например номер студента, не вносятся. Вместо них используется псевдоним из первых 12 символов хеша, полученного с добавлением секретного значения (соли), известного только организации, например <code>S-12d7b20fc908</code>. Один и тот же студент всегда получает один и тот же псевдоним, но по псевдониму нельзя восстановить номер студента.</p>
+    <p class="easy">Проще говоря: вместо имени в журнале посещаемости используется номер ячейки в шкафчике, известный только вам.</p>
+  </div>
+  <p class="limit">Ограничение этого шага: действительно ли записи, которые загрузила организация, отражают реальность? Нужно подтвердить, что деньги действительно переходили. → ② Перекрёстная проверка</p>
+</section>
+
+<section class="step" id="step-2">
+  <h3 class="t">② Перекрёстная проверка через открытый банкинг</h3><span class="chip">Метод: часы работы × почасовая ставка ≈ фактическая сумма поступления</span>
+  <div class="talk" data-talk='[["doctor","explain","사장님이 「이 학생 한 달에 60시간 일했어요」라고 올렸어요. 이걸 다른 쪽에서 확인할 방법이 있을까요?"],["haru","think","월급 통장이요! 60시간 일했으면 그만큼 돈이 들어왔겠죠."],["doctor","happy","바로 그거예요. 당시 은행 오픈API로 실제 지급 이력을 조회해 근태와 맞춰 봤어요."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>Зачем сверять</h3>
+      <p>Если верить записям только из одного места, нельзя узнать, что они ошибочны. Если два разных источника (табель на работе и поступления в банке) говорят одно и то же, им можно доверять. С учётом округлений и вычетов отклонение менее 1% считается совпадением.</p>
+      <p class="easy">Проще говоря: положить рядом чек и выписку по карте и сверить суммы.</p></div>
+    <div class="box math"><h3>Формулы, которые трудно даются ассистенту, он спрашивает у вас</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Ассистент Хару</b>Как записать условие «в пределах 1%» формулой?</div></div>
+      <span class="f">|сумма поступления − часы работы × ставка| ≤ часы работы × ставка × 0,01</span>
+      <table><tr><th>Фрагмент</th><th>Как читать и что значит</th></tr>
+        <tr><td>часы работы × ставка</td><td>ожидаемая выплата (то, что должно было быть получено)</td></tr>
+        <tr><td>| |</td><td>модуль. Не важно, пришло больше или меньше: важен размер разницы</td></tr>
+        <tr><td>≤ … × 0.01</td><td>если разница не превышает 1% ожидаемой выплаты, это совпадение</td></tr></table>
+      <p><b>Пример расчёта</b> При минимальной ставке 2021 года 8 720 вон и 60 часах получается 523 200 вон. 1% — это 5 232 вон, поэтому поступление от 517 968 до 528 432 вон считается совпадением. Если пришло только 313 920 вон, пишем «несовпадение».</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Ассистент Хару</b>То есть вокруг ожидаемого значения ставится небольшой забор, и если сумма внутри него, то проверка пройдена.</div></div>
+    </div>
+  </div>
+  <p class="limit">Ограничение этого шага: даже сверенный результат можно позже переписать. → ③ Распределённая книга</p>
+</section>
+
+<section class="step" id="step-3">
+  <h3 class="t">③ Распределённая книга — журнал, где подделка видна</h3><span class="chip">Настройка: хеш-цепочка + подпись организации</span>
+  <div class="talk" data-talk='[["doctor","explain","결석 한 번을 출석으로 몰래 바꾸고 싶은 유혹, 있을 수 있죠. 장부가 그걸 어떻게 막을까요?"],["jupanbot","cheer","비밀번호를 걸면 되죠!"],["fruitfly","explain","비밀번호를 아는 사람이 고치면 끝이잖아. 블록마다 앞 블록의 지문을 품게 하면, 한 칸만 고쳐도 뒤가 줄줄이 어긋나. 아래에서 직접 고쳐 봐."]]'></div>
+  <div class="box why"><h3>Зачем такая структура</h3>
+    <p>① Каждая запись — один блок. ② Отпечаток блока (хеш) вычисляется из содержимого и «отпечатка предыдущего блока». ③ Поэтому если изменить содержимое среднего блока, его отпечаток меняется и не совпадает с тем, что хранил следующий блок. Также сохраняется подпись организации (вуза или работодателя), которая внесла запись.</p>
+    <p class="easy">Проще говоря: если на каждой странице дневника переписывать последнюю строку предыдущей, то замену одной страницы сразу заметно.</p>
+  </div>
+  <div class="daily"><div><b>Тогда</b>подключение к API распределённой книги Klaytn</div><div><b>Переработка</b>локальная хеш-цепочка того же типа. Если записать последний отпечаток (anchor) в публичную цепочку, станет возможна внешняя проверка</div></div>
+  <p class="limit">Ограничение этого шага: надёжные записи накоплены, но финансовые организации в конце концов спрашивают: «Сколько баллов?» → ④ Балл добросовестности</p>
+</section>
+
+<section class="step" id="step-4">
+  <h3 class="t">④ Балл добросовестности — взвешиваем пять показателей</h3><span class="chip">Метод: взвешенная сумма (каждый показатель с разным весом)</span>
+  <div class="talk" data-talk='[["doctor","explain","출석률, 정시 출석, 근무 이행률, 급여 일치율, 기록 기간. 다섯 가지를 어떻게 한 점수로 만들까요?"],["haru","think","다 더해서 5로 나누면 안 돼요?"],["doctor","calm","그러면 「지각 몇 번」과 「아예 안 나간 근무」가 같은 무게가 돼요. 중요한 항목에 더 큰 무게를 주는 게 가중합이에요. 여기서는 단순하게 정한 예시 무게입니다."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>Зачем взвешенная сумма</h3>
+      <p>Самое важное — насколько стабильно человек ходит (посещаемость и выполнение работы), поэтому каждому дано по 30%. Совпадение записей (совпадение выплат) и соблюдение времени (приход вовремя) — по 15%, а долгий срок записей — 10%. Сумма от 0 до 1 растягивается на диапазон 600 баллов, к которому добавляется базовые 300.</p>
+      <p class="easy">Проще говоря: при выставлении оценки за семестр задают веса, например экзамен 40%, задания 30%.</p></div>
+    <div class="box math"><h3>Формулы, которые трудно даются ассистенту, он спрашивает у вас</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Ассистент Хару</b>Формула в скобках выглядит страшно. Можно разобрать по одному слагаемому?</div></div>
+      <span class="f">Балл = 300 + 600 × (0,30·посещаемость + 0,15·приход вовремя + 0,30·выполнение работы + 0,15·совпадение выплат + 0,10·срок записей)</span>
+      <table><tr><th>Фрагмент</th><th>Как читать и что значит</th></tr>
+        <tr><td>0,30·посещаемость</td><td>умножить посещаемость (от 0 до 1) на вес 0,30</td></tr>
+        <tr><td>вся скобка</td><td>значение от 0 до 1. Поскольку сумма весов равна 1</td></tr>
+        <tr><td>300 + 600 ×</td><td>растягиваем балл в диапазон 300–900</td></tr></table>
+      <p><b>Пример расчёта</b> Посещаемость 0,9, приход вовремя 0,8, выполнение работы 0,9, совпадение выплат 1, срок записей 0,5: 0,27 + 0,12 + 0,27 + 0,15 + 0,05 = 0,86. 300 + 600 × 0,86 = <b>816 баллов</b>, класс B (от 740 баллов).</p>
+      <p class="easy">Школьная математика: линейная функция y = ax + b и взвешенное среднее</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Ассистент Хару</b>То есть сначала умножаем на веса и складываем, а потом растягиваем линейкой.</div></div>
+    </div>
+  </div>
+  <p>816 баллов означает, что «по примерной оценке можно снизить ставку на 1,0 п.п.». Примерные скидки по классам: A — 1,5 п.п., B — 1,0 п.п., C — 0,5 п.п.</p>
+  <p class="limit">Ограничение этого шага: одного балла недостаточно, чтобы понять, почему он такой. → ⑤ Веб-отчёт</p>
+</section>
+
+<section class="step" id="step-5">
+  <h3 class="t">⑤ Веб-отчёт — и причины балла</h3><span class="chip">Метод: вклад каждого показателя в балл + результат проверки реестра</span>
+  <div class="talk" data-talk='[["doctor","explain","당시 서비스 형태는 「웹 기반 보고서」였어요. 점수와 함께 항목별로 몇 점씩 보탰는지, 장부 검증을 통과했는지를 한 장에 담습니다."],["fruitfly","think","장부가 깨졌으면 아예 점수를 안 내게 했어. 고친 흔적이 있는 기록으로 점수를 내면 안 되니까."]]'></div>
+  <p>API по псевдониму студента возвращает записи, сверку, баллы и отчёт, а запись данных разрешена только вузу (посещаемость) и работодателю (табель) с отдельными ключами организаций.</p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">Попробовать самому</p>
+  <h2>Выберите студента, попробуйте изменить реестр и подвигайте баллы</h2>
+  <p class="desc">Результаты по студентам — это копии ответов сервера (<code>api/v1/</code>), а эксперимент с реестром и калькулятор баллов считаются в браузере по тем же правилам.</p>
+  <div class="lab">
+    <div class="ctl"><label>Студент <select id="st"></select></label><a id="rep" target="_blank" rel="noopener">Открыть веб-отчёт</a></div>
+    <div class="grid2"><div class="out" id="score"></div><div class="out scroll" id="cc"></div></div>
+    <details><summary>Посмотреть API, которые вызывает эта страница, и ответы</summary><pre class="code" id="raw"></pre></details>
+  </div>
+  <div class="lab" style="margin-top:16px" id="ledger-lab">
+    <b>Эксперимент с реестром — хеш-цепочка из первых 5 записей этого студента</b>
+    <p style="font-size:14px;color:var(--sub);margin:4px 0 10px">Измените статус посещаемости любого блока и посмотрите, что происходит с ним и последующими блоками.</p>
+    <div class="chain" id="chain"></div>
+    <div class="ctl" style="margin-top:10px"><button type="button" id="verify">Проверить с начала</button><button type="button" class="ghost" id="reset">Вернуть как было</button><span id="vres"></span></div>
+  </div>
+  <div class="lab" style="margin-top:16px">
+    <b>Калькулятор баллов — двигайте показатели</b>
+    <div id="sliders" style="margin-top:8px"></div>
+    <div class="out" id="calc"></div>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">Уголок для суждения ИИ</p>
+    <h2 style="margin-top:0">«Низкая посещаемость = недобросовестность = повышение ставки»: можно ли этому верить?</h2>
+    <p>В примере «непостоянный студент» имеет 724 балла, класс C. Совпадение выплат тоже низкое — 67%.</p>
+    <div class="talk" data-talk='[["jupanbot","cheer","점수가 낮으니 금리를 올리면 돼요! 숫자는 거짓말을 안 하잖아요!"],["fruitfly","think","급여 불일치는 학생 잘못일까, 사장님이 덜 준 걸까? 결석도 병원에 다녀온 거라면?"],["doctor","explain","좋은 질문이에요. 이 모형은 「성실함의 증거가 있으면 깎아 준다」는 쪽으로만 써야 합니다. 점수가 낮다고 불이익을 주면, 기록이 없거나 사정이 있는 사람을 한 번 더 밀어내요. 그리고 학생 본인이 동의해서 보낸 데이터인지도 먼저 확인해야 합니다."]]'></div>
+    <p>Изначальная цель этого сервиса тоже была в том, чтобы «добавлять основания для скидки». Используя балл, рассчитанный ИИ или моделью, проверьте: ① пришли ли данные с согласия самого человека ② лежит ли причина низкого балла на нём самом ③ используется ли результат для выгоды, а не для ущемления.</p>
+  </div>
+</section>
+
+<section class="blk" id="api">
+  <p class="kicker">Описание API</p>
+  <h2>Эндпоинты</h2>
+  <p class="desc">Для запроса нужен заголовок <code>X-API-Key</code> (демо-ключ <code>demo-key-2021</code>), для записи данных — <code>X-Issuer</code> и <code>X-Issuer-Key</code>.</p>
+  <div class="scroll"><table class="tbl endpoints">
+    <tr><th>Запрос</th><th>Что возвращает</th></tr>
+    <tr><td>GET /api/v1/students</td><td>Псевдоним студента и отображаемое имя</td></tr>
+    <tr><td>GET /api/v1/students/{sid}/records</td><td>Записи посещаемости и табеля, внесённые в реестр</td></tr>
+    <tr><td>GET /api/v1/students/{sid}/crosscheck</td><td>Ожидаемая зарплата по месяцам, фактические поступления и совпадение</td></tr>
+    <tr><td>GET /api/v1/students/{sid}/score</td><td>Баллы, класс, примерная скидка по ставке, вклад каждого показателя (если реестр сломан — 409)</td></tr>
+    <tr><td>GET /api/v1/students/{sid}/report</td><td>Веб-отчёт (HTML)</td></tr>
+    <tr><td>GET /api/v1/ledger · /ledger/verify · /ledger/anchor</td><td>Последние блоки, общий результат проверки, последний отпечаток</td></tr>
+    <tr><td>POST /api/v1/records</td><td>Запись данных. Вузы = ATTENDANCE, работодатели = WORK только</td></tr>
+  </table></div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">Проверочный вопрос</p>
+  <h2>Подведём итоги в трёх вопросах</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. Что произойдёт, если изменить содержимое одного среднего блока в хеш-цепочке?</p>
+      <button>Изменится только этот блок, остальные останутся в порядке</button><button>Его отпечаток изменится, и он перестанет сходиться со следующим блоком</button><button>Ничего не произойдёт</button>
+      <p class="ex" hidden>Следующий блок хранит исходный отпечаток предыдущего, поэтому он не совпадёт с изменённым.</p></div>
+    <div class="q" data-answer="2"><p>2. Работа 40 часов × 8 720 вон, поступление 345 000 вон. Каков результат перекрёстной проверки (допуск 1%)?</p>
+      <button>Совпадение</button><button>Невозможно определить</button><button>Несовпадение</button>
+      <p class="ex" hidden>Ожидаемая сумма 348 800 вон, 1% — 3 488 вон. Разница 3 800 вон превышает этот забор, поэтому это несовпадение.</p></div>
+    <div class="q" data-answer="0"><p>3. Почему в реестре используются псевдонимы вместо номера студента?</p>
+      <button>Чтобы не хранить личные идентификаторы в реестре, который трудно изменить после записи</button><button>Чтобы сократить число символов</button><button>Чтобы повысить балл</button>
+      <p class="ex" hidden>В реестре, который трудно изменить, исходные идентификаторы хранятся только на стороне организации.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">История</p>
+  <h2>От прототипа зимой 2020 года до проекта 2021 года</h2>
+  <p class="desc">Из заявок и планов проекта перенесено только то, что можно открыть публично. Не включены состав участников, доля участия, расходы на персонал, сведения о предпринимателе и контакты.</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Период</th><th>Что сделано</th></tr>
+    <tr><td>Ноябрь 2020</td><td>Связанная заявка на патент: способ защиты пользовательских данных на основе блокчейна и способ предоставления пользовательских данных</td></tr>
+    <tr><td>Декабрь 2020</td><td>Разработка прототипа с использованием банковского открытого API</td></tr>
+    <tr><td>Проект 2021 года</td><td>① анализ области разработки сервиса → ② сбор и предобработка истории → ③ алгоритм проверки истории → ④ тестирование алгоритма и проверка производительности → ⑤ ввод и выборка истории в распределённой книге → ⑥ итоговое тестирование</td></tr>
+  </table></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="box"><b>Планировавшееся применение</b><p>Планировалось внедрение в учебные системы государственных и частных вузов, расширение по программе MY Data, а также сервис запросов по конкурсам, подработке и особым карьерным достижениям для соискателей. Итоговыми результатами были программный API, документация и результаты проверки истории.</p></div>
+    <div class="box"><b>Что сохранено при переработке</b><p>Исходные идентификаторы хранятся вне реестра (только псевдонимы), разделены права записи для разных организаций, а правило «если реестр сломан, балл не выставляется» зафиксировано в коде и тестах.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">Запуск самостоятельно</p>
+  <h2>Запуск сервера на своём компьютере</h2>
+  <p class="desc">Нужен только Python 3.9 или новее. Никаких дополнительных установок не требуется.</p>
+<pre class="code">cd mrobo_legacy_01_kisa/KISA_API_2021
+python -m itsme scores        # баллы трёх примерных студентов
+python -m itsme tamper-demo   # что будет, если изменить одну ячейку реестра?
+python -m itsme serve --port 8021
+curl -H "X-API-Key: demo-key-2021" http://localhost:8021/api/v1/students
+curl -X POST http://localhost:8021/api/v1/records \
+  -H "X-Issuer: workplace" -H "X-Issuer-Key: demo-shop-key" -H "Content-Type: application/json" \
+  -d '{"sid":"S-12d7b20fc908","type":"WORK","date":"2021-08-30","hours":4,"status":"работа"}'
+python -m unittest discover -s tests</pre>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">Индекс знаний</p>
+  <div class="kg"><span>#тонкий_файл</span><span>#альтернативные_данные</span><span>#распределённая_книга</span><span>#хеш_цепочка</span><span>#псевдонимизация</span><span>#открытый_банкинг</span><span>#перекрёстная_проверка</span><span>#взвешенная_сумма</span><span>#балл_добросовестности</span><span>#MY_Data</span><span>#блокчейн</span></div>
+</section>
+
+<div class="talk" data-talk='[["doctor","happy","2017년 공시 기사, 2019년 코인 뉴스, 2021년 성실도 장부까지. 세 사업 모두 「믿을 수 있는 데이터를 쓸모 있는 이야기로」라는 하나로 잇는 흐름이었어요."],["haru","cheer","데이터를 믿기 전에 확인하고, 숫자는 말로 풀고. 이제 저도 할 수 있을 것 같아요!"]]'></div>
+<p><a href="../KISA_API_2019/">← 2019 · API данных Token</a> · <a href="../">Список 3 API</a></p>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">Здесь собраны понятия, методы, соответствия живым организмам, утверждения и открытые вопросы, встречающиеся на этой странице. Ищите, нажимайте на пункт, чтобы увидеть связи с соседними, и переходите к тексту по «Перейти к объяснению».</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">Скачайте индекс знаний вместе с источниками в виде файла. Подходит для Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), а также для объединения нескольких страниц (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "KISA_API_2021__index", "nodes": [{"id": "lab:concept/block", "type": "Concept", "label": {"ko": "블록", "en": "block", "ru": "Блок"}, "page": "KISA_API_2021__index", "anchor": "#step-3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "거래 기록을 묶어 저장하는 단위. 자기 데이터와 이전 블록의 해시를 함께 담는다.", "ru": "Единица, в которой группируются записи. Содержит данные и хеш предыдущего блока."}}, {"id": "lab:method/distributed-ledger", "type": "Method", "label": {"ko": "분산원장", "en": "distributed ledger", "ru": "Распределённая книга"}, "page": "KISA_API_2021__index", "anchor": "#flow", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "같은 거래 장부를 네트워크 참여자들이 각자 한 부씩 저장하고 함께 검증하는 방식.", "ru": "Одна и та же книга учёта транзакций, которую участники сети хранят каждый по экземпляру и проверяют совместно."}}, {"id": "lab:concept/ledger", "type": "Concept", "label": {"ko": "장부", "en": "ledger", "ru": "Реестр"}, "page": "KISA_API_2021__index", "anchor": "#step-3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "거래가 언제, 누구에서 누구에게, 얼마였는지 적어 두는 기록.", "ru": "Запись о том, когда, от кого кому и сколько было переведено."}}, {"id": "lab:concept/hash-function", "type": "Concept", "label": {"ko": "해시", "en": "hash", "ru": "Хеш"}, "page": "KISA_API_2021__index", "anchor": "#ledger-lab", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "임의 길이의 데이터를 고정 길이 문자열로 바꾸는 단방향 함수의 결과. 입력이 조금만 바뀌어도 전혀 다른 값이 나온다.", "ru": "Результат односторонней функции, превращающей данные произвольной длины в строку фиксированной длины. Даже малое изменение входа даёт совсем другое значение."}}, {"id": "lab:concept/fintech", "type": "Concept", "label": {"ko": "핀테크", "en": "fintech", "ru": "Финтех"}, "page": "KISA_API_2021__index", "anchor": "#run", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "금융과 기술의 결합. 금융 서비스를 인터넷·모바일로 옮기고 데이터로 운영하는 사업.", "ru": "Сочетание финансов и технологий. Перенос финансовых услуг в интернет и мобильную среду и управление ими на основе данных."}}, {"id": "lab:concept/weighted-sum", "type": "Concept", "label": {"ko": "가중합", "en": "Weighted sum", "ru": "Взвешенная сумма"}, "page": "KISA_API_2021__index", "anchor": "#step-4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "dl", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "입력마다 가중치를 곱해 더한 값. z = w·x + b.", "ru": "Сумма входов, каждый из которых умножен на свой вес. z = w·x + b."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token", "ru": "Токен"}, "page": "KISA_API_2021__index", "anchor": "#step-2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.", "ru": "Единица, на которые модель разбивает текст для чтения. Может быть меньше слова."}}, {"id": "lab:term/inconsistency", "type": "Concept", "label": {"ko": "불일치", "en": "inconsistency", "ru": "Несовпадение"}, "page": "KISA_API_2021__index", "anchor": "#step-2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "data", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "중복 저장된 같은 데이터가 서로 다른 값을 갖는 상태.", "ru": "Состояние, когда одинаковые данные, сохранённые в нескольких местах, имеют разные значения."}}, {"id": "lab:concept/curl", "type": "Concept", "label": {"ko": "회전", "en": "Curl", "ru": "Ротор"}, "page": "KISA_API_2021__index", "anchor": "#run", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["fin", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "∇×F. 작은 바람개비가 가장 빨리 도는 축과 세기(빠르기의 두 배).", "ru": "∇×F. Ось и сила, при которых маленькая вертушка крутится быстрее всего (удвоенная скорость вращения)."}}, {"id": "lab:topic/blockchain-consensus", "type": "Topic", "label": {"ko": "합의 알고리즘", "en": "Consensus algorithms", "ru": "Алгоритм консенсуса"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/ledger-evolution", "type": "Topic", "label": {"ko": "장부의 진화", "en": "Evolution of ledgers", "ru": "Эволюция реестра"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/fintech-data", "type": "Topic", "label": {"ko": "금융 데이터 분석", "en": "Financial data analytics", "ru": "Анализ финансовых данных"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/linear-algebra", "type": "Topic", "label": {"ko": "선형대수", "en": "Linear algebra", "ru": "Линейная алгебра"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization", "ru": "Токенизация"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normalization-db", "type": "Topic", "label": {"ko": "정규화", "en": "Normalization", "ru": "Регуляризация"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization", "ru": "Анализ и оптимизация"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/block", "p": "lab:broader", "o": "lab:topic/blockchain-consensus", "anchor": "#step-3", "confidence": "medium"}, {"s": "lab:method/distributed-ledger", "p": "lab:broader", "o": "lab:topic/ledger-evolution", "anchor": "#flow", "confidence": "medium"}, {"s": "lab:concept/ledger", "p": "lab:broader", "o": "lab:topic/ledger-evolution", "anchor": "#step-3", "confidence": "medium"}, {"s": "lab:concept/hash-function", "p": "lab:broader", "o": "lab:topic/blockchain-consensus", "anchor": "#ledger-lab", "confidence": "medium"}, {"s": "lab:concept/fintech", "p": "lab:broader", "o": "lab:topic/fintech-data", "anchor": "#run", "confidence": "medium"}, {"s": "lab:concept/weighted-sum", "p": "lab:broader", "o": "lab:topic/linear-algebra", "anchor": "#step-4", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#step-2", "confidence": "medium"}, {"s": "lab:term/inconsistency", "p": "lab:broader", "o": "lab:topic/normalization-db", "anchor": "#step-2", "confidence": "medium"}, {"s": "lab:concept/curl", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#run", "confidence": "medium"}, {"s": "lab:concept/block", "p": "lab:relatedTo", "o": "lab:concept/hash-function", "anchor": "#step-3", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"IT's Me 신용 분석 API · 2021","schema:dateCreated":"2026-12-06","schema:version":"1.1","dct:isPartOf":"KISA 핀테크 API 3종","schema:about":[{"@id":"lab:concept/block"},{"@id":"lab:method/distributed-ledger"},{"@id":"lab:concept/ledger"},{"@id":"lab:concept/hash-function"},{"@id":"lab:concept/fintech"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/block","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"블록","@language":"ko"},{"@value":"block","@language":"en"}],"skos:definition":[{"@value":"거래 기록을 묶어 저장하는 단위. 자기 데이터와 이전 블록의 해시를 함께 담는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#step-3","lab:broader":[{"@id":"lab:topic/blockchain-consensus"}],"skos:broader":[{"@id":"lab:topic/blockchain-consensus"}],"lab:relatedTo":[{"@id":"lab:concept/hash-function"}],"skos:related":[{"@id":"lab:concept/hash-function"}]},{"@id":"lab:method/distributed-ledger","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"분산원장","@language":"ko"},{"@value":"distributed ledger","@language":"en"}],"skos:definition":[{"@value":"같은 거래 장부를 네트워크 참여자들이 각자 한 부씩 저장하고 함께 검증하는 방식.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#flow","lab:broader":[{"@id":"lab:topic/ledger-evolution"}],"skos:broader":[{"@id":"lab:topic/ledger-evolution"}]},{"@id":"lab:concept/ledger","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"장부","@language":"ko"},{"@value":"ledger","@language":"en"}],"skos:definition":[{"@value":"거래가 언제, 누구에서 누구에게, 얼마였는지 적어 두는 기록.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#step-3","lab:broader":[{"@id":"lab:topic/ledger-evolution"}],"skos:broader":[{"@id":"lab:topic/ledger-evolution"}]},{"@id":"lab:concept/hash-function","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"해시","@language":"ko"},{"@value":"hash","@language":"en"}],"skos:definition":[{"@value":"임의 길이의 데이터를 고정 길이 문자열로 바꾸는 단방향 함수의 결과. 입력이 조금만 바뀌어도 전혀 다른 값이 나온다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#ledger-lab","lab:broader":[{"@id":"lab:topic/blockchain-consensus"}],"skos:broader":[{"@id":"lab:topic/blockchain-consensus"}]},{"@id":"lab:concept/fintech","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"핀테크","@language":"ko"},{"@value":"fintech","@language":"en"}],"skos:definition":[{"@value":"금융과 기술의 결합. 금융 서비스를 인터넷·모바일로 옮기고 데이터로 운영하는 사업.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#run","lab:broader":[{"@id":"lab:topic/fintech-data"}],"skos:broader":[{"@id":"lab:topic/fintech-data"}]},{"@id":"lab:concept/weighted-sum","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중합","@language":"ko"},{"@value":"Weighted sum","@language":"en"}],"skos:definition":[{"@value":"입력마다 가중치를 곱해 더한 값. z = w·x + b.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#step-4","lab:broader":[{"@id":"lab:topic/linear-algebra"}],"skos:broader":[{"@id":"lab:topic/linear-algebra"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#step-2","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:term/inconsistency","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"불일치","@language":"ko"},{"@value":"inconsistency","@language":"en"}],"skos:definition":[{"@value":"중복 저장된 같은 데이터가 서로 다른 값을 갖는 상태.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#step-2","lab:broader":[{"@id":"lab:topic/normalization-db"}],"skos:broader":[{"@id":"lab:topic/normalization-db"}]},{"@id":"lab:concept/curl","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"회전","@language":"ko"},{"@value":"Curl","@language":"en"}],"skos:definition":[{"@value":"∇×F. 작은 바람개비가 가장 빨리 도는 축과 세기(빠르기의 두 배).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#run","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:topic/blockchain-consensus","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"합의 알고리즘","@language":"ko"},{"@value":"Consensus algorithms","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"},{"@id":"lab:topic/ledger-evolution","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"장부의 진화","@language":"ko"},{"@value":"Evolution of ledgers","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"},{"@id":"lab:topic/fintech-data","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"금융 데이터 분석","@language":"ko"},{"@value":"Financial data analytics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"},{"@id":"lab:topic/linear-algebra","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"선형대수","@language":"ko"},{"@value":"Linear algebra","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"},{"@id":"lab:topic/normalization-db","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정규화","@language":"ko"},{"@value":"Normalization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "API кредитного анализа IT's Me · 2021", "number": "06", "series": "API финтех KISA 3 типа", "date": "2026-12-06", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/block", "lab:method/distributed-ledger", "lab:concept/ledger", "lab:concept/hash-function", "lab:concept/fintech"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/mrobo_legacy_01_kisa/KISA_API_2021/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ан Сансон (2026). API кредитного анализа IT's Me · 2021. KISA Fintech API ×3, v1.1.", "title_ko": "IT's Me 신용 분석 API · 2021", "series_ko": "KISA 핀테크 API 3종", "suggestedCitation_ko": "안상선 (2026). IT's Me 신용 분석 API · 2021. KISA 핀테크 API 3종, v1.1.", "language": ["ru"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">Автор · Ан Сансон (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · M-Robo Inc.<br>
+Результат проекта поддержки финтех-разработки KISA 2021 года переработан на основе тогдашнего исходного кода. Студенты, записи и баллы — вымышленные примеры, не реальная кредитная оценка.</div></footer>
+
+<script>
+(function(){
+  var st=document.getElementById('st'),sc=document.getElementById('score'),cc=document.getElementById('cc'),raw=document.getElementById('raw'),rep=document.getElementById('rep');
+  var NM={attendance:'Посещаемость',punctuality:'Приход вовремя',work:'Выполнение работы',wage_match:'Совпадение выплат',tenure:'Срок записей'};
+  var W={attendance:.30,punctuality:.15,work:.30,wage_match:.15,tenure:.10};
+  function grade(s){return s>=820?['A',1.5]:s>=740?['B',1.0]:s>=660?['C',0.5]:['D',0];}
+  Lab.getJSON('api/v1/students.json').then(function(d){
+    d.items.forEach(function(s){var o=document.createElement('option');o.value=s.sid;o.textContent=s.alias+' ('+s.sid+')';st.appendChild(o);});
+    st.addEventListener('change',show);show();
+  });
+  function show(){
+    var sid=st.value,base='api/v1/students/'+sid+'/';rep.href=base+'report.html';
+    Promise.all([Lab.getJSON(base+'score.json'),Lab.getJSON(base+'crosscheck.json'),Lab.getJSON(base+'records.json')]).then(function(r){
+      var s=r[0];sc.textContent='';
+      var h=Lab.el('div','');h.style.fontSize='34px';h.style.fontWeight='800';h.textContent=s.score+'балла · '+s.grade+'Класс';sc.appendChild(h);
+      sc.appendChild(Lab.el('div','','Примерная скидка по ставке '+s.rate_discount_pp+'%p'));
+      Object.keys(NM).forEach(function(k){var row=Lab.el('div','');row.style.margin='6px 0';
+        row.appendChild(Lab.el('small','',NM[k]+' '+(s.features[k]*100).toFixed(1)+'% → +'+s.contrib[k]+'п.п.'));
+        var b=Lab.el('div','bar'),i=Lab.el('i');i.style.width=(s.features[k]*100)+'%';b.appendChild(i);row.appendChild(b);sc.appendChild(row);});
+      var t='<table class="tbl"><tr><th>Месяц</th><th>Ожидаемая зарплата</th><th>Поступление</th><th>Результат</th></tr>';
+      r[1].items.forEach(function(c){t+='<tr><td>'+c.month+'</td><td>'+c.expected.toLocaleString('ko-KR')+'</td><td>'+c.deposited.toLocaleString('ko-KR')+'</td><td>'+(c.match?'<span class="pill ok">Совпадение</span>':'<span class="pill no">Несовпадение</span>')+'</td></tr>';});
+      cc.innerHTML='<b>Перекрёстная проверка через открытый банкинг</b>'+t+'</table>';
+      raw.textContent='GET /api/v1/students/'+sid+'/score\nX-API-Key: demo-key-2021\n\n'+JSON.stringify(s,null,1);
+      buildChain(sid,r[2].attendance.slice(0,5));
+    });
+  }
+  /* 장부 실험: 브라우저 SHA-256 (서버의 ledger.py와 같은 원리) */
+  var chainData=[],chainEl=document.getElementById('chain'),vres=document.getElementById('vres');
+  function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');}
+  function sha(s){if(!(window.crypto&&crypto.subtle))return Promise.reject(new Error('Этот браузер не поддерживает SHA-256'));return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(hex);}
+  function core(b){return JSON.stringify({index:b.index,payload:b.payload,prev_hash:b.prev_hash});}
+  function buildChain(sid,recs){
+    chainData=[];var prev='0'.repeat(64),p=Promise.resolve();
+    recs.forEach(function(r,i){p=p.then(function(){var b={index:i,payload:{sid:sid,date:r.date,course:r.course,status:r.status},prev_hash:prev,orig:r.status};
+      return sha(core(b)).then(function(h){b.hash=h;prev=h;chainData.push(b);});});});
+    p.then(function(){draw();vres.textContent='';}).catch(function(e){vres.textContent=e.message;});
+  }
+  function draw(bad){
+    chainEl.textContent='';
+    chainData.forEach(function(b,i){var d=Lab.el('div','blkc'+(bad==null?'':(i<bad?' ok':' no')));
+      d.appendChild(Lab.el('b','','Блок '+i));d.appendChild(Lab.el('div','',b.payload.date+' '+b.payload.course));
+      var s=document.createElement('select');['Присутствие','Опоздание','Отсутствие'].forEach(function(v){var o=document.createElement('option');o.textContent=v;s.appendChild(o);});
+      s.value=b.payload.status;s.setAttribute('aria-label','Блок '+i+' посещаемость');s.addEventListener('change',function(){b.payload.status=s.value;check();});d.appendChild(s);
+      d.appendChild(Lab.el('code','','Предыдущий отпечаток '+b.prev_hash.slice(0,10)+'…'));d.appendChild(Lab.el('code','','Свой отпечаток '+b.hash.slice(0,10)+'…'));chainEl.appendChild(d);});
+  }
+  function check(){
+    var prev='0'.repeat(64),i=0;
+    function step(){if(i>=chainData.length){draw(chainData.length);vres.innerHTML='<span class="pill ok">Проверка пройдена</span>';return;}
+      var b=chainData[i];
+      if(b.prev_hash!==prev){draw(i);vres.innerHTML='<span class="pill no">Блок '+i+'нарушен: отпечаток предыдущего блока не совпадает</span>';return;}
+      sha(core(b)).then(function(h){if(h!==b.hash){draw(i);vres.innerHTML='<span class="pill no">Блок '+i+'нарушен: содержимое изменено</span>';return;}prev=b.hash;i++;step();});}
+    step();
+  }
+  document.getElementById('verify').addEventListener('click',check);
+  document.getElementById('reset').addEventListener('click',function(){chainData.forEach(function(b){b.payload.status=b.orig;});check();});
+  /* 점수 계산기 */
+  var box=document.getElementById('sliders'),calc=document.getElementById('calc'),V={attendance:.9,punctuality:.8,work:.9,wage_match:1,tenure:.5};
+  Object.keys(NM).forEach(function(k){var row=Lab.el('div','ctl');var lab=Lab.el('label','',NM[k]+' ');lab.style.minWidth='120px';
+    var r=document.createElement('input');r.type='range';r.min=0;r.max=100;r.value=V[k]*100;r.setAttribute('aria-label',NM[k]);
+    var out=Lab.el('span','',r.value+'%');r.addEventListener('input',function(){V[k]=r.value/100;out.textContent=r.value+'%';calcIt();});
+    row.appendChild(lab);row.appendChild(r);row.appendChild(out);box.appendChild(row);});
+  function calcIt(){var sum=0,parts=[];Object.keys(W).forEach(function(k){sum+=W[k]*V[k];parts.push(W[k].toFixed(2)+'×'+V[k].toFixed(2));});
+    var s=Math.round(300+600*sum),g=grade(s);calc.innerHTML='';calc.appendChild(Lab.el('div','','300 + 600 × ('+parts.join(' + ')+') = 300 + 600 × '+sum.toFixed(4)));
+    calc.appendChild(Lab.el('b','',s+'балла · '+g[0]+'класс · примерная скидка '+g[1]+'%p'));}
+  calcIt();
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "mrobo_legacy_01_kisa_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Money-Robo 投資秘書API · 2017</title>
+<meta name="description" content="2017年KISA フィンテックAPI開発支援事業で作った、ロボットジャーナリズム投資秘書APIを当時のソースコードをもとに再実装したサービス紹介">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Money-Robo 投資秘書API（2017）">
+<meta property="og:description" content="公示・株価データを証券記事に変えるロボットジャーナリズムAPI">
+<meta property="og:image" content="https://adminmrobo.github.io/ahnboat_lab_cover_status/thumbs/chars/hero/jupanbot.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<script src="../assets/lab.js"></script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Money-Robo 投資秘書API · 2017">
+<meta name="dc.title" content="Money-Robo 投資秘書API · 2017">
+<meta name="dc.date" content="2026-12-06">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="KISA フィンテック API 3 種">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>KISA フィンテックAPI · 2017</b>
+<nav><a href="#summary">3行要約</a><a href="#flow">全体像</a><a href="#step-1">ステップ</a><a href="#demo">実際に試す</a><a href="#api">API仕様</a><a href="#history">当時の記録</a><a href="#run">実行</a><a href="../">← 3種の一覧</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">2017 · フィンテックAPI開発支援事業</span>
+  <h1>Money-Robo 投資秘書API<br>一件の公示が一本の記事になるまで</h1>
+  <p class="lead">金融監督院の公示と取引所の株価を集め、個人投資家が読みやすい証券記事に変えるロボットジャーナリズムAPIです。</p>
+  <div class="crewrow"><img data-crew="doctor:happy" alt="博士"><img data-crew="haru:explain" alt="助手のハル"><img data-crew="jupanbot:cheer" alt="アバボット"><img data-crew="fruitfly:think" alt="ショウジョウバエ研究員"></div>
+  <p class="note-origin">このサービスは2017年に韓国インターネット振興院（KISA）フィンテックAPI開発支援事業で（株）M-Roboが作った「投資家向けカスタム投資秘書サービス」を、<b>当時作られたソースコードをもとに今あらためて再実装したもの</b>です。データは名前の末尾に（仮想）を付けた仮想企業の例示値です。</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>初めての方へ — このページを3行で</b>
+    <ol>
+      <li><b>何を:</b> 企業の公示（会社が知らせる公式発表）と株価を集め、人が書いたような記事を自動で作ります。</li>
+      <li><b>なぜ大事か:</b> 大型株の記事は多いのですが、個人投資家がよく買う中小型株のニュースは記事になりにくいものでした。</li>
+      <li><b>業務では:</b> アプリ・チャットボットの開発者が、APIを一度呼ぶだけで「今日この会社に何があったか」を記事の形で受け取って使えます。</li>
+    </ol>
+    <p style="margin:10px 0 0">コードと数式を知らなくても、最後まで読めます。</p>
+    <details><summary>英語略語の解説</summary>
+      <p>API = プログラム同士がデータをやり取りする窓口 · DART = 金融監督院の電子公示システム · KRX = 韓国取引所 · DB = データベース · LOD = リンクト・オープン・データ（資源ごとに住所を付けてつなぐ方式） · URI = 資源の固有住所</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="crew">
+  <p class="kicker">登場人物</p>
+  <h2>今日の研究室の仲間たち</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="crew"><img data-crew="doctor:explain" alt=""><div><b>博士</b><span>研究室の責任者で案内役の先生。「なぜそうするのか」からまず話します。</span></div></div>
+    <div class="crew"><img data-crew="haru:think" alt=""><div><b>助手のハル</b><span>数式は苦手ですが、最後まで質問してくれます。みなさんの代わりに質問します。</span></div></div>
+    <div class="crew"><img data-crew="jupanbot:happy" alt=""><div><b>アバボット</b><span>古いMoney-Roboロボット記者の後輩。計算は速いのですが、結論を急ぎます。</span></div></div>
+    <div class="crew"><img data-crew="fruitfly:think" alt=""><div><b>ショウジョウバエ研究員</b><span>数字を疑う担当。「これ一度押してみて」が口ぐせです。</span></div></div>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">なぜ作ったのか</p>
+  <h2>公示はただなのに、読むのは難しい</h2>
+  <div class="talk" data-talk='[["doctor","explain","여러분이 어떤 중소형주를 갖고 있다고 해 봐요. 그 회사가 오늘 공급계약을 맺었다는 걸 어디서 알 수 있을까요?"],["haru","think","전자공시에 올라온다고 들었는데… 들어가 보면 표와 숫자만 가득해서 무슨 뜻인지 모르겠어요."],["doctor","calm","맞아요. 정보는 공개돼 있지만 읽기 어렵고, 신문 기사는 큰 회사 위주로만 나옵니다. 그 빈틈을 로봇기자가 메우는 게 이 API의 목표였어요."]]'></div>
+  <div class="daily">
+    <div><b>日常でいえば</b>管理事務所の掲示板に貼られた回覧を、ご近所さんにわかりやすく要約してグループチャットに上げてあげること</div>
+    <div><b>証券の現場では</b>公示が出ると数秒のうちに「OO、第3四半期の営業利益39.7%増」のような記事が出ること</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">全体像</p>
+  <h2>五段階で自動化した記事工場</h2>
+  <p class="desc">当時の報告書が決めた順番そのままです。前の段階の限界が次の段階を呼び出します。</p>
+  <div class="flow">
+    <a href="#step-1"><b>① モニタリング・クロール</b>公示と株価を集める</a>
+    <a href="#step-2"><b>② イベント抽出</b>記事になる公示だけ選ぶ</a>
+    <a href="#step-3"><b>③ 2つのDB</b>探す用と中身用に分けて入れる</a>
+    <a href="#step-4"><b>④ 記事作成</b>数字を文章に変える</a>
+    <a href="#step-5"><b>⑤ API配布</b>認証キーで取り出して使う</a>
+  </div>
+</section>
+
+<section class="step" id="step-1">
+  <h3 class="t">① データのモニタリングとクロール</h3><span class="chip">方法: 決めたイベントが起きたときだけ取得</span>
+  <div class="talk" data-talk='[["doctor","explain","하루에 올라오는 공시는 수백 건이에요. 사람이 계속 새로고침할 수는 없겠죠?"],["jupanbot","cheer","그럼 1초마다 전부 다 긁어 오면 되죠! 많을수록 좋잖아요!"],["fruitfly","think","잠깐, 너무 자주 부르면 공시 쪽에서 막아 버려. 당시에도 그런 일이 있었다던데?"]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>なぜこの方法を使うのか</h3>
+      <p>すべての公示を取り続けると、元のサーバーが接続を遮断します。当時も公示APIが時々遮断されてサービスが揺らぎました。そこで<b>あらかじめ決めたイベントが起きたときだけ</b>取得する方式を選びました。</p>
+      <p class="easy">簡単にいえば：宅配が来たという通知が来たときだけ玄関に出て確かめること</p></div>
+    <div class="box"><h3>再実装で変えた点</h3>
+      <p>当時のPythonクローラーの構造はそのままにして、リポジトリの既定値を仮想データに変えました。実際の公示が必要なら、今のOpenDART認証キーを入れて同じイベントルールで一覧を受け取ります。</p></div>
+  </div>
+  <p class="limit">この段階の限界: 集めた公示のうちどれが記事になるかは、まだわかりません。→ ② イベント抽出</p>
+</section>
+
+<section class="step" id="step-2">
+  <h3 class="t">② イベント抽出と整合性チェック</h3><span class="chip">方法: 公示のタイトル規則で分類 + 株価の検査</span>
+  <div class="talk" data-talk='[["doctor","explain","기사가 되는 공시는 다섯 가지로 정했어요. 실적 발표, 공급계약, 자사주 취득, 유상증자, 최대주주 변경."],["haru","think","시세는 숫자니까 그냥 믿으면 되는 거 아니에요?"],["fruitfly","explain","크롤링하다 숫자가 한 칸 밀리면 고가가 종가보다 낮게 들어오기도 해. 그걸 먼저 걸러야 기사가 틀리지 않아."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>なぜ先に検査するのか</h3>
+      <p>記事は一度出ると直しにくいものです。そこで保存する前に「一日の中で一番高い値は始値・終値より低いはずがない」といった当たり前のルールを機械に確かめさせました。</p>
+      <p class="easy">簡単にいえば：レシートの合計が品目の合計より小さければ、まず疑うこと</p></div>
+    <div class="box math"><h3>数式が苦手な助手が代わりに質問します</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>助手のハル</b>不等号がいくつも並んだ式は、どう読めばいいんですか？</div></div>
+      <span class="f">安値 ≤ min(始値, 終値) ≤ max(始値, 終値) ≤ 高値</span>
+      <table><tr><th>部品</th><th>読み方と意味</th></tr>
+        <tr><td>≤</td><td>「以下」。左が右を超えない</td></tr>
+        <tr><td>min( )</td><td>「ミン」。括弧の中で一番小さい値</td></tr>
+        <tr><td>max( )</td><td>「マックス」。括弧の中で一番大きい値</td></tr></table>
+      <p><b>数字で一度やってみる</b> 始値12,450ウォン、終値13,020ウォン、高値12,900ウォンなら、max = 13,020ウォンなのに高値がそれより低いです。ルール違反なので保存しません。</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>助手のハル</b>学校で習った不等式そのままですね。並べるルールだったんですね！</div></div>
+    </div>
+  </div>
+  <p class="limit">この段階の限界: 選んだ公示と株価を、どこにどう入れれば速く探せるでしょうか？→ ③ 2つのDB</p>
+</section>
+
+<section class="step" id="step-3">
+  <h3 class="t">③ 探す用DBと中身用DB、そして住所付け</h3><span class="chip">設定: Search DB · Main DB · LODアドレス</span>
+  <div class="talk" data-talk='[["doctor","explain","도서관을 떠올려 볼까요? 색인 카드함과 책장이 따로 있죠."],["jupanbot","happy","한 테이블에 다 넣으면 더 간단하지 않나요?"],["doctor","calm","검색은 가벼운 색인만 훑어야 빠릅니다. 본문은 필요할 때만 꺼내요. 당시에도 이렇게 둘로 나눴어요."]]'></div>
+  <div class="box why"><h3>なぜこう分けるのか</h3>
+    <p>① Search DBには、会社・日付・イベントの種類・タイトルといったメタデータだけを入れます。② Main DBには公示の本文、株価、作った記事を入れます。③ すべての資源に<code>…/lod/article/A2017…</code>のような固有住所（URI）を付け、記事から元の公示へすぐたどれるようにしました。</p>
+    <p class="easy">簡単にいえば：本ごとに請求記号を付けておけば、どの目録からでもその本にすぐたどり着けること</p>
+  </div>
+  <div class="daily"><div><b>当時</b>MySQLのリレーショナルDB、AWSクラウド</div><div><b>再実装</b>インストール不要で動くSQLite、同じ二系統の構造</div></div>
+  <p class="limit">この段階の限界: データは整理できましたが、まだ人が読む文章ではありません。→ ④ 記事作成</p>
+</section>
+
+<section class="step" id="step-4">
+  <h3 class="t">④ 数字を文章に — ロボット記者</h3><span class="chip">方法: イベントごとの記事の型（テンプレート） + 計算</span>
+  <div class="talk" data-talk='[["doctor","explain","기사 제목에 「영업이익 39.7% 늘어」가 들어가려면 무엇을 계산해야 할까요?"],["haru","think","올해 숫자랑 작년 숫자를 비교하는 거죠? 그런데 왜 빼고 나서 또 나눠요?"],["doctor","calm","좋은 질문이에요. 여기서 한 번 멈춰도 괜찮아요. 아래 상자에서 같이 해 봐요."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>なぜこの計算を使うのか</h3>
+      <p>「17億円増えた」だけでは大きいか小さいかわかりません。元の大きさと比べて初めて意味が出ます。そこで、<b>増えた分を元の額で割った割合</b>、つまり増減率をタイトルに書きます。</p>
+      <p>文章はイベントごとに決めた型に数字をはめ込み、末尾の音に合わせて「は／が」を選んで自然にします。</p>
+      <p class="easy">簡単にいえば：身長が5cm伸びたという話も、子どもには大きく、大人には小さいのと同じ理屈</p></div>
+    <div class="box math"><h3>数式が苦手な助手が代わりに質問します</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>助手のハル</b>増減率の式に絶対値の記号まであるのは、なぜですか？</div></div>
+      <span class="f">増減率(%) = (今回の値 − 前回の値) ÷ |前回の値| × 100</span>
+      <table><tr><th>部品</th><th>読み方と意味</th></tr>
+        <tr><td>今回の値 − 前回の値</td><td>増えた（または減った）量</td></tr>
+        <tr><td>| |</td><td>「絶対値」。マイナスでも大きさだけを見る。前年が赤字でも向きが逆転しないように</td></tr>
+        <tr><td>× 100</td><td>割合をパーセントに変える</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 한빛반도체(가상) 영업이익: 이번 6,120백만 원, 지난 4,380백만 원. (6,120 − 4,380) ÷ 4,380 = 1,740 ÷ 4,380 ≈ 0.397 → <b>39.7%</b> 늘었습니다.</p>
+      <p class="easy">学校の数学でいえば：割合と百分率、そして数直線上の距離を測る絶対値</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>助手のハル</b>引き算で「どれだけ」、割り算で「もとに比べてどれだけ」なんですね。</div></div>
+    </div>
+  </div>
+  <p>最後の段落は、株価DBから公示当日の株価と出来高を取り出して「株価は前日より7.68%上がった。出来高は直近5営業日平均の4.7倍だった」のように書きます。この数字は業務では「市場がこのニュースをどれだけ大きく受け止めたか」を意味します。</p>
+  <p class="limit">この段階の限界: 記事があっても、他のサービスが受け取る窓口が必要です。→ ⑤ API配布</p>
+</section>
+
+<section class="step" id="step-5">
+  <h3 class="t">⑤ APIで外へ出す — 認証キー一つで済む</h3><span class="chip">設定: 認証キー(User Key) · JSONの応答</span>
+  <div class="talk" data-talk='[["doctor","explain","챗봇을 만드는 회사가 「오늘 새솔에너지 소식」을 묻는다면, 우리 API는 무엇을 돌려줘야 할까요?"],["jupanbot","cheer","기사 전문이요! 제목, 본문, 날짜까지 한 번에요!"],["fruitfly","think","그리고 아무나 못 쓰게 키 확인도. 키 없이 부르면 401로 돌려보내는지 아래에서 눌러 봐."]]'></div>
+  <p>当時は10月に「User Keyテスト」とユーザーシナリオごとのイベント連携を終え、11月にAPIサービスとチャットボット連携の試験を終えました。再実装したサーバーも同じ順番で認証キーを確かめてから、JSONを返します。</p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">実際に試す</p>
+  <h2>銘柄を選ぶと、ロボット記者が記事を書きます</h2>
+  <p class="desc">この画面は、サーバーが作ったAPIの応答をそのまま固定したコピー（<code>api/v1/</code>）を読みます。自分でサーバーを立ち上げれば、同じ応答がリアルタイムで返ってきます。</p>
+  <div class="lab">
+    <div class="ctl"><label>銘柄 <select id="co"></select></label><span id="coinfo" style="color:var(--sub);font-size:14px"></span></div>
+    <div id="chart"></div>
+    <div class="out article" id="art" style="margin-top:12px">読み込み中…</div>
+    <details><summary>この画面が呼んだAPIと応答を見る</summary><pre class="code" id="raw"></pre></details>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AIの判断コーナー</p>
+    <h2 style="margin-top:0">ロボット記者の最初の原稿、どこがおかしいでしょうか？</h2>
+    <p>再実装の途中で、実際にこんな文が出ました。「純利益は-9億ウォンで、前年同期の9億ウォンと比べて業績が振るわなかった。」</p>
+    <div class="talk" data-talk='[["jupanbot","cheer","계산은 정확해요! -9억은 -9억이잖아요!"],["fruitfly","think","숫자는 맞는데 신문에 「순이익 -9억원」이라고 쓰는 사람은 없지. 뭐라고 써야 해?"],["doctor","explain","손실이 나면 「순손실 9억원」으로 써야 읽는 사람이 헷갈리지 않아요. 계산이 맞아도 표현이 맞는지 한 번 더 보는 습관, 그게 AI 결과를 판단하는 힘입니다."]]'></div>
+    <p>今のサーバーは「純損失9億ウォンを計上した。前年同期（純利益9億ウォン）と比べると業績が振るわなかった。」と書きます。上の実験でガラムゲームズ（仮想）を選んで確かめてみてください。</p>
+  </div>
+</section>
+
+<section class="blk" id="api">
+  <p class="kicker">API仕様</p>
+  <h2>エンドポイント</h2>
+  <p class="desc">すべての<code>/api/</code>リクエストには、ヘッダー<code>X-API-Key</code>またはクエリ<code>crtfc_key</code>が必要です（デモ用キー<code>demo-key-2017</code>）。</p>
+  <div class="scroll"><table class="tbl endpoints">
+    <tr><th>リクエスト</th><th>返すもの</th></tr>
+    <tr><td>GET /api/v1/companies</td><td>銘柄一覧（銘柄番号crp_cd、市場、業種）</td></tr>
+    <tr><td>GET /api/v1/events</td><td>記事にするイベント5種類</td></tr>
+    <tr><td>GET /api/v1/disclosures?crp_cd=&amp;date=</td><td>イベント公示（新しい順）</td></tr>
+    <tr><td>GET /api/v1/prices/{crp_cd}?days=20</td><td>日足の株価（始値・高値・安値・終値・出来高）</td></tr>
+    <tr><td>GET /api/v1/articles?crp_cd=&amp;date=</td><td>自動作成された記事一覧</td></tr>
+    <tr><td>GET /api/v1/articles/{id}</td><td>記事1本（タイトル、リード、段落、元の公示の住所）</td></tr>
+    <tr><td>GET /api/v1/search?q=</td><td>Search DBのタイトル検索</td></tr>
+    <tr><td>GET /lod/{company|disclosure|article}/{key}</td><td>LODアドレスで資源を直接開く（キー不要）</td></tr>
+  </table></div>
+  <details><summary>応答の例</summary><pre class="code">{
+ "headline": "ハンビット半導体（仮想）、2017年第3四半期の営業利益39.7%増… 61億ウォン",
+ "paragraphs": ["ハンビット半導体（仮想）は2017年第3四半期の連結ベースで売上高412億ウォン、…"],
+ "uri": ".../lod/article/A20171101000101",
+ "source": ".../lod/disclosure/20171101000101"
+}</pre></details>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">確認クイズ</p>
+  <h2>3問で整理する</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. 公示を1秒ごとにすべて取りに行かず、「決めたイベント」だけを取得した最大の理由は？</p>
+      <button>記事の数を減らすため</button><button>元のサーバーが接続を遮断するおそれがあるため</button><button>DBが一つしかないため</button>
+      <p class="ex" hidden>元のAPIが時々遮断されることが実際にあり、そのためイベントベースで取得しました。</p></div>
+    <div class="q" data-answer="2"><p>2. 売上高が335億から412億になったとき、増減率はおよそいくつでしょうか？</p>
+      <button>7.7%</button><button>18.7%</button><button>23.0%</button>
+      <p class="ex" hidden>(412 − 335) ÷ 335 = 77 ÷ 335 ≈ 0.230 → 23.0%です。</p></div>
+    <div class="q" data-answer="0"><p>3. Search DBに入れるものは？</p>
+      <button>会社・日付・イベントの種類のようなメタデータ</button><button>記事の本文すべて</button><button>認証キーの一覧</button>
+      <p class="ex" hidden>探す用DBは軽く、本文はMain DBに置きます。</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">当時の記録</p>
+  <h2>2017年4月から11月まで</h2>
+  <p class="desc">最終結果報告書で公開してよい日程と成果だけを移しました。担当者の情報や事業費の執行内容は載せません。</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>時期</th><th>行ったこと</th></tr>
+    <tr><td>4月</td><td>機能・プロセス設計：クロール → 分析 → 作成 → 公開 → ボットの手続き定義</td></tr>
+    <tr><td>5月</td><td>サービスの主要機能の定義（検索値・検索範囲）、クロールの手続きとローカル・クラウドDBの構築</td></tr>
+    <tr><td>6月</td><td>クロール対象の選定：金融監督院の企業公示（DART）、取引所の公示（KIND）。Pythonクローラーの作成</td></tr>
+    <tr><td>7月</td><td>性能試験：企業の業績発表イベントで、エラーなくデータを抜き出してレポートすること</td></tr>
+    <tr><td>8月</td><td>DB設計：Search DB（メタデータ）・Main DB（詳細な内容）に分ける</td></tr>
+    <tr><td>9月</td><td>API モジュール設計：モッキング用の流れの構成</td></tr>
+    <tr><td>10月</td><td>APIモジュールの構築：認証キーの試験、ユーザーシナリオとイベントの連携</td></tr>
+    <tr><td>11月</td><td>APIサービスの開発完了、チャットボット連携の試験</td></tr>
+  </table></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="box"><b>成果</b><p>メディア分野で初の売上を上げ、同じ年に創業先導大学に選ばれました。年末にはマレーシアのフィンテックロード・デモデイで発表企業に選ばれ、この技術は「ロボットジャーナリズムを用いた投資情報キュレーション」の特許出願へつながりました。</p></div>
+    <div class="box"><b>学んだこと → 再実装に反映</b><p>元のAPIが遮断される問題を経験したため、再実装したサーバーは元のデータ源から分離したリポジトリで応答し、元のデータ源との連携（OpenDART）は選択モジュールとして切り離しました。</p></div>
+  </div>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">実際に実行する</p>
+  <h2>自分のパソコンでサーバーを立ち上げる</h2>
+  <p class="desc">Python 3.9以上があれば十分です。追加のインストールは不要です。</p>
+<pre class="code">git clone https://github.com/adminmrobo/mrobo_legacy_01_kisa
+cd mrobo_legacy_01_kisa/KISA_API_2017
+python -m moneyrobo articles          # 例の記事を出力
+python -m moneyrobo serve --port 8017 # APIサーバー
+curl -H "X-API-Key: demo-key-2017" "http://localhost:8017/api/v1/articles?crp_cd=900010"
+python -m unittest discover -s tests  # 試験</pre>
+  <details><summary>実際の公示に切り替えるには（知らなくても大丈夫です）</summary><pre class="code">DART_API_KEY=取得したキー python -m moneyrobo dart --date 20171101</pre><p>OpenDARTの認証キーでその日の公示一覧を受け取り、同じ5つのイベントルールで選びます。</p></details>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">知識索引</p>
+  <div class="kg"><span>#ロボットジャーナリズム</span><span>#企業公示</span><span>#DART</span><span>#増減率</span><span>#整合性検査</span><span>#SearchDB</span><span>#MainDB</span><span>#リンクトオープンデータ</span><span>#認証キー</span><span>#フィンテックAPI</span></div>
+</section>
+
+<div class="talk" data-talk='[["doctor","happy","공시 한 건이 기사 한 편이 되는 길, 끝까지 따라오셨어요. 다음은 2019년, 같은 기술을 암호화폐로 넓힌 이야기입니다."],["jupanbot","cheer","선배 로봇기자가 코인 기사도 썼다고요? 보러 가요!"]]'></div>
+<p><a href="../KISA_API_2019/">→ 2019 · 暗号資産Tokenデータ API</a></p>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念、方法、生物との対応、主張、未解決の問いを一か所にまとめた。検索して、項目を押せば隣との関係が見られ、「説明を見に行く」で本文に戻れる。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典とともにファイルでダウンロードする。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使える。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "KISA_API_2017__index", "nodes": [{"id": "lab:concept/fintech", "type": "Concept", "label": {"ko": "핀테크", "en": "fintech", "ja": "フィンテック"}, "page": "KISA_API_2017__index", "anchor": "#history", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "금융과 기술의 결합. 금융 서비스를 인터넷·모바일로 옮기고 데이터로 운영하는 사업.", "ja": "金融と技術の結合。金融サービスをインターネット・モバイルへ移し、データで運営する事業。"}}, {"id": "lab:concept/integrity", "type": "Concept", "label": {"ko": "무결성", "en": "integrity", "ja": "整合性"}, "page": "KISA_API_2017__index", "anchor": "#step-2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "데이터가 허락 없이 바뀌지 않았음이 보장되는 성질.", "ja": "データが許可なく変えられていないことが保証される性質。"}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token", "ja": "トークン（字句）"}, "page": "KISA_API_2017__index", "anchor": "#step-2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.", "ja": "モデルが文章を読む単位。単語より細かく分かれることもある。"}}, {"id": "lab:concept/contingency-disclosure", "type": "Concept", "label": {"ko": "공시", "en": "Disclosure", "ja": "公示"}, "page": "KISA_API_2017__index", "anchor": "#api", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["fin", "acct"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:topic/fintech-data", "type": "Topic", "label": {"ko": "금융 데이터 분석", "en": "Financial data analytics", "ja": "金融データ分析"}, "page": "KISA_API_2017__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/blockchain-consensus", "type": "Topic", "label": {"ko": "합의 알고리즘", "en": "Consensus algorithms", "ja": "合意アルゴリズム"}, "page": "KISA_API_2017__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization", "ja": "トークン化"}, "page": "KISA_API_2017__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/contingency-disclosure", "type": "Topic", "label": {"ko": "공시", "en": "Disclosure", "ja": "公示"}, "page": "KISA_API_2017__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["acct"], "match": []}], "edges": [{"s": "lab:concept/fintech", "p": "lab:broader", "o": "lab:topic/fintech-data", "anchor": "#history", "confidence": "medium"}, {"s": "lab:concept/integrity", "p": "lab:broader", "o": "lab:topic/blockchain-consensus", "anchor": "#step-2", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#step-2", "confidence": "medium"}, {"s": "lab:concept/contingency-disclosure", "p": "lab:broader", "o": "lab:topic/contingency-disclosure", "anchor": "#api", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"Money-Robo 투자비서 API · 2017","schema:dateCreated":"2026-12-06","schema:version":"1.1","dct:isPartOf":"KISA 핀테크 API 3종","schema:about":[{"@id":"lab:concept/fintech"},{"@id":"lab:concept/integrity"},{"@id":"lab:concept/token"},{"@id":"lab:concept/contingency-disclosure"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/fintech","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"핀테크","@language":"ko"},{"@value":"fintech","@language":"en"}],"skos:definition":[{"@value":"금융과 기술의 결합. 금융 서비스를 인터넷·모바일로 옮기고 데이터로 운영하는 사업.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2017__index","lab:anchor":"#history","lab:broader":[{"@id":"lab:topic/fintech-data"}],"skos:broader":[{"@id":"lab:topic/fintech-data"}]},{"@id":"lab:concept/integrity","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"무결성","@language":"ko"},{"@value":"integrity","@language":"en"}],"skos:definition":[{"@value":"데이터가 허락 없이 바뀌지 않았음이 보장되는 성질.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2017__index","lab:anchor":"#step-2","lab:broader":[{"@id":"lab:topic/blockchain-consensus"}],"skos:broader":[{"@id":"lab:topic/blockchain-consensus"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2017__index","lab:anchor":"#step-2","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/contingency-disclosure","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"공시","@language":"ko"},{"@value":"Disclosure","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"KISA_API_2017__index","lab:anchor":"#api","lab:broader":[{"@id":"lab:topic/contingency-disclosure"}],"skos:broader":[{"@id":"lab:topic/contingency-disclosure"}]},{"@id":"lab:topic/fintech-data","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"금융 데이터 분석","@language":"ko"},{"@value":"Financial data analytics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2017__index","lab:anchor":"#kg"},{"@id":"lab:topic/blockchain-consensus","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"합의 알고리즘","@language":"ko"},{"@value":"Consensus algorithms","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2017__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2017__index","lab:anchor":"#kg"},{"@id":"lab:topic/contingency-disclosure","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"공시","@language":"ko"},{"@value":"Disclosure","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2017__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Money-Robo 投資秘書API · 2017", "number": "01", "series": "KISA フィンテック API 3 種", "date": "2026-12-06", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/fintech", "lab:concept/integrity", "lab:concept/token", "lab:concept/contingency-disclosure"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/mrobo_legacy_01_kisa/KISA_API_2017/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "安相善（2026）．Money-Robo 投資秘書API · 2017．KISA フィンテックAPI 3種，v1.1．", "title_ko": "Money-Robo 투자비서 API · 2017", "series_ko": "KISA 핀테크 API 3종", "suggestedCitation_ko": "안상선 (2026). Money-Robo 투자비서 API · 2017. KISA 핀테크 API 3종, v1.1.", "language": ["ja"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">文・安相善（<a href="https://ahnboat.xyz/">ahnboat.xyz</a>）· （株）M-Robo<br>
+2017年KISAフィンテックAPI開発支援事業の成果を、当時のソースコードをもとに再実装しました。企業名に（仮想）が付くデータはすべて例示であり、投資の勧誘ではありません。</div></footer>
+
+<script>
+(function(){
+  var co=document.getElementById('co'),art=document.getElementById('art'),raw=document.getElementById('raw'),chart=document.getElementById('chart'),info=document.getElementById('coinfo');
+  var EV={EARNINGS:'業績',SUPPLY_CONTRACT:'契約',BUYBACK:'自己株式',RIGHTS_OFFERING:'増資',MAJOR_HOLDER:'最大株主'};
+  Lab.getJSON('api/v1/companies.json').then(function(d){
+    d.items.forEach(function(c){var o=document.createElement('option');o.value=c.crp_cd;o.textContent=c.name+' ('+c.crp_cd+')';o.dataset.info=c.market+' · '+c.sector;co.appendChild(o);});
+    var want=(location.hash.match(/crp=(\d{6})/)||[])[1];if(want)co.value=want;
+    co.addEventListener('change',show);show();
+  }).catch(function(e){art.textContent='データを読み込めませんでした: '+e.message;});
+  function show(){
+    var cd=co.value;info.textContent=co.selectedOptions[0].dataset.info;
+    Promise.all([Lab.getJSON('api/v1/prices/'+cd+'.json'),Lab.getJSON('api/v1/articles/by_company/'+cd+'.json')]).then(function(r){
+      var p=r[0].items,a=r[1].items;
+      chart.innerHTML=Lab.lineChart(p.map(function(x){return {x:x.date,y:x.close};}),{label:'終値のグラフ',marks:a.map(function(x){return {x:x.date,label:EV[x.event]};})});
+      art.textContent='';
+      a.forEach(function(x){var h=Lab.el('h4','',x.headline);art.appendChild(h);x.paragraphs.forEach(function(t){art.appendChild(Lab.el('p','',t));});
+        art.appendChild(Lab.el('small','',x.byline+' · '+x.date+' · '+x.notice));art.appendChild(Lab.el('hr'));});
+      raw.textContent='GET /api/v1/articles?crp_cd='+cd+'\nX-API-Key: demo-key-2017\n\n'+JSON.stringify({items:a.map(function(x){return {id:x.id,date:x.date,event:x.event,headline:x.headline,uri:x.uri,source:x.source};})},null,1);
+    }).catch(function(e){art.textContent='データを読み込めませんでした: '+e.message;});
+  }
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

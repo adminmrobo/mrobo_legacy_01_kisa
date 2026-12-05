@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "mrobo_legacy_01_kisa_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>加密货币 Token 数据 API · 2019</title>
+<meta name="description" content="基于 2019 年 KISA 金融科技 API 开发支持项目中制作的、用于加密货币新闻数据分析的 Token 数据 API 与 Telegram 新闻机器人，依据当时源代码重新实现的服务介绍">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="加密货币 Token 数据 API (2019)">
+<meta property="og:description" content="按小时的加密货币行情 API、持有集中度与波动率指标、Telegram 新闻机器人">
+<meta property="og:image" content="https://adminmrobo.github.io/ahnboat_lab_cover_status/thumbs/chars/hero/fruitfly.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<script src="../assets/lab.js"></script>
+<style>:root{--c:#7a4bb0;--c2:#f1eafa}</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="加密货币 Token 数据 API · 2019">
+<meta name="dc.title" content="加密货币 Token 数据 API · 2019">
+<meta name="dc.date" content="2026-12-06">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="KISA 金融科技 API 三件套">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>KISA 金融科技 API · 2019</b>
+<nav><a href="#summary">3 句摘要</a><a href="#flow">整体概览</a><a href="#step-1">步骤</a><a href="#demo">动手试试</a><a href="#api">API 规范</a><a href="#history">当时记录</a><a href="#run">运行</a><a href="../">← 3 款列表</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">2019 · 金融科技 API 开发支持项目</span>
+  <h1>加密货币 Token 数据 API<br>把币价变成新闻，每小时一次</h1>
+  <p class="lead">为媒体与新闻机构提供行情、交易数据与指标，以便快速撰写加密货币新闻；并用这些数据生成行情新闻，通过 Telegram 发送的服务。</p>
+  <div class="crewrow"><img data-crew="doctor:explain" alt="博士"><img data-crew="haru:think" alt="助手 Haru"><img data-crew="jupanbot:cheer" alt="算盘宝"><img data-crew="fruitfly:explain" alt="果蝇研究员"></div>
+  <p class="note-origin">本服务是 2019 年韩国互联网振兴院（KISA）金融科技 API 开发支持项目课题「用于加密货币新闻数据分析的 Token 数据 API 开发」，<b>依据当时制作的源代码，如今重新实现</b>的版本。页面中的行情为模拟示例值，并非实际交易记录。</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>初次来访的您 — 本页三句话</b>
+    <ol>
+      <li><b>做什么：</b>通过 API 提供比特币等 9 种币的按小时价格与成交量，并据此自动撰写行情新闻。</li>
+      <li><b>为什么重要：</b>币市 24 小时不休，记者很难每小时核对数字并整理成新闻。</li>
+      <li><b>在工作中：</b>媒体通过 Telegram 频道每小时收到新闻，分析师则以 Excel·XML 获取大批量数据。</li>
+    </ol>
+    <p style="margin:10px 0 0">即使不懂代码和公式，也能读到最后。</p>
+    <details><summary>英文缩写注释</summary>
+      <p>OHLCV = 开盘价(Open)·最高价(High)·最低价(Low)·收盘价(Close)·成交量(Volume) · HHI = 赫芬达尔-赫希曼指数（集中程度） · XML = 以表格形式交换数据的文档格式 · 机器人(Bot) = 自动执行既定任务的程序</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">为什么做这个</p>
+  <h2>不打烊的市场，疲惫的记者</h2>
+  <div class="talk" data-talk='[["doctor","explain","주식시장은 오후 세 시 반이면 문을 닫죠. 코인 시장은 언제 닫을까요?"],["haru","think","…안 닫나요? 새벽에도 가격이 움직이던데요."],["doctor","calm","맞아요. 그래서 블록체인 전문 미디어가 「매시간 시황을 받아 볼 수 있느냐」고 요청했고, 이 과제가 텔레그램 봇 형태가 됐습니다."]]'></div>
+  <div class="daily">
+    <div><b>用日常生活打比方：</b>自动气象站每小时告诉你不断变化的天气，像气象厅一样。</div>
+    <div><b>在媒体现场：</b>「比特币 1 小时内上涨 0.42%，达 795.7 万韩元」这类快讯无需人手就能发出。</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">整体概览</p>
+  <h2>从数据到指标，从指标到新闻</h2>
+  <p class="desc">把 2017 年证券新闻技术（采集 → 分析 → 撰写 → 发布 → 机器人）扩展到加密货币。</p>
+  <div class="flow">
+    <a href="#step-1"><b>① 数据源验证</b>该相信哪条交易记录</a>
+    <a href="#step-2"><b>② 按小时行情</b>OHLCV 与周期切换</a>
+    <a href="#step-3"><b>③ 波动率指标</b>有多大起伏</a>
+    <a href="#step-4"><b>④ 持有集中度</b>有多集中</a>
+    <a href="#step-5"><b>⑤ 新闻机器人</b>每小时把新闻送到 Telegram</a>
+  </div>
+</section>
+
+<section class="step" id="step-1">
+  <h3 class="t">① 数据源验证 — 相信数字之前</h3><span class="chip">方法：对比国外·国内两个来源</span>
+  <div class="talk" data-talk='[["doctor","explain","같은 비트코인이라도 거래소마다 값이 조금씩 달라요. 어떤 숫자를 기사에 써야 할까요?"],["jupanbot","cheer","무료로 받을 수 있는 거 아무거나요! 다 비슷하잖아요."],["fruitfly","think","당시에 무료로 받은 데이터에 오류가 많아서 시행착오가 컸다던데. 결국 유료 데이터를 샀다고."]]'></div>
+  <div class="box why"><h3>为什么这样做</h3>
+    <p>同时获取 ① 国外行情（CoinMarketCap）与 ② 国内行情（Upbit），③ 找出两者差距很大的时段。新闻数字一错，信任就会立刻崩塌。</p>
+    <p class="easy">简单说：并排挂两个钟，两者差很多就先怀疑电池</p>
+  </div>
+  <div class="daily"><div><b>当时</b>CoinMarketCap（国外·付费购买），Upbit（国内）</div><div><b>重新实现</b>默认使用模拟示例数据，也可选择 Upbit 公开行情 API 核对真实数据</div></div>
+  <p class="limit">这一步的局限：可靠的数字已经聚集，但使用者各自需要的时间间隔不同。→ ② 按小时行情</p>
+</section>
+
+<section class="step" id="step-2">
+  <h3 class="t">② 按小时行情与周期切换</h3><span class="chip">设置：1 小时 · 4 小时 · 1 日</span>
+  <div class="talk" data-talk='[["doctor","explain","기자는 1시간 단위, 분석가는 하루 단위를 원해요. 1시간 데이터 24개로 하루치 한 줄을 어떻게 만들까요?"],["haru","think","전부 더해서 24로 나누면 되나요?"],["fruitfly","explain","평균을 내면 그날 시작값도, 마지막 값도 사라져. 칸마다 규칙이 달라."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>为什么每列规则不同</h3>
+      <p>必须遵守开盘价是「最初成交的价格」、收盘价是「最后的价格」这一含义。因此合并时，开盘价取第一个时段的开盘价，收盘价取最后一个时段的收盘价。</p>
+      <p class="easy">简单说：写日记时，早上的心情和晚上的心情不混在一起，分开记录</p></div>
+    <div class="box math"><h3>替不擅长数学公式的助手来问</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>助手 Haru</b>请逐条用语言解释合并规则。</div></div>
+      <table><tr><th>列</th><th>合并规则</th></tr>
+        <tr><td>开盘价</td><td>第一个时段的开盘价</td></tr>
+        <tr><td>最高价</td><td>所有时段最高价中最大的值（max）</td></tr>
+        <tr><td>最低价</td><td>所有时段最低价中最小的值（min）</td></tr>
+        <tr><td>收盘价</td><td>最后一个时段的收盘价</td></tr>
+        <tr><td>成交量</td><td>全部相加的值（Σ，「西格玛」）</td></tr></table>
+      <p><b>用数字试算一次：</b>三个小时的行情为 (开盘 100、最高 105、最低 98、收盘 103)、(103、108、101、102)、(102、104、99、104)，则合并结果为开盘 100、最高 108、最低 98、收盘 104。</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>助手 Haru</b>原来不是平均值，而是「第一个·最高·最低·最后」呢。</div></div>
+    </div>
+  </div>
+  <p class="limit">这一步的局限：仅凭价格表很难用一个数字说明「今天市场有多不安」。→ ③ 波动率</p>
+</section>
+
+<section class="step" id="step-3">
+  <h3 class="t">③ 波动率 — 起伏有多大</h3><span class="chip">方法：按时段收益率的标准差</span>
+  <div class="talk" data-talk='[["doctor","explain","가격이 오르내린 폭이 크면 위험하다고 하죠. 그 「폭」을 숫자 하나로 만들어 볼까요?"],["jupanbot","cheer","최고가에서 최저가를 빼면 끝이에요!"],["doctor","calm","그건 딱 두 순간만 보는 거예요. 매시간 얼마나 흔들렸는지를 전부 반영하려고 표준편차를 씁니다. 당시 이 방법으로 변동성 측정 특허도 냈어요."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>为什么用这种方法</h3>
+      <p>先算出每个时段变动了百分之几（收益率），再看这些值偏离平均值有多分散（标准差）。分散越大，波动率越大。把 1 小时的值乘以 √(24×365)，即可换算为「年化」，从而与其他币种乃至股票进行比较。</p>
+      <p class="easy">简单说：看上下班时间每天是否忽快忽慢，或基本一致</p></div>
+    <div class="box math"><h3>替不擅长数学公式的助手来问</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>助手 Haru</b>ln 和 σ 同时出现，我的脑袋都要空白了。</div></div>
+      <span class="f">r = ln(本期价格 ÷ 上期价格) · σ = 各 r 的标准差 · 年化 = σ × √8760</span>
+      <table><tr><th>片段</th><th>读法与含义</th></tr>
+        <tr><td>ln</td><td>「恩·厄」，自然对数。在小幅变化时，与百分比变化几乎相同</td></tr>
+        <tr><td>σ</td><td>「西格玛」，标准差。与平均值平均相距的距离</td></tr>
+        <tr><td>√8760</td><td>1 年 = 24 小时 × 365 天 = 8,760 小时的平方根 ≈ 93.6</td></tr></table>
+      <p><b>用数字试算一次：</b>价格 100 → 101 → 100 时，r 为 +0.995%、−0.995%。平均为 0，标准差约 1.41%（每小时）。1.41% × 93.6 ≈ <b>年化 131.7%</b>。</p>
+      <p class="easy">用学校数学看：对数函数与统计的标准差</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>助手 Haru</b>一小时只晃 1%，换算成一年就变成非常大的数字了呢。</div></div>
+    </div>
+  </div>
+  <p>这个数字在工作中表示「投入同样的钱，需要做好多大起伏的心理准备」。新闻机器人每小时用一行字告诉你波动率最低的币。</p>
+  <p class="limit">这一步的局限：仅看价格起伏，无法知道「少数人是否握有大量筹码」。→ ④ 持有集中度</p>
+</section>
+
+<section class="step" id="step-4">
+  <h3 class="t">④ 持有集中度 — 有多集中</h3><span class="chip">方法：HHI（占比平方和）· 前 10 占比 · 基尼系数</span>
+  <div class="talk" data-talk='[["doctor","explain","당시 우리가 직접 만들어 학회와 개발자 컨퍼런스에서 발표한 지표가 이거예요. 물량이 몇 곳에 몰려 있는지를 잽니다."],["haru","think","그냥 「상위 10곳이 몇 % 갖고 있다」면 되지 않아요? 왜 제곱을 해요?"],["doctor","calm","제곱하면 큰 덩어리가 훨씬 크게 반영돼요. 한 곳이 반을 쥔 것과 열 곳이 나눠 쥔 것을 확실히 갈라 줍니다."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>为什么用这个指标</h3>
+      <p>把衡量市场垄断程度的 HHI（公平交易领域常用）应用于币的持有地址。越接近 0 表示分布越均匀，为 10,000 则表示一个地址持有全部。低于 1,500 视为低，2,500 以上视为高。</p>
+      <p class="easy">简单说：看班上同学的零花钱是均匀的，还是集中在一个人手里</p></div>
+    <div class="box math"><h3>替不擅长数学公式的助手来问</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>助手 Haru</b>所谓平方和，到底是在加什么？</div></div>
+      <span class="f">HHI = (s₁² + s₂² + … + sₙ²) × 10,000</span>
+      <table><tr><th>片段</th><th>读法与含义</th></tr>
+        <tr><td>sᵢ</td><td>「Σ i」。第 i 个地址所占比例（0~1）</td></tr>
+        <tr><td>²</td><td>平方。占比越大，结果越大得多</td></tr>
+        <tr><td>× 10,000</td><td>为方便阅读，放大到 0~10,000 范围</td></tr></table>
+      <p><b>用数字试算一次：</b>三个地址分别持有 50%、30%、20%，则 0.25 + 0.09 + 0.04 = 0.38 → <b>3,800</b>。超过 2,500，因此为「高」。你可以在下面的实验中亲手改数字试试。</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>助手 Haru</b>50% 的一个就占了 0.25，平方的作用原来是放大大块集中的放大镜。</div></div>
+    </div>
+  </div>
+  <p class="limit">这一步的局限：即使有了指标，每小时还是很难由人整理成新闻。→ ⑤ 新闻机器人</p>
+</section>
+
+<section class="step" id="step-5">
+  <h3 class="t">⑤ 新闻机器人 — 一天 24 次，送到 Telegram</h3><span class="chip">方法：行情新闻模板 + Telegram 机器人 API</span>
+  <div class="talk" data-talk='[["doctor","explain","매시 정각, 9개 코인의 1시간·24시간 등락과 변동성을 모아 기사 한 편을 씁니다."],["jupanbot","cheer","2% 넘게 움직인 코인은 따로 뽑아 주니까 속보 감도 놓치지 않아요!"],["fruitfly","think","보낼 토큰이 없으면 실제로 보내지 않고 미리보기만 보여 주게 했어. 실수로 남의 채널에 쏘면 안 되니까."]]'></div>
+  <p>当时 8 月 30 日完成了数据 API，并制作了 Telegram 新闻机器人，于 12 月 1 日开始服务。重新实现的机器人在环境变量中填入机器人令牌与频道即可真正发送，否则只显示要发送的内容。大批量数据也可按说明书以 XML 文档下载。</p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">动手试试</p>
+  <h2>选择币种·周期·时间</h2>
+  <p class="desc">本页读取服务器生成的 API 响应固化副本（<code>api/v1/</code>），周期切换与指标在浏览器中按同样的规则计算。</p>
+  <div class="lab">
+    <div class="ctl"><label>币种 <select id="coin"></select></label>
+      <label>周期 <select id="iv"><option value="1">1 小时</option><option value="4">4 小时</option><option value="24">1 日</option></select></label></div>
+    <div id="chart"></div>
+    <div class="grid3" style="margin-top:12px" id="ind"></div>
+    <details><summary>查看本页调用的 API 与响应</summary><pre class="code" id="raw"></pre></details>
+  </div>
+  <div class="lab" style="margin-top:16px">
+    <b>Telegram 新闻机器人 — 想看几点的新闻？</b>
+    <div class="ctl" style="margin-top:8px"><input type="range" id="hr" min="0" max="23" value="0" aria-label="几小时前"><span id="hrl"></span></div>
+    <div class="tg"><div class="msg" id="tg">加载中…</div></div>
+  </div>
+  <div class="lab" style="margin-top:16px">
+    <b>HHI 计算器 — 输入持有比例试试</b>
+    <div class="ctl" style="margin-top:8px"><input id="hhiin" value="50, 30, 20" style="flex:1;min-width:200px" aria-label="持有量（用逗号分隔）"><button type="button" id="hhibtn">计算</button></div>
+    <div class="out" id="hhiout"></div>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI 判断区</p>
+    <h2 style="margin-top:0">「前 10 个地址持有 93% = 大户在操纵市场？」</h2>
+    <p>示例数据中以太坊（ETH）前 10 个地址的占比为 93%，HHI 超过 8,000。</p>
+    <div class="talk" data-talk='[["jupanbot","cheer","몇 명이 다 쥐고 있네요! 곧 가격을 마음대로 움직일 거예요!"],["fruitfly","think","잠깐. 주소 하나가 사람 하나일까? 거래소 지갑 한 주소에는 수십만 명 몫이 모여 있기도 해."],["doctor","explain","좋은 의심이에요. 지표는 「주소」의 쏠림을 잰 것이지 「사람」의 쏠림이 아닙니다. 거래소·계약 주소를 빼고 다시 계산했는지, 그 가정을 먼저 확인해야 기사로 쓸 수 있어요."]]'></div>
+    <p>若是实际服务，会把已知的交易所钱包排除在外后重新计算。数字看起来再合理，先追问它统计的是什么，这种习惯才是最重要的。</p>
+  </div>
+</section>
+
+<section class="blk" id="api">
+  <p class="kicker">API 规范</p>
+  <h2>端点</h2>
+  <p class="desc">所有请求都需要头 <code>X-API-Key</code> 或查询参数 <code>key</code>(演示密钥 <code>demo-key-2019</code>)。</p>
+  <div class="scroll"><table class="tbl endpoints">
+    <tr><th>请求</th><th>返回内容</th></tr>
+    <tr><td>GET /api/v1/coins</td><td>9 个币种及最新价格</td></tr>
+    <tr><td>GET /api/v1/ohlcv?coin=BTC&amp;interval=1h&amp;limit=24&amp;fields=open,close,volume</td><td>行情。周期 1h·4h·1d，可只选需要的列</td></tr>
+    <tr><td>GET /api/v1/news/latest</td><td>本小时的行情新闻</td></tr>
+    <tr><td>GET /api/v1/news?hours=24</td><td>最近 N 小时的新闻（每天 24 条）</td></tr>
+    <tr><td>GET /api/v1/indicators/volatility?coin=&amp;hours=24</td><td>按小时与年化的波动率</td></tr>
+    <tr><td>GET /api/v1/indicators/concentration?coin=</td><td>HHI、前 10 占比、基尼系数、水平</td></tr>
+    <tr><td>GET /api/v1/bulk.xml?coin=&amp;interval=</td><td>大批量数据 XML 文档</td></tr>
+  </table></div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">确认测验</p>
+  <h2>用三道题整理</h2>
+  <div class="quiz">
+    <div class="q" data-answer="2"><p>1. 把 4 个 1 小时行情合并为一行 4 小时时，收盘价是？</p>
+      <button>四个收盘价的平均值</button><button>四个收盘价中最大的值</button><button>最后一小时的收盘价</button>
+      <p class="ex" hidden>收盘价意味着「最后的值」，所以取最后一个时段的收盘价。</p></div>
+    <div class="q" data-answer="1"><p>2. 两个地址分别持有 60%、40%，HHI 是多少？</p>
+      <button>2,400</button><button>5,200</button><button>10,000</button>
+      <p class="ex" hidden>0.36 + 0.16 = 0.52 → 5,200。超过 2,500，所以是「高」。</p></div>
+    <div class="q" data-answer="0"><p>3. 新闻机器人一天发送几次新闻？</p>
+      <button>24 次（每小时 1 次）</button><button>9 次（每个币种 1 次）</button><button>1 次（收盘后）</button>
+      <p class="ex" hidden>加密货币市场不打烊，因此每小时发送一次，一天 24 次。</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">当时记录</p>
+  <h2>2019 年 5 月至 12 月</h2>
+  <p class="desc">仅摘录最终结题报告中可公开的日程与成果，不收录负责人信息与项目经费支出明细。</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>时期</th><th>Token 数据 API</th><th>加密货币指标</th></tr>
+    <tr><td>5 月</td><td>功能·流程设计：爬取 → 分析 → 撰写(RPA) → 发布 → 机器人</td><td>模型开发、学术会议发表</td></tr>
+    <tr><td>6 月</td><td>爬取数据源验证（海外·国内）</td><td>参加台湾全球 IT 展</td></tr>
+    <tr><td>7 月</td><td>购买付费海外数据，输入流程·数据库验证</td><td>Smart Media X 营 全州最优秀奖</td></tr>
+    <tr><td>8 月</td><td>新闻·媒体需求调查后确定产出形式，匹配区块链媒体需求方</td><td>模型验证</td></tr>
+    <tr><td>9~10 月</td><td>按需求方要求的新闻格式，完成 Telegram 新闻机器人开发</td><td>继续模型验证</td></tr>
+    <tr><td>11~12 月</td><td>新闻机器人服务上线（12 月 1 日），区块链服务发布会参展</td><td>指标发布</td></tr>
+  </table></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="box"><b>成果</b><p>完成加密货币新闻数据 API（8 月 30 日）与 Telegram 新闻机器人（12 月 1 日）。持仓集中度指标在国内最大区块链开发者大会与学术会议上发表，并在国内金融科技活动与台湾 IT 展上演示服务。</p></div>
+    <div class="box"><b>所学经验 → 反映到重新实现中</b><p>经历了早期免费数据的错误，以及 alpha 服务遭遇的安全攻击。因此重新实现的服务器对每个请求都校验密钥，只开放只读端点。</p></div>
+  </div>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">实际运行</p>
+  <h2>在本机启动服务器与机器人</h2>
+  <p class="desc">只需 Python 3.9 以上，无需额外安装。</p>
+<pre class="code">cd mrobo_legacy_01_kisa/KISA_API_2019
+python -m tokenapi serve --port 8019
+curl -H "X-API-Key: demo-key-2019" "http://localhost:8019/api/v1/ohlcv?coin=BTC&amp;interval=4h&amp;limit=6"
+python -m tokenapi bot                 # 预览本小时新闻
+TELEGRAM_BOT_TOKEN=... TELEGRAM_CHAT_ID=@频道 python -m tokenapi bot   # 实际发送
+python -m tokenapi live --coin BTC     # Upbit 公开行情（真实数据）
+python -m unittest discover -s tests</pre>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">知识索引</p>
+  <div class="kg"><span>#加密货币</span><span>#OHLCV</span><span>#周期转换</span><span>#波动率</span><span>#标准差</span><span>#HHI</span><span>#基尼系数</span><span>#持仓集中度</span><span>#Telegram机器人</span><span>#XML大数据</span><span>#机器人新闻</span></div>
+</section>
+
+<div class="talk" data-talk='[["doctor","happy","데이터를 믿을 수 있게 고르고, 지표로 바꾸고, 뉴스로 보내는 길까지 왔어요. 다음은 2021년, 블록체인을 「위조 방지 장부」로 쓴 이야기입니다."],["haru","cheer","대학생 신용 점수 이야기죠? 저랑 상관있는 거예요!"]]'></div>
+<p><a href="../KISA_API_2017/">← 2017 · 投资秘书 API</a> · <a href="../KISA_API_2021/">2021 · IT's Me 信用分析 API →</a></p>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">本页出现的概念、方法、生物对应、主张与未解问题汇总于一处。可搜索，点击条目查看相邻关系，并通过「前往查看说明」返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引连同来源下载为文件。用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV）、合并多页（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "KISA_API_2019__index", "nodes": [{"id": "lab:concept/volatility", "type": "Concept", "label": {"ko": "변동성", "en": "volatility", "zh": "波动率"}, "page": "KISA_API_2019__index", "anchor": "#flow", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "stats", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "수익률이 얼마나 크게 출렁이는지. 이 페이지에서는 수익률의 표준편차(σ)로 잰다.", "zh": "收益率波动的剧烈程度。本页以收益率的标准差（σ）衡量。"}}, {"id": "lab:concept/cryptocurrency", "type": "Concept", "label": {"ko": "암호화폐", "en": "cryptocurrency", "zh": "加密货币"}, "page": "KISA_API_2019__index", "anchor": "#history", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "블록체인 기술로 암호화돼 분산 발행되는 디지털 자산. 액면가와 기초자산이 없다.", "zh": "以区块链技术加密、分布式发行的数字资产。没有面值与基础资产。"}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token", "zh": "词元 (Token)"}, "page": "KISA_API_2019__index", "anchor": "#history", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.", "zh": "模型阅读文本的单位，有时比单词切得更细。"}}, {"id": "lab:concept/fintech", "type": "Concept", "label": {"ko": "핀테크", "en": "fintech", "zh": "金融科技"}, "page": "KISA_API_2019__index", "anchor": "#history", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "금융과 기술의 결합. 금융 서비스를 인터넷·모바일로 옮기고 데이터로 운영하는 사업.", "zh": "金融与技术的结合。将金融服务搬到互联网与移动端，并以数据运营的业务。"}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "zh": "平均值"}, "page": "KISA_API_2019__index", "anchor": "#step-2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.", "zh": "所有数值相加后除以个数。表示数据的中心。"}}, {"id": "lab:concept/standard-deviation", "type": "Concept", "label": {"ko": "표준편차", "en": "standard deviation", "zh": "标准差"}, "page": "KISA_API_2019__index", "anchor": "#step-3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "데이터가 평균에서 보통 얼마나 떨어져 있는지 나타내는 폭. 표준화의 한 눈금.", "zh": "数据通常偏离平均值多少的幅度。标准化的一种刻度。"}}, {"id": "lab:concept/blockchain", "type": "Concept", "label": {"ko": "블록체인", "en": "blockchain", "zh": "区块链"}, "page": "KISA_API_2019__index", "anchor": "#history", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "거래 기록을 블록 단위로 묶어 사슬처럼 이은 분산원장. 모든 참여자가 함께 저장·검증한다.", "zh": "把交易记录按区块打包并像链条一样相连的分布式账本。所有参与者共同存储与验证。"}}, {"id": "lab:concept/limit", "type": "Concept", "label": {"ko": "극한", "en": "Limit", "zh": "极限"}, "page": "KISA_API_2019__index", "anchor": "#api", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["fin", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "x를 어떤 값에 넣지 않고 다가가기만 해도 식의 값이 어디로 가는지 알 수 있는 개념이다.", "zh": "即使不把 x 代入某个值，只要逼近它，也能知道式子的值趋向何处的概念。"}}, {"id": "lab:concept/bitcoin", "type": "Concept", "label": {"ko": "비트코인", "en": "Bitcoin", "zh": "比特币"}, "page": "KISA_API_2019__index", "anchor": "#summary", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "블록체인 기술을 바탕으로 한 디지털 화폐. 2008년 논문으로 소개되고 2009년 처음 발행됐다.", "zh": "基于区块链技术的数字货币。2008 年以论文形式提出，2009 年首次发行。"}}, {"id": "lab:topic/volatility-models", "type": "Topic", "label": {"ko": "변동성 모형(GARCH)", "en": "Volatility models (GARCH)", "zh": "波动率模型（GARCH）"}, "page": "KISA_API_2019__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/crypto-market-efficiency", "type": "Topic", "label": {"ko": "가상자산 시장 효율성", "en": "Crypto market efficiency", "zh": "虚拟资产市场效率"}, "page": "KISA_API_2019__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization", "zh": "分词（Tokenization）"}, "page": "KISA_API_2019__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/fintech-data", "type": "Topic", "label": {"ko": "금융 데이터 분석", "en": "Financial data analytics", "zh": "金融数据分析"}, "page": "KISA_API_2019__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency", "zh": "代表值"}, "page": "KISA_API_2019__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion", "zh": "离散程度"}, "page": "KISA_API_2019__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/blockchain-consensus", "type": "Topic", "label": {"ko": "합의 알고리즘", "en": "Consensus algorithms", "zh": "共识算法"}, "page": "KISA_API_2019__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization", "zh": "微积分与最优化数学"}, "page": "KISA_API_2019__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/bitcoin", "type": "Topic", "label": {"ko": "비트코인", "en": "Bitcoin", "zh": "比特币"}, "page": "KISA_API_2019__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}], "edges": [{"s": "lab:concept/volatility", "p": "lab:broader", "o": "lab:topic/volatility-models", "anchor": "#flow", "confidence": "medium"}, {"s": "lab:concept/cryptocurrency", "p": "lab:broader", "o": "lab:topic/crypto-market-efficiency", "anchor": "#history", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#history", "confidence": "medium"}, {"s": "lab:concept/fintech", "p": "lab:broader", "o": "lab:topic/fintech-data", "anchor": "#history", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#step-2", "confidence": "medium"}, {"s": "lab:concept/standard-deviation", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#step-3", "confidence": "medium"}, {"s": "lab:concept/blockchain", "p": "lab:broader", "o": "lab:topic/blockchain-consensus", "anchor": "#history", "confidence": "medium"}, {"s": "lab:concept/limit", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#api", "confidence": "medium"}, {"s": "lab:concept/bitcoin", "p": "lab:broader", "o": "lab:topic/bitcoin", "anchor": "#summary", "confidence": "medium"}, {"s": "lab:concept/bitcoin", "p": "lab:relatedTo", "o": "lab:concept/blockchain", "anchor": "#summary", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"암호화폐 Token 데이터 API · 2019","schema:dateCreated":"2026-12-06","schema:version":"1.1","dct:isPartOf":"KISA 핀테크 API 3종","schema:about":[{"@id":"lab:concept/volatility"},{"@id":"lab:concept/cryptocurrency"},{"@id":"lab:concept/token"},{"@id":"lab:concept/fintech"},{"@id":"lab:concept/mean"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/volatility","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"변동성","@language":"ko"},{"@value":"volatility","@language":"en"}],"skos:definition":[{"@value":"수익률이 얼마나 크게 출렁이는지. 이 페이지에서는 수익률의 표준편차(σ)로 잰다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2019__index","lab:anchor":"#flow","lab:broader":[{"@id":"lab:topic/volatility-models"}],"skos:broader":[{"@id":"lab:topic/volatility-models"}]},{"@id":"lab:concept/cryptocurrency","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"암호화폐","@language":"ko"},{"@value":"cryptocurrency","@language":"en"}],"skos:definition":[{"@value":"블록체인 기술로 암호화돼 분산 발행되는 디지털 자산. 액면가와 기초자산이 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2019__index","lab:anchor":"#history","lab:broader":[{"@id":"lab:topic/crypto-market-efficiency"}],"skos:broader":[{"@id":"lab:topic/crypto-market-efficiency"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2019__index","lab:anchor":"#history","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/fintech","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"핀테크","@language":"ko"},{"@value":"fintech","@language":"en"}],"skos:definition":[{"@value":"금융과 기술의 결합. 금융 서비스를 인터넷·모바일로 옮기고 데이터로 운영하는 사업.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2019__index","lab:anchor":"#history","lab:broader":[{"@id":"lab:topic/fintech-data"}],"skos:broader":[{"@id":"lab:topic/fintech-data"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2019__index","lab:anchor":"#step-2","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/standard-deviation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"표준편차","@language":"ko"},{"@value":"standard deviation","@language":"en"}],"skos:definition":[{"@value":"데이터가 평균에서 보통 얼마나 떨어져 있는지 나타내는 폭. 표준화의 한 눈금.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2019__index","lab:anchor":"#step-3","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/blockchain","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"블록체인","@language":"ko"},{"@value":"blockchain","@language":"en"}],"skos:definition":[{"@value":"거래 기록을 블록 단위로 묶어 사슬처럼 이은 분산원장. 모든 참여자가 함께 저장·검증한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2019__index","lab:anchor":"#history","lab:broader":[{"@id":"lab:topic/blockchain-consensus"}],"skos:broader":[{"@id":"lab:topic/blockchain-consensus"}]},{"@id":"lab:concept/limit","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"극한","@language":"ko"},{"@value":"Limit","@language":"en"}],"skos:definition":[{"@value":"x를 어떤 값에 넣지 않고 다가가기만 해도 식의 값이 어디로 가는지 알 수 있는 개념이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#api","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/bitcoin","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"비트코인","@language":"ko"},{"@value":"Bitcoin","@language":"en"}],"skos:definition":[{"@value":"블록체인 기술을 바탕으로 한 디지털 화폐. 2008년 논문으로 소개되고 2009년 처음 발행됐다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#summary","lab:broader":[{"@id":"lab:topic/bitcoin"}],"skos:broader":[{"@id":"lab:topic/bitcoin"}],"lab:relatedTo":[{"@id":"lab:concept/blockchain"}],"skos:related":[{"@id":"lab:concept/blockchain"}]},{"@id":"lab:topic/volatility-models","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"변동성 모형(GARCH)","@language":"ko"},{"@value":"Volatility models (GARCH)","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#kg"},{"@id":"lab:topic/crypto-market-efficiency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"가상자산 시장 효율성","@language":"ko"},{"@value":"Crypto market efficiency","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#kg"},{"@id":"lab:topic/fintech-data","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"금융 데이터 분석","@language":"ko"},{"@value":"Financial data analytics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#kg"},{"@id":"lab:topic/blockchain-consensus","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"합의 알고리즘","@language":"ko"},{"@value":"Consensus algorithms","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#kg"},{"@id":"lab:topic/bitcoin","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"비트코인","@language":"ko"},{"@value":"Bitcoin","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "加密货币 Token 数据 API · 2019", "number": "02", "series": "KISA 金融科技 API 三件套", "date": "2026-12-06", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/volatility", "lab:concept/cryptocurrency", "lab:concept/token", "lab:concept/fintech", "lab:concept/mean"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/mrobo_legacy_01_kisa/KISA_API_2019/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "安相善 (2026). 加密货币 Token 数据 API · 2019. KISA 金融科技 API 三件套, v1.1.", "title_ko": "암호화폐 Token 데이터 API · 2019", "series_ko": "KISA 핀테크 API 3종", "suggestedCitation_ko": "안상선 (2026). 암호화폐 Token 데이터 API · 2019. KISA 핀테크 API 3종, v1.1.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">撰文 · 安相善 (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · (株)M-Robo<br>
+依据 2019 年 KISA 金融科技 API 开发支持项目的成果，参照当时源代码重新实现。行情与持仓分布为模拟示例，不构成投资建议。</div></footer>
+
+<script>
+(function(){
+  var coin=document.getElementById('coin'),iv=document.getElementById('iv'),chart=document.getElementById('chart'),ind=document.getElementById('ind'),raw=document.getElementById('raw');
+  var NAMES={};
+  function resample(rows,h){if(h===1)return rows;var o=[];for(var i=0;i+h<=rows.length;i+=h){var g=rows.slice(i,i+h);
+    o.push({time:g[0].time,open:g[0].open,high:Math.max.apply(null,g.map(function(r){return r.high;})),low:Math.min.apply(null,g.map(function(r){return r.low;})),close:g[g.length-1].close,volume:g.reduce(function(s,r){return s+r.volume;},0)});}return o;}
+  function card(t,v,s){var d=Lab.el('div','box');d.appendChild(Lab.el('b','',t));d.appendChild(Lab.el('div','',v));if(s)d.appendChild(Lab.el('small','',s));d.lastChild.style&&(d.style.padding='12px');return d;}
+  Lab.getJSON('api/v1/coins.json').then(function(d){
+    d.items.forEach(function(c){NAMES[c.symbol]=c.name;var o=document.createElement('option');o.value=c.symbol;o.textContent=c.name+' ('+c.symbol+')';coin.appendChild(o);});
+    coin.addEventListener('change',show);iv.addEventListener('change',show);show();
+  });
+  function show(){
+    var c=coin.value,h=+iv.value;
+    Promise.all([Lab.getJSON('api/v1/ohlcv/'+c+'.json'),Lab.getJSON('api/v1/indicators/'+c+'.json')]).then(function(r){
+      var rows=resample(r[0].items,h),lim=h===1?48:rows.length;rows=rows.slice(-lim);
+      chart.innerHTML=Lab.lineChart(rows.map(function(x){return {x:x.time.slice(5,13).replace('T',' ')+'时',y:x.close};}),{label:NAMES[c]+' 收盘价',color:'#7a4bb0'});
+      var k=r[1];ind.textContent='';
+      ind.appendChild(card('波动率（最近 24 小时）','每小时 '+k.volatility.hourly_pct+'% · 年化 '+k.volatility.annualized_pct+'%'));
+      ind.appendChild(card('持仓集中度 HHI',k.concentration.hhi.toLocaleString('ko-KR')+' ('+k.concentration.level+')','地址 '+k.concentration.addresses+'个为基准'));
+      ind.appendChild(card('前 10 占比 · 基尼',k.concentration.top10_share_pct+'% · '+k.concentration.gini));
+      raw.textContent='GET /api/v1/ohlcv?coin='+c+'&interval='+({1:'1h',4:'4h',24:'1d'})[h]+'&limit=3\nX-API-Key: demo-key-2019\n\n'+JSON.stringify({coin:c,items:rows.slice(-3)},null,1);
+    });
+  }
+  var news=null,hr=document.getElementById('hr'),hrl=document.getElementById('hrl'),tg=document.getElementById('tg');
+  Lab.getJSON('api/v1/news.json').then(function(d){news=d.items;hr.addEventListener('input',paint);paint();});
+  function paint(){var a=news[23-(+hr.value)];hrl.textContent=a.time.slice(0,13).replace('T',' ')+'时 新闻';tg.textContent='';
+    tg.appendChild(Lab.el('b','',a.headline));a.paragraphs.forEach(function(p){tg.appendChild(Lab.el('div','',p));});tg.appendChild(Lab.el('small','',a.byline+' · '+a.notice));}
+  hr.value=23;
+  var hin=document.getElementById('hhiin'),hout=document.getElementById('hhiout');
+  function hhi(){var v=hin.value.split(/[,\s]+/).map(Number).filter(function(x){return x>0;});
+    if(!v.length){hout.textContent='请输入大于 0 的数字，可用逗号分隔。';return;}
+    var t=v.reduce(function(a,b){return a+b;},0),s=v.map(function(x){return x/t;}),H=s.reduce(function(a,b){return a+b*b;},0)*10000;
+    var lv=H>=2500?'高':H>=1500?'中':'低';
+    hout.innerHTML='';hout.appendChild(Lab.el('div','','占比：'+s.map(function(x){return (x*100).toFixed(1)+'%';}).join(', ')));
+    hout.appendChild(Lab.el('div','','平方和：'+s.map(function(x){return (x*x).toFixed(4);}).join(' + ')+' = '+(H/10000).toFixed(4)));
+    var b=Lab.el('b','','HHI = '+Math.round(H*10)/10+' → '+lv);hout.appendChild(b);}
+  document.getElementById('hhibtn').addEventListener('click',hhi);hin.addEventListener('change',hhi);hhi();
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

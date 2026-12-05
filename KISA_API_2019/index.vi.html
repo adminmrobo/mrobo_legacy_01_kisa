@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "mrobo_legacy_01_kisa_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API dữ liệu Token tiền mã hóa · 2019</title>
+<meta name="description" content="Giới thiệu dịch vụ: API dữ liệu Token phân tích tin tức tiền mã hóa và bot tin Telegram, được phát triển năm 2019 trong chương trình hỗ trợ phát triển API fintech của KISA, nay được triển khai lại dựa trên mã nguồn gốc">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="API dữ liệu Token tiền mã hóa (2019)">
+<meta property="og:description" content="API giá coin theo giờ, chỉ số mức độ tập trung nắm giữ·biến động, bot tin tức Telegram">
+<meta property="og:image" content="https://adminmrobo.github.io/ahnboat_lab_cover_status/thumbs/chars/hero/fruitfly.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<script src="../assets/lab.js"></script>
+<style>:root{--c:#7a4bb0;--c2:#f1eafa}</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="API dữ liệu Token tiền mã hóa · 2019">
+<meta name="dc.title" content="API dữ liệu Token tiền mã hóa · 2019">
+<meta name="dc.date" content="2026-12-06">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Ba API fintech KISA">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>API fintech KISA · 2019</b>
+<nav><a href="#summary">Tóm tắt 3 dòng</a><a href="#flow">Bức tranh chung</a><a href="#step-1">Các bước</a><a href="#demo">Tự thử</a><a href="#api">Đặc tả API</a><a href="#history">Ghi chép thời đó</a><a href="#run">Chạy thử</a><a href="../">← Danh sách 3 API</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">2019 · Chương trình hỗ trợ phát triển API fintech</span>
+  <h1>API dữ liệu Token tiền mã hóa<br>Giá coin thành tin tức, mỗi giờ một lần</h1>
+  <p class="lead">Cung cấp dữ liệu giá·giao dịch và chỉ số để truyền thông viết tin tiền mã hóa nhanh chóng, đồng thời dựa vào dữ liệu đó tạo tin tổng hợp thị trường và gửi qua Telegram.</p>
+  <div class="crewrow"><img data-crew="doctor:explain" alt="Tiến sĩ"><img data-crew="haru:think" alt="Trợ lý Haru"><img data-crew="jupanbot:cheer" alt="AbaBot"><img data-crew="fruitfly:explain" alt="Nhà nghiên cứu Ruồi giấm"></div>
+  <p class="note-origin">Dịch vụ này là đề tài "Phát triển API dữ liệu Token để phân tích tin tức dữ liệu tiền mã hóa" trong chương trình hỗ trợ phát triển API fintech của Viện An toàn Internet Hàn Quốc (KISA) năm 2019; được <b>triển khai lại dựa trên mã nguồn đã phát triển thời đó</b>. Giá trên màn hình là giá trị ví dụ mô phỏng, không phải dữ liệu giao dịch thật.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>Dành cho người mới — trang này trong 3 dòng</b>
+    <ol>
+      <li><b>Làm gì:</b> Cung cấp qua API giá·khối lượng theo giờ của 9 coin như Bitcoin, rồi tự động viết tin tổng hợp thị trường từ đó.</li>
+      <li><b>Vì sao quan trọng:</b> Thị trường coin hoạt động 24 giờ không nghỉ, nên rất khó để phóng viên kiểm tra con số mỗi giờ và chuyển thành bài báo.</li>
+      <li><b>Trong công việc:</b> Truyền thông nhận bài báo mỗi giờ qua kênh Telegram, còn nhà phân tích nhận dữ liệu lớn dưới dạng Excel·XML.</li>
+    </ol>
+    <p style="margin:10px 0 0">Bạn không cần biết mã hay công thức vẫn đọc hết được.</p>
+    <details><summary>Giải thích viết tắt</summary>
+      <p>OHLCV = giá mở cửa (Open)·cao nhất (High)·thấp nhất (Low)·đóng cửa (Close)·khối lượng (Volume) · HHI = chỉ số Herfindahl-Hirschman (mức độ tập trung) · XML = định dạng tài liệu trao đổi dữ liệu dạng bảng · Bot = chương trình tự động làm việc đã định</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">Vì sao làm ra</p>
+  <h2>Thị trường không ngủ, phóng viên mệt mỏi</h2>
+  <div class="talk" data-talk='[["doctor","explain","주식시장은 오후 세 시 반이면 문을 닫죠. 코인 시장은 언제 닫을까요?"],["haru","think","…안 닫나요? 새벽에도 가격이 움직이던데요."],["doctor","calm","맞아요. 그래서 블록체인 전문 미디어가 「매시간 시황을 받아 볼 수 있느냐」고 요청했고, 이 과제가 텔레그램 봇 형태가 됐습니다."]]'></div>
+  <div class="daily">
+    <div><b>Trong đời thường</b>Giống như trạm quan trắc tự động báo thời tiết thay đổi suốt đêm mỗi giờ</div>
+    <div><b>Ngoài hiện trường truyền thông</b>Tin nóng kiểu "Bitcoin tăng 0,42% trong 1 giờ qua… 7,957 triệu won" được đưa ra mà không cần người</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">Bức tranh chung</p>
+  <h2>Từ dữ liệu đến chỉ số, từ chỉ số đến tin tức</h2>
+  <p class="desc">Mở rộng công nghệ viết tin chứng khoán năm 2017 (thu thập dữ liệu → phân tích → viết → đăng → bot) sang tiền mã hóa.</p>
+  <div class="flow">
+    <a href="#step-1"><b>① Kiểm chứng nguồn dữ liệu</b>Nên tin bản ghi giao dịch nào</a>
+    <a href="#step-2"><b>② Giá theo giờ</b>OHLCV và đổi chu kỳ</a>
+    <a href="#step-3"><b>③ Chỉ số biến động</b>Dao động đến mức nào</a>
+    <a href="#step-4"><b>④ Mức tập trung nắm giữ</b>Tập trung đến mức nào</a>
+    <a href="#step-5"><b>⑤ Bot tin tức</b>Mỗi giờ gửi tin qua Telegram</a>
+  </div>
+</section>
+
+<section class="step" id="step-1">
+  <h3 class="t">① Kiểm chứng nguồn dữ liệu — trước khi tin con số</h3><span class="chip">Cách làm: đối chiếu hai nguồn quốc tế·trong nước</span>
+  <div class="talk" data-talk='[["doctor","explain","같은 비트코인이라도 거래소마다 값이 조금씩 달라요. 어떤 숫자를 기사에 써야 할까요?"],["jupanbot","cheer","무료로 받을 수 있는 거 아무거나요! 다 비슷하잖아요."],["fruitfly","think","당시에 무료로 받은 데이터에 오류가 많아서 시행착오가 컸다던데. 결국 유료 데이터를 샀다고."]]'></div>
+  <div class="box why"><h3>Vì sao làm vậy</h3>
+    <p>Lấy giá quốc tế (CoinMarketCap) và giá trong nước (Upbit) cùng lúc, rồi ③ chọn ra các thời điểm chênh lệch lớn. Vì nếu con số trong bài sai thì niềm tin sẽ sụp đổ ngay.</p>
+    <p class="easy">Nói dễ hiểu: Đặt hai đồng hồ cạnh nhau, nếu lệch nhiều thì nghi ngờ pin trước tiên</p>
+  </div>
+  <div class="daily"><div><b>Thời đó</b>CoinMarketCap (quốc tế·mua trả phí), Upbit (trong nước)</div><div><b>Triển khai lại</b>Mặc định dùng dữ liệu ví dụ mô phỏng, có thể chọn API giá công khai của Upbit để kiểm tra bằng dữ liệu thật</div></div>
+  <p class="limit">Giới hạn của bước này: Đã có số liệu đáng tin, nhưng mỗi người muốn khoảng thời gian khác nhau. → ② Giá theo giờ</p>
+</section>
+
+<section class="step" id="step-2">
+  <h3 class="t">② Giá theo giờ và đổi chu kỳ</h3><span class="chip">Thiết lập: 1 giờ · 4 giờ · 1 ngày</span>
+  <div class="talk" data-talk='[["doctor","explain","기자는 1시간 단위, 분석가는 하루 단위를 원해요. 1시간 데이터 24개로 하루치 한 줄을 어떻게 만들까요?"],["haru","think","전부 더해서 24로 나누면 되나요?"],["fruitfly","explain","평균을 내면 그날 시작값도, 마지막 값도 사라져. 칸마다 규칙이 달라."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>Vì sao mỗi cột có quy tắc khác nhau</h3>
+      <p>Giá mở cửa phải giữ nghĩa "giá giao dịch đầu tiên", giá đóng cửa là "giá cuối cùng". Vì vậy khi gộp, giá mở cửa lấy của giờ đầu, giá đóng cửa lấy của giờ cuối.</p>
+      <p class="easy">Nói dễ hiểu: Khi viết nhật ký ngày, không trộn tâm trạng buổi sáng và buổi tối mà ghi riêng</p></div>
+    <div class="box math"><h3>Trợ lý Haru, vốn ngại công thức toán, hỏi thay</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Trợ lý Haru</b>Hãy giải thích quy tắc gộp từng dòng bằng lời nhé.</div></div>
+      <table><tr><th>Cột</th><th>Quy tắc gộp</th></tr>
+        <tr><td>Giá mở cửa</td><td>Giá mở cửa của giờ đầu tiên</td></tr>
+        <tr><td>Giá cao nhất</td><td>Giá cao nhất (max) trong mọi giờ</td></tr>
+        <tr><td>Giá thấp nhất</td><td>Giá thấp nhất (min) trong mọi giờ</td></tr>
+        <tr><td>Giá đóng cửa</td><td>Giá đóng cửa của giờ cuối cùng</td></tr>
+        <tr><td>Khối lượng</td><td>Tổng cộng tất cả (Σ, "sigma")</td></tr></table>
+      <p><b>Thử tính một lần</b> Với ba giờ có giá (mở cửa 100, cao 105, thấp 98, đóng cửa 103), (103, 108, 101, 102), (102, 104, 99, 104) thì giá gộp là mở cửa 100, cao nhất 108, thấp nhất 98, đóng cửa 104.</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Trợ lý Haru</b>Hóa ra không phải trung bình mà là "đầu, cao nhất, thấp nhất, cuối" nhỉ.</div></div>
+    </div>
+  </div>
+  <p class="limit">Giới hạn của bước này: Chỉ bảng giá khó nói bằng một con số là "hôm nay thị trường bất ổn đến mức nào". → ③ Biến động</p>
+</section>
+
+<section class="step" id="step-3">
+  <h3 class="t">③ Biến động — dao động đến mức nào</h3><span class="chip">Cách làm: độ lệch chuẩn của tỷ suất sinh lời theo giờ</span>
+  <div class="talk" data-talk='[["doctor","explain","가격이 오르내린 폭이 크면 위험하다고 하죠. 그 「폭」을 숫자 하나로 만들어 볼까요?"],["jupanbot","cheer","최고가에서 최저가를 빼면 끝이에요!"],["doctor","calm","그건 딱 두 순간만 보는 거예요. 매시간 얼마나 흔들렸는지를 전부 반영하려고 표준편차를 씁니다. 당시 이 방법으로 변동성 측정 특허도 냈어요."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>Vì sao dùng cách này</h3>
+      <p>Tính xem mỗi giờ dao động bao nhiêu % (tỷ suất sinh lời), rồi xem các giá trị đó tản ra khỏi trung bình bao nhiêu (độ lệch chuẩn). Tản ra lớn thì biến động lớn. Nhân giá trị theo giờ với √(24×365) để đổi sang "quy đổi theo năm", từ đó so sánh được giữa các coin và cả cổ phiếu.</p>
+      <p class="easy">Nói dễ hiểu: Đo xem giờ đi làm mỗi ngày có lộn xộn không hay gần như đều đặn</p></div>
+    <div class="box math"><h3>Trợ lý Haru, vốn ngại công thức toán, hỏi thay</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Trợ lý Haru</b>Cùng lúc xuất hiện ln và σ là tôi rối luôn.</div></div>
+      <span class="f">r = ln(giá lần này ÷ giá lần trước) · σ = độ lệch chuẩn của các r · quy đổi năm = σ × √8760</span>
+      <table><tr><th>đoạn</th><th>Cách đọc và ý nghĩa</th></tr>
+        <tr><td>ln</td><td>"Ln", logarit tự nhiên. Với biến đổi nhỏ gần bằng bao nhiêu %</td></tr>
+        <tr><td>σ</td><td>"Sigma", độ lệch chuẩn. Khoảng cách trung bình tản ra khỏi trung bình</td></tr>
+        <tr><td>√8760</td><td>1 năm = 24 giờ × 365 ngày = 8.760 giờ, căn bậc hai ≈ 93,6</td></tr></table>
+      <p><b>Thử tính một lần</b> Nếu giá 100 → 101 → 100 thì r là +0,995%, −0,995%. Trung bình là 0, độ lệch chuẩn khoảng 1,41% (theo giờ). 1,41% × 93,6 ≈ <b>131,7% mỗi năm</b>.</p>
+      <p class="easy">Nhìn theo toán học ở trường: hàm logarit và độ lệch chuẩn trong thống kê</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Trợ lý Haru</b>Dao động 1% mỗi giờ mà đổi sang một năm thì thành con số khổng lồ nhỉ.</div></div>
+    </div>
+  </div>
+  <p>Con số này cho biết trong công việc "phải chuẩn bị tinh thần để dao động mạnh đến đâu khi bỏ cùng một số tiền". Bot tin tức mỗi giờ sẽ báo một dòng coin có biến động thấp nhất.</p>
+  <p class="limit">Giới hạn của bước này: Chỉ nhìn dao động giá thì không biết "thiểu số có đang nắm nhiều lượng hàng không". → ④ Mức tập trung nắm giữ</p>
+</section>
+
+<section class="step" id="step-4">
+  <h3 class="t">④ Mức tập trung nắm giữ — tập trung đến mức nào</h3><span class="chip">Cách làm: HHI (tổng bình phương tỷ trọng) · tỷ trọng top 10 · hệ số Gini</span>
+  <div class="talk" data-talk='[["doctor","explain","당시 우리가 직접 만들어 학회와 개발자 컨퍼런스에서 발표한 지표가 이거예요. 물량이 몇 곳에 몰려 있는지를 잽니다."],["haru","think","그냥 「상위 10곳이 몇 % 갖고 있다」면 되지 않아요? 왜 제곱을 해요?"],["doctor","calm","제곱하면 큰 덩어리가 훨씬 크게 반영돼요. 한 곳이 반을 쥔 것과 열 곳이 나눠 쥔 것을 확실히 갈라 줍니다."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>Vì sao dùng chỉ số này</h3>
+      <p>Áp dụng HHI, thứ dùng để đo mức độ độc quyền thị trường trong lĩnh vực cạnh tranh công bằng, cho địa chỉ nắm giữ coin. Gần 0 thì phân tán đều, bằng 10.000 thì một địa chỉ nắm toàn bộ. Dưới 1.500 là thấp, từ 2.500 trở lên là cao.</p>
+      <p class="easy">Nói dễ hiểu: Đo xem tiền tiêu vặt của các bạn trong lớp đều hay bị dồn vào một người</p></div>
+    <div class="box math"><h3>Trợ lý Haru, vốn ngại công thức toán, hỏi thay</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Trợ lý Haru</b>Tổng bình phương rốt cuộc cộng cái gì vậy ạ?</div></div>
+      <span class="f">HHI = (s₁² + s₂² + … + sₙ²) × 10,000</span>
+      <table><tr><th>đoạn</th><th>Cách đọc và ý nghĩa</th></tr>
+        <tr><td>sᵢ</td><td>"Sigma i bình phương". Tỷ trọng (0~1) mà địa chỉ thứ i nắm giữ</td></tr>
+        <tr><td>²</td><td>Bình phương. Tỷ trọng lớn thì con số tăng mạnh hơn nhiều</td></tr>
+        <tr><td>× 10,000</td><td>Nhân lên để đưa về khoảng 0~10.000 cho dễ nhìn</td></tr></table>
+      <p><b>Thử tính một lần</b> Ba địa chỉ nắm 50%, 30%, 20% thì 0,25 + 0,09 + 0,04 = 0,38 → <b>3.800</b>. Vượt 2.500 nên là "cao". Hãy thử đổi số trực tiếp trong thí nghiệm bên dưới.</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Trợ lý Haru</b>Một khối 50% đã chiếm 0,25. Bình phương giống như kính lúp làm lộ khối lớn.</div></div>
+    </div>
+  </div>
+  <p class="limit">Giới hạn của bước này: Dù có chỉ số, việc chuyển thành bài báo mỗi giờ vẫn khó bằng tay. → ⑤ Bot tin tức</p>
+</section>
+
+<section class="step" id="step-5">
+  <h3 class="t">⑤ Bot tin tức — 24 lần một ngày, qua Telegram</h3><span class="chip">Cách làm: khung tin tổng hợp thị trường + API bot Telegram</span>
+  <div class="talk" data-talk='[["doctor","explain","매시 정각, 9개 코인의 1시간·24시간 등락과 변동성을 모아 기사 한 편을 씁니다."],["jupanbot","cheer","2% 넘게 움직인 코인은 따로 뽑아 주니까 속보 감도 놓치지 않아요!"],["fruitfly","think","보낼 토큰이 없으면 실제로 보내지 않고 미리보기만 보여 주게 했어. 실수로 남의 채널에 쏘면 안 되니까."]]'></div>
+  <p>Thời đó đã hoàn thành API dữ liệu vào ngày 30/8, làm bot tin tức Telegram và ra mắt dịch vụ vào ngày 1/12. Bot triển khai lại sẽ gửi thật nếu nhập token bot và kênh vào biến môi trường, còn nếu không có thì chỉ hiện nội dung sẽ gửi. Dữ liệu lớn cũng có thể tải về dạng tài liệu XML theo hướng dẫn sử dụng.</p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">Tự thử</p>
+  <h2>Chọn coin · chu kỳ · thời gian</h2>
+  <p class="desc">Màn hình này đọc bản sao (<code>api/v1/</code>) cố định của phản hồi API do máy chủ tạo, còn việc đổi chu kỳ và chỉ số được tính trên trình duyệt theo cùng quy tắc.</p>
+  <div class="lab">
+    <div class="ctl"><label>Coin <select id="coin"></select></label>
+      <label>Chu kỳ <select id="iv"><option value="1">1 giờ</option><option value="4">4 giờ</option><option value="24">1 ngày</option></select></label></div>
+    <div id="chart"></div>
+    <div class="grid3" style="margin-top:12px" id="ind"></div>
+    <details><summary>Xem API mà màn hình này đã gọi và phản hồi</summary><pre class="code" id="raw"></pre></details>
+  </div>
+  <div class="lab" style="margin-top:16px">
+    <b>Bot tin tức Telegram — xem tin lúc mấy giờ?</b>
+    <div class="ctl" style="margin-top:8px"><input type="range" id="hr" min="0" max="23" value="0" aria-label="Cách đây bao nhiêu giờ"><span id="hrl"></span></div>
+    <div class="tg"><div class="msg" id="tg">Đang tải…</div></div>
+  </div>
+  <div class="lab" style="margin-top:16px">
+    <b>Máy tính HHI — nhập tỷ trọng nắm giữ</b>
+    <div class="ctl" style="margin-top:8px"><input id="hhiin" value="50, 30, 20" style="flex:1;min-width:200px" aria-label="Lượng nắm giữ (phân cách bằng dấu phẩy)"><button type="button" id="hhibtn">Phép tính</button></div>
+    <div class="out" id="hhiout"></div>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">Góc phán đoán AI</p>
+    <h2 style="margin-top:0">"Top 10 địa chỉ nắm 93% = cá voi thao túng thị trường"?</h2>
+    <p>Trong dữ liệu ví dụ, tỷ trọng của top 10 địa chỉ Ethereum (ETH) là 93% và HHI vượt 8.000.</p>
+    <div class="talk" data-talk='[["jupanbot","cheer","몇 명이 다 쥐고 있네요! 곧 가격을 마음대로 움직일 거예요!"],["fruitfly","think","잠깐. 주소 하나가 사람 하나일까? 거래소 지갑 한 주소에는 수십만 명 몫이 모여 있기도 해."],["doctor","explain","좋은 의심이에요. 지표는 「주소」의 쏠림을 잰 것이지 「사람」의 쏠림이 아닙니다. 거래소·계약 주소를 빼고 다시 계산했는지, 그 가정을 먼저 확인해야 기사로 쓸 수 있어요."]]'></div>
+    <p>Với dịch vụ thật, cần loại trừ các ví sàn giao dịch đã biết khỏi danh sách và tính lại. Dù con số có vẻ hợp lý, thói quen hỏi trước xem con số đó đếm cái gì là điều quan trọng.</p>
+  </div>
+</section>
+
+<section class="blk" id="api">
+  <p class="kicker">Đặc tả API</p>
+  <h2>Endpoint</h2>
+  <p class="desc">Tất cả yêu cầu cần tiêu đề <code>X-API-Key</code> hoặc tham số truy vấn <code>key</code> (khóa demo <code>demo-key-2019</code>).</p>
+  <div class="scroll"><table class="tbl endpoints">
+    <tr><th>Yêu cầu</th><th>Trả về</th></tr>
+    <tr><td>GET /api/v1/coins</td><td>9 đồng coin và giá cuối</td></tr>
+    <tr><td>GET /api/v1/ohlcv?coin=BTC&amp;interval=1h&amp;limit=24&amp;fields=open,close,volume</td><td>Giá. Khung thời gian 1h·4h·1d, chỉ chọn những trường cần</td></tr>
+    <tr><td>GET /api/v1/news/latest</td><td>Bài tin thị trường giờ này</td></tr>
+    <tr><td>GET /api/v1/news?hours=24</td><td>Bài tin N giờ gần nhất (24 bài mỗi ngày)</td></tr>
+    <tr><td>GET /api/v1/indicators/volatility?coin=&amp;hours=24</td><td>Biến động theo giờ và năm hóa</td></tr>
+    <tr><td>GET /api/v1/indicators/concentration?coin=</td><td>HHI, tỷ trọng top 10, hệ số Gini, mức độ</td></tr>
+    <tr><td>GET /api/v1/bulk.xml?coin=&amp;interval=</td><td>Tài liệu XML dữ liệu lớn</td></tr>
+  </table></div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">Câu hỏi kiểm tra</p>
+  <h2>Tổng kết bằng ba câu hỏi</h2>
+  <div class="quiz">
+    <div class="q" data-answer="2"><p>1. Gộp 4 nến 1 giờ thành 1 nến 4 giờ, giá đóng cửa là?</p>
+      <button>Trung bình của 4 giá đóng cửa</button><button>Giá đóng cửa lớn nhất trong 4 giá</button><button>Giá đóng cửa của giờ cuối cùng</button>
+      <p class="ex" hidden>Giá đóng cửa phải giữ nghĩa "giá trị cuối", nên lấy giá đóng cửa của giờ cuối cùng.</p></div>
+    <div class="q" data-answer="1"><p>2. Hai địa chỉ nắm 60% và 40%, HHI là?</p>
+      <button>2,400</button><button>5,200</button><button>10,000</button>
+      <p class="ex" hidden>0,36 + 0,16 = 0,52 → 5.200. Vượt 2.500 nên là "cao".</p></div>
+    <div class="q" data-answer="0"><p>3. Bot tin tức gửi bài bao nhiêu lần một ngày?</p>
+      <button>24 lần (mỗi giờ 1 lần)</button><button>9 lần (mỗi coin 1 lần)</button><button>1 lần (sau khi thị trường đóng cửa)</button>
+      <p class="ex" hidden>Thị trường coin không nghỉ, nên gửi mỗi giờ một lần, tức 24 lần mỗi ngày.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">Ghi chép thời đó</p>
+  <h2>Từ tháng 5 đến tháng 12 năm 2019</h2>
+  <p class="desc">Chỉ đưa lên những lịch trình và thành tựu có thể công khai trong báo cáo kết quả cuối cùng. Không đưa thông tin người phụ trách và chi tiết thực hiện ngân sách.</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Thời gian</th><th>API dữ liệu Token</th><th>Chỉ số tiền mã hóa</th></tr>
+    <tr><td>Tháng 5</td><td>Thiết kế chức năng·quy trình: thu thập → phân tích → viết (RPA) → đăng → bot</td><td>Phát triển mô hình, báo cáo hội thảo</td></tr>
+    <tr><td>Tháng 6</td><td>Kiểm chứng nguồn dữ liệu thu thập (trong và ngoài nước)</td><td>Tham gia triển lãm IT toàn cầu tại Đài Loan</td></tr>
+    <tr><td>Tháng 7</td><td>Mua dữ liệu nước ngoài trả phí, kiểm chứng quy trình nhập liệu·DB</td><td>Giải nhất Trại Smart Media X Jeonju</td></tr>
+    <tr><td>Tháng 8</td><td>Sau khảo sát nhu cầu báo chí·truyền thông, quyết định hình thức sản phẩm, ghép nhu cầu với các bên truyền thông blockchain</td><td>Kiểm chứng mô hình</td></tr>
+    <tr><td>Tháng 9–10</td><td>Hoàn thành định dạng bài theo yêu cầu của các bên, phát triển bot tin tức Telegram</td><td>Tiếp tục kiểm chứng mô hình</td></tr>
+    <tr><td>Tháng 11–12</td><td>Bắt đầu dịch vụ bot tin tức (1/12), đưa sản phẩm vào hội thảo dịch vụ blockchain</td><td>Công bố chỉ số</td></tr>
+  </table></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="box"><b>Thành tựu</b><p>Đã hoàn thành API dữ liệu tin tức tiền mã hóa (30/8) và bot tin tức Telegram (1/12). Trình bày chỉ số tập trung nắm giữ tại hội nghị lập trình viên blockchain lớn nhất trong nước và tại học hội; trình diễn dịch vụ tại sự kiện fintech trong nước và triển lãm IT Đài Loan.</p></div>
+    <div class="box"><b>Bài học → phản ánh vào triển khai lại</b><p>Đã gặp lỗi dữ liệu miễn phí ban đầu và đợt tấn công bảo mật khi nhận dịch vụ alpha. Vì vậy, máy chủ được xây lại kiểm tra khóa cho mọi yêu cầu và chỉ mở các endpoint chỉ đọc.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">Chạy trực tiếp</p>
+  <h2>Chạy máy chủ và bot trên máy của bạn</h2>
+  <p class="desc">Chỉ cần có Python 3.9 trở lên. Không cần cài thêm gì.</p>
+<pre class="code">cd mrobo_legacy_01_kisa/KISA_API_2019
+python -m tokenapi serve --port 8019
+curl -H "X-API-Key: demo-key-2019" "http://localhost:8019/api/v1/ohlcv?coin=BTC&amp;interval=4h&amp;limit=6"
+python -m tokenapi bot                 # xem trước bài tin giờ này
+TELEGRAM_BOT_TOKEN=... TELEGRAM_CHAT_ID=@kênh python -m tokenapi bot   # gửi thật
+python -m tokenapi live --coin BTC     # giá công khai Upbit (dữ liệu thật)
+python -m unittest discover -s tests</pre>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">Chỉ mục tri thức</p>
+  <div class="kg"><span>#tiềnmãhóa</span><span>#OHLCV</span><span>#chuyểnkhungthờigian</span><span>#biếnđộng</span><span>#độlệchchuẩn</span><span>#HHI</span><span>#hệsốGini</span><span>#tậptrungnắmgiữ</span><span>#botTelegram</span><span>#dữliệulớnXML</span><span>#robotjournalism</span></div>
+</section>
+
+<div class="talk" data-talk='[["doctor","happy","데이터를 믿을 수 있게 고르고, 지표로 바꾸고, 뉴스로 보내는 길까지 왔어요. 다음은 2021년, 블록체인을 「위조 방지 장부」로 쓴 이야기입니다."],["haru","cheer","대학생 신용 점수 이야기죠? 저랑 상관있는 거예요!"]]'></div>
+<p><a href="../KISA_API_2017/">← 2017 · API Trợ lý đầu tư</a> · <a href="../KISA_API_2021/">2021 · API phân tích tín dụng IT's Me →</a></p>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">Tập hợp các khái niệm, phương pháp, phép tương ứng sinh học, luận điểm và câu hỏi mở xuất hiện trong trang này. Tìm kiếm, bấm mục để xem quan hệ láng giềng, rồi "Xem giải thích" để quay lại nội dung.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn về dưới dạng tệp. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), và gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "KISA_API_2019__index", "nodes": [{"id": "lab:concept/volatility", "type": "Concept", "label": {"ko": "변동성", "en": "volatility", "vi": "Biến động"}, "page": "KISA_API_2019__index", "anchor": "#flow", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "stats", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "수익률이 얼마나 크게 출렁이는지. 이 페이지에서는 수익률의 표준편차(σ)로 잰다.", "vi": "Mức độ giá thay đổi mạnh đến đâu. Trang này đo bằng độ lệch chuẩn (σ) của tỷ suất sinh lời."}}, {"id": "lab:concept/cryptocurrency", "type": "Concept", "label": {"ko": "암호화폐", "en": "cryptocurrency", "vi": "Tiền mã hóa"}, "page": "KISA_API_2019__index", "anchor": "#history", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "블록체인 기술로 암호화돼 분산 발행되는 디지털 자산. 액면가와 기초자산이 없다.", "vi": "Tài sản số được mã hóa bằng công nghệ blockchain và phát hành phi tập trung. Không có mệnh giá hay tài sản cơ sở."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token", "vi": "Đơn vị (token)"}, "page": "KISA_API_2019__index", "anchor": "#history", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.", "vi": "Đơn vị mô hình dùng để đọc văn bản. Đôi khi bị chia nhỏ hơn cả từ."}}, {"id": "lab:concept/fintech", "type": "Concept", "label": {"ko": "핀테크", "en": "fintech", "vi": "Fintech"}, "page": "KISA_API_2019__index", "anchor": "#history", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "금융과 기술의 결합. 금융 서비스를 인터넷·모바일로 옮기고 데이터로 운영하는 사업.", "vi": "Sự kết hợp giữa tài chính và công nghệ. Kinh doanh dịch vụ tài chính đưa lên internet·di động và vận hành bằng dữ liệu."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "vi": "Trung bình"}, "page": "KISA_API_2019__index", "anchor": "#step-2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.", "vi": "Tổng của mọi giá trị chia cho số lượng. Cho thấy điểm giữa của dữ liệu."}}, {"id": "lab:concept/standard-deviation", "type": "Concept", "label": {"ko": "표준편차", "en": "standard deviation", "vi": "Độ lệch chuẩn"}, "page": "KISA_API_2019__index", "anchor": "#step-3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "데이터가 평균에서 보통 얼마나 떨어져 있는지 나타내는 폭. 표준화의 한 눈금.", "vi": "Độ rộng thể hiện dữ liệu thường lệch khỏi trung bình bao nhiêu. Là một thước đo của chuẩn hóa."}}, {"id": "lab:concept/blockchain", "type": "Concept", "label": {"ko": "블록체인", "en": "blockchain", "vi": "Blockchain"}, "page": "KISA_API_2019__index", "anchor": "#history", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "거래 기록을 블록 단위로 묶어 사슬처럼 이은 분산원장. 모든 참여자가 함께 저장·검증한다.", "vi": "Sổ cái phân tán liên kết các bản ghi giao dịch thành chuỗi khối. Mọi người tham gia cùng lưu và xác minh."}}, {"id": "lab:concept/limit", "type": "Concept", "label": {"ko": "극한", "en": "Limit", "vi": "Giới hạn"}, "page": "KISA_API_2019__index", "anchor": "#api", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["fin", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "x를 어떤 값에 넣지 않고 다가가기만 해도 식의 값이 어디로 가는지 알 수 있는 개념이다.", "vi": "Khái niệm cho biết giá trị của biểu thức tiến về đâu khi x tiến gần đến một giá trị mà không cần bằng giá trị đó."}}, {"id": "lab:concept/bitcoin", "type": "Concept", "label": {"ko": "비트코인", "en": "Bitcoin", "vi": "Bitcoin"}, "page": "KISA_API_2019__index", "anchor": "#summary", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "블록체인 기술을 바탕으로 한 디지털 화폐. 2008년 논문으로 소개되고 2009년 처음 발행됐다.", "vi": "Tiền kỹ thuật số dựa trên công nghệ blockchain. Được giới thiệu năm 2008 qua một bài báo và phát hành lần đầu năm 2009."}}, {"id": "lab:topic/volatility-models", "type": "Topic", "label": {"ko": "변동성 모형(GARCH)", "en": "Volatility models (GARCH)", "vi": "Mô hình biến động (GARCH)"}, "page": "KISA_API_2019__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/crypto-market-efficiency", "type": "Topic", "label": {"ko": "가상자산 시장 효율성", "en": "Crypto market efficiency", "vi": "Hiệu quả thị trường tài sản ảo"}, "page": "KISA_API_2019__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization", "vi": "Tokenization"}, "page": "KISA_API_2019__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/fintech-data", "type": "Topic", "label": {"ko": "금융 데이터 분석", "en": "Financial data analytics", "vi": "Phân tích dữ liệu tài chính"}, "page": "KISA_API_2019__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency", "vi": "Giá trị đại diện"}, "page": "KISA_API_2019__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion", "vi": "Độ phân tán"}, "page": "KISA_API_2019__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/blockchain-consensus", "type": "Topic", "label": {"ko": "합의 알고리즘", "en": "Consensus algorithms", "vi": "Thuật toán đồng thuận"}, "page": "KISA_API_2019__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization", "vi": "Toán học vi tích phân và tối ưu hóa"}, "page": "KISA_API_2019__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/bitcoin", "type": "Topic", "label": {"ko": "비트코인", "en": "Bitcoin", "vi": "Bitcoin"}, "page": "KISA_API_2019__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}], "edges": [{"s": "lab:concept/volatility", "p": "lab:broader", "o": "lab:topic/volatility-models", "anchor": "#flow", "confidence": "medium"}, {"s": "lab:concept/cryptocurrency", "p": "lab:broader", "o": "lab:topic/crypto-market-efficiency", "anchor": "#history", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#history", "confidence": "medium"}, {"s": "lab:concept/fintech", "p": "lab:broader", "o": "lab:topic/fintech-data", "anchor": "#history", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#step-2", "confidence": "medium"}, {"s": "lab:concept/standard-deviation", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#step-3", "confidence": "medium"}, {"s": "lab:concept/blockchain", "p": "lab:broader", "o": "lab:topic/blockchain-consensus", "anchor": "#history", "confidence": "medium"}, {"s": "lab:concept/limit", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#api", "confidence": "medium"}, {"s": "lab:concept/bitcoin", "p": "lab:broader", "o": "lab:topic/bitcoin", "anchor": "#summary", "confidence": "medium"}, {"s": "lab:concept/bitcoin", "p": "lab:relatedTo", "o": "lab:concept/blockchain", "anchor": "#summary", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"암호화폐 Token 데이터 API · 2019","schema:dateCreated":"2026-12-06","schema:version":"1.1","dct:isPartOf":"KISA 핀테크 API 3종","schema:about":[{"@id":"lab:concept/volatility"},{"@id":"lab:concept/cryptocurrency"},{"@id":"lab:concept/token"},{"@id":"lab:concept/fintech"},{"@id":"lab:concept/mean"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/volatility","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"변동성","@language":"ko"},{"@value":"volatility","@language":"en"}],"skos:definition":[{"@value":"수익률이 얼마나 크게 출렁이는지. 이 페이지에서는 수익률의 표준편차(σ)로 잰다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2019__index","lab:anchor":"#flow","lab:broader":[{"@id":"lab:topic/volatility-models"}],"skos:broader":[{"@id":"lab:topic/volatility-models"}]},{"@id":"lab:concept/cryptocurrency","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"암호화폐","@language":"ko"},{"@value":"cryptocurrency","@language":"en"}],"skos:definition":[{"@value":"블록체인 기술로 암호화돼 분산 발행되는 디지털 자산. 액면가와 기초자산이 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2019__index","lab:anchor":"#history","lab:broader":[{"@id":"lab:topic/crypto-market-efficiency"}],"skos:broader":[{"@id":"lab:topic/crypto-market-efficiency"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2019__index","lab:anchor":"#history","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/fintech","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"핀테크","@language":"ko"},{"@value":"fintech","@language":"en"}],"skos:definition":[{"@value":"금융과 기술의 결합. 금융 서비스를 인터넷·모바일로 옮기고 데이터로 운영하는 사업.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2019__index","lab:anchor":"#history","lab:broader":[{"@id":"lab:topic/fintech-data"}],"skos:broader":[{"@id":"lab:topic/fintech-data"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2019__index","lab:anchor":"#step-2","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/standard-deviation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"표준편차","@language":"ko"},{"@value":"standard deviation","@language":"en"}],"skos:definition":[{"@value":"데이터가 평균에서 보통 얼마나 떨어져 있는지 나타내는 폭. 표준화의 한 눈금.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2019__index","lab:anchor":"#step-3","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/blockchain","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"블록체인","@language":"ko"},{"@value":"blockchain","@language":"en"}],"skos:definition":[{"@value":"거래 기록을 블록 단위로 묶어 사슬처럼 이은 분산원장. 모든 참여자가 함께 저장·검증한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2019__index","lab:anchor":"#history","lab:broader":[{"@id":"lab:topic/blockchain-consensus"}],"skos:broader":[{"@id":"lab:topic/blockchain-consensus"}]},{"@id":"lab:concept/limit","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"극한","@language":"ko"},{"@value":"Limit","@language":"en"}],"skos:definition":[{"@value":"x를 어떤 값에 넣지 않고 다가가기만 해도 식의 값이 어디로 가는지 알 수 있는 개념이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#api","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/bitcoin","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"비트코인","@language":"ko"},{"@value":"Bitcoin","@language":"en"}],"skos:definition":[{"@value":"블록체인 기술을 바탕으로 한 디지털 화폐. 2008년 논문으로 소개되고 2009년 처음 발행됐다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#summary","lab:broader":[{"@id":"lab:topic/bitcoin"}],"skos:broader":[{"@id":"lab:topic/bitcoin"}],"lab:relatedTo":[{"@id":"lab:concept/blockchain"}],"skos:related":[{"@id":"lab:concept/blockchain"}]},{"@id":"lab:topic/volatility-models","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"변동성 모형(GARCH)","@language":"ko"},{"@value":"Volatility models (GARCH)","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#kg"},{"@id":"lab:topic/crypto-market-efficiency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"가상자산 시장 효율성","@language":"ko"},{"@value":"Crypto market efficiency","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#kg"},{"@id":"lab:topic/fintech-data","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"금융 데이터 분석","@language":"ko"},{"@value":"Financial data analytics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#kg"},{"@id":"lab:topic/blockchain-consensus","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"합의 알고리즘","@language":"ko"},{"@value":"Consensus algorithms","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#kg"},{"@id":"lab:topic/bitcoin","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"비트코인","@language":"ko"},{"@value":"Bitcoin","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2019__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "API dữ liệu Token tiền mã hóa · 2019", "number": "02", "series": "Ba API fintech KISA", "date": "2026-12-06", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/volatility", "lab:concept/cryptocurrency", "lab:concept/token", "lab:concept/fintech", "lab:concept/mean"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/mrobo_legacy_01_kisa/KISA_API_2019/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). API dữ liệu Token tiền mã hóa · 2019. Ba API fintech KISA, v1.1.", "title_ko": "암호화폐 Token 데이터 API · 2019", "series_ko": "KISA 핀테크 API 3종", "suggestedCitation_ko": "안상선 (2026). 암호화폐 Token 데이터 API · 2019. KISA 핀테크 API 3종, v1.1.", "language": ["vi"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">Viết bởi Ahn Sangsun (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · M-Robo Co., Ltd.<br>
+Kết quả của dự án hỗ trợ phát triển API Fintech KISA năm 2019 được triển khai lại dựa trên mã nguồn gốc. Phân bố giá và nắm giữ chỉ là ví dụ mô phỏng, không phải lời khuyên đầu tư.</div></footer>
+
+<script>
+(function(){
+  var coin=document.getElementById('coin'),iv=document.getElementById('iv'),chart=document.getElementById('chart'),ind=document.getElementById('ind'),raw=document.getElementById('raw');
+  var NAMES={};
+  function resample(rows,h){if(h===1)return rows;var o=[];for(var i=0;i+h<=rows.length;i+=h){var g=rows.slice(i,i+h);
+    o.push({time:g[0].time,open:g[0].open,high:Math.max.apply(null,g.map(function(r){return r.high;})),low:Math.min.apply(null,g.map(function(r){return r.low;})),close:g[g.length-1].close,volume:g.reduce(function(s,r){return s+r.volume;},0)});}return o;}
+  function card(t,v,s){var d=Lab.el('div','box');d.appendChild(Lab.el('b','',t));d.appendChild(Lab.el('div','',v));if(s)d.appendChild(Lab.el('small','',s));d.lastChild.style&&(d.style.padding='12px');return d;}
+  Lab.getJSON('api/v1/coins.json').then(function(d){
+    d.items.forEach(function(c){NAMES[c.symbol]=c.name;var o=document.createElement('option');o.value=c.symbol;o.textContent=c.name+' ('+c.symbol+')';coin.appendChild(o);});
+    coin.addEventListener('change',show);iv.addEventListener('change',show);show();
+  });
+  function show(){
+    var c=coin.value,h=+iv.value;
+    Promise.all([Lab.getJSON('api/v1/ohlcv/'+c+'.json'),Lab.getJSON('api/v1/indicators/'+c+'.json')]).then(function(r){
+      var rows=resample(r[0].items,h),lim=h===1?48:rows.length;rows=rows.slice(-lim);
+      chart.innerHTML=Lab.lineChart(rows.map(function(x){return {x:x.time.slice(5,13).replace('T',' ')+'giờ',y:x.close};}),{label:NAMES[c]+' giá đóng cửa',color:'#7a4bb0'});
+      var k=r[1];ind.textContent='';
+      ind.appendChild(card('Biến động (24 giờ gần nhất)','theo giờ '+k.volatility.hourly_pct+'% · năm hóa '+k.volatility.annualized_pct+'%'));
+      ind.appendChild(card('Chỉ số tập trung nắm giữ HHI',k.concentration.hhi.toLocaleString('ko-KR')+' ('+k.concentration.level+')','địa chỉ '+k.concentration.addresses+'theo'));
+      ind.appendChild(card('Tỷ trọng top 10 · Gini',k.concentration.top10_share_pct+'% · '+k.concentration.gini));
+      raw.textContent='GET /api/v1/ohlcv?coin='+c+'&interval='+({1:'1h',4:'4h',24:'1d'})[h]+'&limit=3\nX-API-Key: demo-key-2019\n\n'+JSON.stringify({coin:c,items:rows.slice(-3)},null,1);
+    });
+  }
+  var news=null,hr=document.getElementById('hr'),hrl=document.getElementById('hrl'),tg=document.getElementById('tg');
+  Lab.getJSON('api/v1/news.json').then(function(d){news=d.items;hr.addEventListener('input',paint);paint();});
+  function paint(){var a=news[23-(+hr.value)];hrl.textContent=a.time.slice(0,13).replace('T',' ')+'giờ bài tin';tg.textContent='';
+    tg.appendChild(Lab.el('b','',a.headline));a.paragraphs.forEach(function(p){tg.appendChild(Lab.el('div','',p));});tg.appendChild(Lab.el('small','',a.byline+' · '+a.notice));}
+  hr.value=23;
+  var hin=document.getElementById('hhiin'),hout=document.getElementById('hhiout');
+  function hhi(){var v=hin.value.split(/[,\s]+/).map(Number).filter(function(x){return x>0;});
+    if(!v.length){hout.textContent='Hãy nhập số lớn hơn 0, có thể dùng dấu phẩy.';return;}
+    var t=v.reduce(function(a,b){return a+b;},0),s=v.map(function(x){return x/t;}),H=s.reduce(function(a,b){return a+b*b;},0)*10000;
+    var lv=H>=2500?'Cao':H>=1500?'Trung bình':'Thấp';
+    hout.innerHTML='';hout.appendChild(Lab.el('div','','tỷ trọng: '+s.map(function(x){return (x*100).toFixed(1)+'%';}).join(', ')));
+    hout.appendChild(Lab.el('div','','tổng bình phương: '+s.map(function(x){return (x*x).toFixed(4);}).join(' + ')+' = '+(H/10000).toFixed(4)));
+    var b=Lab.el('b','','HHI = '+Math.round(H*10)/10+' → '+lv);hout.appendChild(b);}
+  document.getElementById('hhibtn').addEventListener('click',hhi);hin.addEventListener('change',hhi);hhi();
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

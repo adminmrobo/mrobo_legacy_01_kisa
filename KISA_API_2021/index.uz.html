@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "mrobo_legacy_01_kisa_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IT's Me kredit tahlil API · 2021</title>
+<meta name="description" content="2021 yilgi KISA fintech ishlab chiqish dasturi loyihasi — taqsimlangan reestrga asoslangan talabalar hayot ma'lumotlari bilan kredit tahlil xizmati IT's Me o'sha paytdagi manba kodi asosida qayta amalga oshirildi — xizmat tavsifi">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="IT's Me taqsimlangan reestrli kredit tahlil API (2021)">
+<meta property="og:description" content="Davomat va ish vaqti yozuvlari bilan ingichka faylli foydalanuvchining ishonchliligini ko'rsatadi, xesh zanjiri bilan o'zgartirishdan himoyalaydi">
+<meta property="og:image" content="https://adminmrobo.github.io/ahnboat_lab_cover_status/thumbs/chars/hero/labpair.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<script src="../assets/lab.js"></script>
+<style>:root{--c:#1f7a6a;--c2:#e5f4f1}
+.chain{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.blkc{flex:0 0 170px;border:2px solid var(--line);border-radius:12px;padding:10px;font-size:13px;background:#fff}
+.blkc.ok{border-color:var(--ok)}.blkc.no{border-color:var(--bad);background:#fdf1ef}
+.blkc code{display:block;font-size:11px;word-break:break-all;color:var(--sub)}
+.blkc select{font-size:13px;padding:2px 4px}</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="IT's Me kredit tahlil API · 2021">
+<meta name="dc.title" content="IT's Me kredit tahlil API · 2021">
+<meta name="dc.date" content="2026-12-06">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="KISA fintech API'lari 3 ta">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="top"><div class="wrap"><b>KISA fintech API · 2021</b>
+<nav><a href="#summary">3 qatorli xulosa</a><a href="#flow">Umumiy rasm</a><a href="#step-1">Bosqichlar</a><a href="#demo">Oʻzingiz sinab koʻring</a><a href="#api">API spetsifikatsiyasi</a><a href="#history">Oʻsha paytdagi yozuvlar</a><a href="#run">Ishga tushirish</a><a href="../">← 3 tur roʻyxati</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">2021 · fintech ishlab chiqish dasturi</span>
+  <h1>IT's Me kredit tahlil API<br>Ishonchlilik ham kredit bo'la oladimi</h1>
+  <p class="lead">Moliyaviy operatsiya tarixi kam bo'lgan talabalar va yosh mutaxassislar uchun davomat va ish vaqti yozuvlari bilan ishonchlilikni ko'rsatadi va bu yozuvlarni taqsimlangan reestr (blokcheyn reestri) orqali o'zgartirishdan himoya qiladi.</p>
+  <div class="crewrow"><img data-crew="doctor:explain" alt="Doktor"><img data-crew="haru:cheer" alt="Yordamchi Haru"><img data-crew="jupanbot:think" alt="AbaBot"><img data-crew="fruitfly:explain" alt="Meva pashshasi tadqiqotchisi"></div>
+  <p class="note-origin">Bu xizmat 2021 yilda Koreya Internet xavfsizlik agentligi (KISA) fintech ishlab chiqish dasturi loyihasi «Taqsimlangan reestrdan foydalangan holda talabalar hayot ma'lumotlari orqali kredit tahlil xizmati: IT's Me» ning <b>o'sha paytdagi manba koduga asoslanib hozir qayta amalga oshirilgan versiyasi</b>. Uchta talaba va barcha yozuvlar virtual misollar, ballar esa ta'lim uchun misol modelidir.</p>
+</div></div>
+
+<main class="wrap">
+
+<section class="blk" id="summary">
+  <div class="box three">
+    <b>Birinchi marta kirganlarga — bu sahifa 3 qatorda</b>
+    <ol>
+      <li><b>Nima:</b> Ma'ruza davomati, ish joyi chiqish-kirish yozuvlari va maosh tushumlari bo'yicha «barqaror odammi» degan savolga ball beradi.</li>
+      <li><b>Nega muhim:</b> Kredit yoki karta tarixi deyarli yo'q odamlar kredit ma'lumoti yetishmasligi tufayli yuqori foiz olishi osonroq.</li>
+      <li><b>Amaliyotda:</b> Moliya tashkilotlari foiz chegirmasini baholashda, kompaniyalar ishga qabul qilishda yordamchi material sifatida foydalanadi, yozuvlarni soxtalashtirishni reestr to'sadi.</li>
+    </ol>
+    <p style="margin:10px 0 0">Kod va formulalarni bilmasangiz ham oxirigacha oʻqishingiz mumkin.</p>
+    <details><summary>Ingliz qisqartmalari izohi</summary>
+      <p>Ingichka fayl (Thin-Filer) = kredit yozuvlari kam odam · Taqsimlangan reestr = bir nechta tomon bir xil reestrni bo'lishib, bir-birini tekshiradigan yozuv usuli (blokcheyn) · Xesh (Hash) = kiritilgan ma'lumotdan chiqadigan noyob barmoq izi kabi qiymat · Ochiq bank = bir nechta bank hisobini bitta oynada ko'rish uchun moliyaviy umumiy API · MY Data = shaxsiy ma'lumotni o'zi tanlab boshqa joyga yuborish tizimi</p>
+    </details>
+  </div>
+</section>
+
+<section class="blk" id="why">
+  <p class="kicker">Nega yaratildi</p>
+  <h2>Yozuv yo'q bo'lsa, kredit ham yo'qmi?</h2>
+  <div class="talk" data-talk='[["doctor","explain","카드도 대출도 써 본 적 없는 새내기가 처음으로 학자금 대출을 받으려 해요. 은행은 무엇을 보고 금리를 정할까요?"],["haru","think","…볼 게 없겠네요. 그럼 그냥 높은 금리를 받는 거예요?"],["doctor","calm","그래서 제2, 제3금융권으로 밀리고 연체가 늘어나는 악순환이 생겨요. 이 학생이 수업에 빠짐없이 나오고 알바도 성실히 했다면, 그것도 믿을 만한 정보 아닐까요?"]]'></div>
+  <div class="daily">
+    <div><b>Kundalik hayotda</b> yangi do'kon egasi qo'shni do'konning «bu mijoz doimiy xaridor» degan tasdig'iga ishonib, nasiya berishi kabi</div>
+    <div><b>Moliya amaliyotida</b> kredit tarixi kam mijozga muqobil ma'lumotlar asosida foiz chegirmasi berish-bermasligini baholash</div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <p class="kicker">Umumiy rasm</p>
+  <h2>Yozuvdan hisobotgacha besh bosqich</h2>
+  <p class="desc">2017 va 2019 yillardagi «ma'lumotni ishonchli yig'ib foydali matnga aylantirish» yo'nalishini bu safar shaxsning ishonchliligiga qo'lladik.</p>
+  <div class="flow">
+    <a href="#step-1"><b>① Hayot ma'lumotlari</b>davomat va ish vaqtini nomsiz yig'ish</a>
+    <a href="#step-2"><b>② O'zaro tekshiruv</b>ochiq bank kirimlari bilan solishtirish</a>
+    <a href="#step-3"><b>③ Taqsimlangan reestr</b>o'zgartirish seziladigan reestrga yozish</a>
+    <a href="#step-4"><b>④ Ishonchlilik bali</b>besh ko'rsatkichni tarozida o'lchash</a>
+    <a href="#step-5"><b>⑤ Veb hisobot</b>moliya tashkilotlari o'qiydi</a>
+  </div>
+</section>
+
+<section class="step" id="step-1">
+  <h3 class="t">① Hayot ma'lumotlarini yig'ish — ism o'rniga nom belgisi bilan</h3><span class="chip">Usul: elektron davomat (beacon) · chiqish-kirish yozuvchi · nomsizlantirish</span>
+  <div class="talk" data-talk='[["doctor","explain","요즘 대학 출결은 블루투스·비콘으로 자동 기록되고, 알바 출퇴근도 기계가 찍어요. 이미 쌓이는 데이터죠."],["jupanbot","cheer","그럼 학번이랑 이름 그대로 장부에 올리면 되겠네요!"],["fruitfly","think","한 번 적으면 못 지우는 장부에 학번을? 그건 위험해. 기관만 아는 비밀 값을 섞어 해시로 바꿔야지."]]'></div>
+  <div class="box why"><h3>Nega nomsizlantiramiz</h3>
+    <p>Taqsimlangan reestrga bir marta yozilgan narsani o'chirish qiyin. Shuning uchun talaba raqami kabi asl identifikatorlar kiritilmaydi, faqat tashkilot biladigan maxfiy qiymat (tuz) aralashtirilgan xeshning oldingi 12 belgisi, masalan <code>S-12d7b20fc908</code> kabi nom belgisi yoziladi. Bir talaba doim bir xil nom belgisini oladi, lekin nom belgisidan talaba raqamini teskari topib bo'lmaydi.</p>
+    <p class="easy">Oddiy qilib aytganda: ro'yxatga ism o'rniga faqat o'zingiz biladigan shkafchа raqamini yozish.</p>
+  </div>
+  <p class="limit">Bu bosqichning chegarasi: tashkilot yuklagan davomat haqiqatanmi? Pul haqiqatan o'tganini tekshirish kerak. → ② O'zaro tekshiruv</p>
+</section>
+
+<section class="step" id="step-2">
+  <h3 class="t">② Ochiq bank orqali o'zaro tekshiruv</h3><span class="chip">Usul: ish vaqti × soatbay ≈ haqiqiy kirim summasi</span>
+  <div class="talk" data-talk='[["doctor","explain","사장님이 「이 학생 한 달에 60시간 일했어요」라고 올렸어요. 이걸 다른 쪽에서 확인할 방법이 있을까요?"],["haru","think","월급 통장이요! 60시간 일했으면 그만큼 돈이 들어왔겠죠."],["doctor","happy","바로 그거예요. 당시 은행 오픈API로 실제 지급 이력을 조회해 근태와 맞춰 봤어요."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>Nega solishtiramiz</h3>
+      <p>Faqat bitta manbaga ishonsak, u xato bo'lsa ham bilib bo'lmaydi. Ikki xil joy (ish joyining yozuvi va bankning kirimi) bir xil gapni aytsa, ishonchli bo'ladi. Yaxlitlash va ushlab qolishlar farqini hisobga olib, 1% ichidagi farq mos deb hisoblanadi.</p>
+      <p class="easy">Oddiy qilib aytganda: chek va karta hisobotini yonma-yon qo'yib, summalarni solishtirish.</p></div>
+    <div class="box math"><h3>Matematik formulalarni qiynaladigan yordamchi oʻrniga soʻraydi</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Yordamchi Haru</b>«1% ichida» degani formulada qanday yoziladi?</div></div>
+      <span class="f">|kirim − ish vaqti × soatbay| ≤ ish vaqti × soatbay × 0.01</span>
+      <table><tr><th>Boʻlak</th><th>Oʻqilishi va maʼnosi</th></tr>
+        <tr><td>ish vaqti × soatbay</td><td>olinishi kerak bo'lgan pul (kutilgan maosh)</td></tr>
+        <tr><td>| |</td><td>Absolyut qiymat. Ko'p yoki kam tushganidan qat'i nazar, farqning kattaligi ko'riladi</td></tr>
+        <tr><td>≤ … × 0.01</td><td>Farq kutilgan maoshning 1% dan oshmasa — mos</td></tr></table>
+      <p><b>Raqamlarda bir marta ko'rib chiqing</b> 2021 yilgi minimal soatbay 8,720 won, 60 soat bo'lsa 523,200 won. 1% 5,232 won, demak 517,968 won–528,432 won orasida kelsa mos hisoblanadi. Faqat 313,920 won tushsa, «mos emas» deb belgilanadi.</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Yordamchi Haru</b>kutilgan qiymat atrofiga kichik to'siq qurasiz, unga kirsa — o'tdi, shunday ekan.</div></div>
+    </div>
+  </div>
+  <p class="limit">Bu bosqichning chegarasi: tekshirilgan natija ham kimdir keyin o'zgartirsa befoyda. → ③ Taqsimlangan reestr</p>
+</section>
+
+<section class="step" id="step-3">
+  <h3 class="t">③ Taqsimlangan reestr — o'zgartirish sezilib turadigan reestr</h3><span class="chip">Sozlama: xesh zanjiri + tashkilot imzosi</span>
+  <div class="talk" data-talk='[["doctor","explain","결석 한 번을 출석으로 몰래 바꾸고 싶은 유혹, 있을 수 있죠. 장부가 그걸 어떻게 막을까요?"],["jupanbot","cheer","비밀번호를 걸면 되죠!"],["fruitfly","explain","비밀번호를 아는 사람이 고치면 끝이잖아. 블록마다 앞 블록의 지문을 품게 하면, 한 칸만 고쳐도 뒤가 줄줄이 어긋나. 아래에서 직접 고쳐 봐."]]'></div>
+  <div class="box why"><h3>Nega bu tuzilma tanlangan</h3>
+    <p>① Har bir yozuv bitta blok. ② Blokning barmoq izi (xesh) mazmuni va «oldingi blok barmoq izi»ni birgalikda hisoblaydi. ③ Shunday qilib o'rtadagi blok mazmunini o'zgartirsangiz, uning barmoq izi o'zgaradi va keyingi blok saqlagan barmoq iz bilan mos kelmaydi. Yozuvni yuklagan tashkilot (universitet, ish joyi) imzosi ham qoldiriladi.</p>
+    <p class="easy">Oddiy qilib aytganda: kundalik sahifalarining har birining oxiriga oldingi sahifaning oxirgi jumlasini ko'chirib qo'yish — bir varaqni almashtirsangiz, darhol sezasiz.</p>
+  </div>
+  <div class="daily"><div><b>O'sha paytda</b> Klaytn (Klaytn) taqsimlangan reestr API'siga ulangan</div><div><b>Qayta amalga oshirilgan</b> xuddi shunday xossali mahalliy xesh zanjiri. Oxirgi barmoq iz (anchor) ochiq zanjirga yozilsa, tashqi tekshiruv ham mumkin</div></div>
+  <p class="limit">Bu bosqichning chegarasi: ishonchli yozuvlar to'plandi, lekin moliya tashkilotlari baribir «necha ball» deb so'raydi. → ④ Ishonchlilik bali</p>
+</section>
+
+<section class="step" id="step-4">
+  <h3 class="t">④ Ishonchlilik bali — besh ko'rsatkich tarozida</h3><span class="chip">Usul: og'irlikli yig'indi (har bir ko'rsatkichga turli og'irlik berib qo'shish)</span>
+  <div class="talk" data-talk='[["doctor","explain","출석률, 정시 출석, 근무 이행률, 급여 일치율, 기록 기간. 다섯 가지를 어떻게 한 점수로 만들까요?"],["haru","think","다 더해서 5로 나누면 안 돼요?"],["doctor","calm","그러면 「지각 몇 번」과 「아예 안 나간 근무」가 같은 무게가 돼요. 중요한 항목에 더 큰 무게를 주는 게 가중합이에요. 여기서는 단순하게 정한 예시 무게입니다."]]'></div>
+  <div class="grid2">
+    <div class="box why"><h3>Nega og'irlikli yig'indi?</h3>
+      <p>Muntazam kelgan-kelmaganligi (davomat·ish bajarilishi) eng muhim, shuning uchun har biriga 30%, yozuvlar bir-biriga mosligi (maosh mosligi) va vaqtida kelish (vaqtida kelish) ga 15% dan, yozuv davriga esa 10% berildi. 0–1 oralig'idagi yig'indi 600 ball oralig'iga yoyiladi va 300 ball asos qo'shiladi.</p>
+      <p class="easy">Oddiy qilib aytganda: baho chiqarishda yakuniy imtihonga 40%, topshiriqqa 30% kabi hissa ulushini belgilash.</p></div>
+    <div class="box math"><h3>Matematik formulalarni qiynaladigan yordamchi oʻrniga soʻraydi</h3>
+      <div class="say"><img data-crew="haru:think" alt=""><div class="bub"><b>Yordamchi Haru</b>qavs ichi uzun, qo'rqinchli. Bittadan ko'rsa bo'ladimi?</div></div>
+      <span class="f">ball = 300 + 600 × (0.30·davomat + 0.15·vaqtida_kelish + 0.30·ish_bajarilishi + 0.15·maosh_mosligi + 0.10·yozuv_davri)</span>
+      <table><tr><th>Boʻlak</th><th>Oʻqilishi va maʼnosi</th></tr>
+        <tr><td>0.30·davomat</td><td>davomat foizini (0–1) 0.30 og'irlikka ko'paytiring</td></tr>
+        <tr><td>qavs ichi butun</td><td>0–1 oralig'idagi qiymat. Og'irliklar yig'indisi 1 bo'lgani uchun</td></tr>
+        <tr><td>300 + 600 ×</td><td>balni 300–900 oralig'iga yoyadi</td></tr></table>
+      <p><b>Raqamlarda bir marta ko'rib chiqing</b> davomat 0.9, vaqtida kelish 0.8, ish bajarilishi 0.9, maosh mosligi 1, yozuv davri 0.5 bo'lsa: 0.27 + 0.12 + 0.27 + 0.15 + 0.05 = 0.86. 300 + 600 × 0.86 = <b>816 ball</b>, B daraja (740 balldan yuqori).</p>
+      <p class="easy">Maktab matematikasi nuqtai nazaridan: chiziqli funksiya y = ax + b va og'irlikli o'rtacha</p>
+      <div class="say"><img data-crew="haru:happy" alt=""><div class="bub"><b>Yordamchi Haru</b>og'irlikka ko'paytirib yig'ib, keyin o'lchov bo'yicha cho'zganingiz ekan.</div></div>
+    </div>
+  </div>
+  <p>816 ball amaliyotda «misol mezon bo'yicha foizni 1.0 foiz band kamaytirish uchun asos bor» degani. Daraja bo'yicha misol chegirma: A 1.5 foiz band, B 1.0 foiz band, C 0.5 foiz band.</p>
+  <p class="limit">Bu bosqichning chegarasi: faqat bitta ball bersangiz, nega aynan shunday ekani ma'lum bo'lmaydi. → ⑤ Veb hisobot</p>
+</section>
+
+<section class="step" id="step-5">
+  <h3 class="t">⑤ Veb hisobot — ball sababi bilan birga</h3><span class="chip">Usul: har bir ko'rsatkichning hissa bali + reestr tekshiruvi natijasi</span>
+  <div class="talk" data-talk='[["doctor","explain","당시 서비스 형태는 「웹 기반 보고서」였어요. 점수와 함께 항목별로 몇 점씩 보탰는지, 장부 검증을 통과했는지를 한 장에 담습니다."],["fruitfly","think","장부가 깨졌으면 아예 점수를 안 내게 했어. 고친 흔적이 있는 기록으로 점수를 내면 안 되니까."]]'></div>
+  <p>API talaba nomsiz identifikatori bo'yicha yozuvlar, solishtirish, ball va hisobotni qaytaradi, yozuvlarni yuklash esa faqat universitet (davomat) va ish joyi (ish vaqti) uchun tashkilot kalitlari bilan alohida tekshiriladi.</p>
+</section>
+
+<section class="blk" id="demo">
+  <p class="kicker">Oʻzingiz sinab koʻring</p>
+  <h2>Talabani tanlang, reestrni o'zgartirib ko'ring, ballni siljiting</h2>
+  <p class="desc">Talabalar bo'yicha natijalar — serverda hosil qilingan javobning nusxasi (<code>api/v1/</code>), reestr tajribasi va ball kalkulyatori esa brauzerda xuddi shu qoida bilan hisoblanadi.</p>
+  <div class="lab">
+    <div class="ctl"><label>Talaba <select id="st"></select></label><a id="rep" target="_blank" rel="noopener">Veb hisobotni ochish</a></div>
+    <div class="grid2"><div class="out" id="score"></div><div class="out scroll" id="cc"></div></div>
+    <details><summary>Bu ekran chaqirgan API va javobni koʻrish</summary><pre class="code" id="raw"></pre></details>
+  </div>
+  <div class="lab" style="margin-top:16px" id="ledger-lab">
+    <b>Reestr tajribasi — bu talabaning birinchi 5 ta yozuvidan tuzilgan xesh zanjiri</b>
+    <p style="font-size:14px;color:var(--sub);margin:4px 0 10px">Istalgan blokning davomat holatini o'zgartirib ko'ring. O'sha blok va keyingi bloklar qanday o'zgarishini ko'rsatadi.</p>
+    <div class="chain" id="chain"></div>
+    <div class="ctl" style="margin-top:10px"><button type="button" id="verify">Boshidan tekshirish</button><button type="button" class="ghost" id="reset">Asl holatga qaytarish</button><span id="vres"></span></div>
+  </div>
+  <div class="lab" style="margin-top:16px">
+    <b>Ball kalkulyatori — ko'rsatkichlarni siljitib ko'ring</b>
+    <div id="sliders" style="margin-top:8px"></div>
+    <div class="out" id="calc"></div>
+  </div>
+</section>
+
+<section class="blk" id="ai-check">
+  <div class="box aicheck">
+    <p class="kicker">AI hukm burchagi</p>
+    <h2 style="margin-top:0">«Davomat past = mas'uliyatsiz = foiz oshirish», shunchaki ishonish kerakmi?</h2>
+    <p>Misolda «notekis talaba» 724 ball, C daraja. Maosh mosligi ham 67% bilan past.</p>
+    <div class="talk" data-talk='[["jupanbot","cheer","점수가 낮으니 금리를 올리면 돼요! 숫자는 거짓말을 안 하잖아요!"],["fruitfly","think","급여 불일치는 학생 잘못일까, 사장님이 덜 준 걸까? 결석도 병원에 다녀온 거라면?"],["doctor","explain","좋은 질문이에요. 이 모형은 「성실함의 증거가 있으면 깎아 준다」는 쪽으로만 써야 합니다. 점수가 낮다고 불이익을 주면, 기록이 없거나 사정이 있는 사람을 한 번 더 밀어내요. 그리고 학생 본인이 동의해서 보낸 데이터인지도 먼저 확인해야 합니다."]]'></div>
+    <p>Bu xizmatning asl maqsadi ham «chegirma asosini qo'shib berish» edi. AI yoki model bergan ballni ishlatganda ① ma'lumot shaxsning roziligi bilan kelganini ② past ballning sababi shaxsning o'zida ekanini ③ zarar emas, foyda tomonga ishlatilishini tekshiring.</p>
+  </div>
+</section>
+
+<section class="blk" id="api">
+  <p class="kicker">API spetsifikatsiyasi</p>
+  <h2>Endpointlar</h2>
+  <p class="desc">So'rov uchun <code>X-API-Key</code> sarlavhasi (namunaviy kalit <code>demo-key-2021</code>), yozuv yuklash uchun <code>X-Issuer</code> va <code>X-Issuer-Key</code> kerak.</p>
+  <div class="scroll"><table class="tbl endpoints">
+    <tr><th>Soʻrov</th><th>Qaytaradigan natija</th></tr>
+    <tr><td>GET /api/v1/students</td><td>Nomsiz ID va ekran taxallusi</td></tr>
+    <tr><td>GET /api/v1/students/{sid}/records</td><td>Reestrga kiritilgan davomat va ish yozuvlari</td></tr>
+    <tr><td>GET /api/v1/students/{sid}/crosscheck</td><td>Oylik kutilgan maosh, haqiqiy kirim, mosligi</td></tr>
+    <tr><td>GET /api/v1/students/{sid}/score</td><td>Ball, daraja, misol chegirma, har bir ko'rsatkichning hissasi (reestr buzilgan bo'lsa 409)</td></tr>
+    <tr><td>GET /api/v1/students/{sid}/report</td><td>Veb hisobot (HTML)</td></tr>
+    <tr><td>GET /api/v1/ledger · /ledger/verify · /ledger/anchor</td><td>So'nggi bloklar, to'liq tekshiruv natijasi, oxirgi barmoq iz</td></tr>
+    <tr><td>POST /api/v1/records</td><td>Yozuv yuklash. Universitet = ATTENDANCE, ish joyi = WORK faqat ruxsat etiladi</td></tr>
+  </table></div>
+</section>
+
+<section class="blk" id="quiz">
+  <p class="kicker">Tekshiruv savoli</p>
+  <h2>Uch savol bilan jamlash</h2>
+  <div class="quiz">
+    <div class="q" data-answer="1"><p>1. Xesh zanjirida o'rtadagi bitta blok mazmunini o'zgartirsangiz?</p>
+      <button>Faqat o'sha blok buziladi, qolganlari sog'lom qoladi</button><button>O'sha blokning barmoq izi o'zgaradi va keyingi blok bilan bog'lanmaydi</button><button>Hech narsa bo'lmaydi</button>
+      <p class="ex" hidden>Keyingi blok oldingi blokning asl barmoq izini saqlagani uchun, o'zgargan barmoq iz bilan mos kelmaydi.</p></div>
+    <div class="q" data-answer="2"><p>2. 40 soat × 8,720 won ish va kirim 345,000 won bo'lsa, o'zaro tekshiruv natijasi qanday? (ruxsat 1%)</p>
+      <button>Mos</button><button>Aniqlab bo'lmaydi</button><button>nomuvofiqlik</button>
+      <p class="ex" hidden>Kutilgan 348,800 won, 1% 3,488 won. Farq 3,800 won to'siqdan oshadi, demak mos emas.</p></div>
+    <div class="q" data-answer="0"><p>3. Reestrda talaba raqami o'rniga nega nom belgisi ishlatiladi?</p>
+      <button>Bir marta yozilsa o'chirish qiyin bo'lgan reestrda shaxsiy identifikatorni qoldirmaslik uchun</button><button>Belgilar sonini kamaytirish uchun</button><button>Ballni oshirish uchun</button>
+      <p class="ex" hidden>Reestrni o'chirish qiyin bo'lgani uchun asl identifikator faqat tashkilot tomonida saqlanadi.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="history">
+  <p class="kicker">Oʻsha paytdagi yozuv</p>
+  <h2>2020 yil qishdagi prototipdan 2021 yilgi loyihagacha</h2>
+  <p class="desc">Loyiha arizasi va rejasida ochiq e'lon qilish mumkin bo'lgan mazmun ko'chirildi. Ishtirokchilar, ish ulushi, mehnat xarajatlari, tadbirkor ma'lumotlari va aloqa ma'lumotlari kiritilmagan.</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Davr</th><th>Bajarilgan ish</th></tr>
+    <tr><td>2020 yil noyabr</td><td>Tegishli patent arizasi: blokcheyn asosidagi foydalanuvchi ma'lumotlarini himoya qilish usuli va foydalanuvchi ma'lumotlarini taqdim etish usuli</td></tr>
+    <tr><td>2020 yil dekabr</td><td>Bank ochiq API'si asosida prototip ishlab chiqish</td></tr>
+    <tr><td>2021 yil loyihasi</td><td>① Xizmatni rejalashtirish va ishlab chiqish doirasini tahlil qilish → ② Tarixni yuklash va oldindan ishlash → ③ Yozuvni tekshirish algoritmi → ④ Algoritmni sinash va samaradorlikni tekshirish → ⑤ Taqsimlangan reestrga yozuv kiritish va ko'rish → ⑥ Yakuniy sinov</td></tr>
+  </table></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="box"><b>Rejalashtirilgan foydalanish</b><p>Davlat va xususiy universitetlarning o'quv tizimiga joriy etish, MY Data loyihasi bo'yicha kengaytirish, ish izlovchilar uchun tanlov, qisqa muddatli ish va maxsus tajriba so'rovlari xizmatiga kengaytirish rejalashtirildi. Yakuniy natijalar API dasturiy ta'minoti, qo'llanma va yozuv tekshiruvi natijalari bo'ldi.</p></div>
+    <div class="box"><b>Qayta amalga oshirishda saqlanganlar</b><p>Asl identifikator reestrdan tashqarida qoldi, faqat nom belgisi yoziladi, tashkilotlar bo'yicha yozish huquqi ajratildi, reestr buzilsa ball chiqarilmaydi — qoidalar kod va sinovlarda mustahkamlandi.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="run">
+  <p class="kicker">Ishga tushirish</p>
+  <h2>Oʻz kompyuteringizda serverni ishga tushirish</h2>
+  <p class="desc">Faqat Python 3.9 yoki undan yuqori kifoya. Qoʻshimcha oʻrnatish kerak emas.</p>
+<pre class="code">cd mrobo_legacy_01_kisa/KISA_API_2021
+python -m itsme scores        # 3 ta misol talaba bali
+python -m itsme tamper-demo   # reestrdagi bitta katakni o'zgartirsak?
+python -m itsme serve --port 8021
+curl -H "X-API-Key: demo-key-2021" http://localhost:8021/api/v1/students
+curl -X POST http://localhost:8021/api/v1/records \
+  -H "X-Issuer: workplace" -H "X-Issuer-Key: demo-shop-key" -H "Content-Type: application/json" \
+  -d '{"sid":"S-12d7b20fc908","type":"WORK","date":"2021-08-30","hours":4,"status":"ish"}'
+python -m unittest discover -s tests</pre>
+</section>
+
+<section class="blk" id="kg">
+  <p class="kicker">Bilimlar indeksi</p>
+  <div class="kg"><span>#ingichka_fayl</span><span>#muqobil_ma'lumot</span><span>#taqsimlangan_reestr</span><span>#xesh_zanjiri</span><span>#nomsizlantirish</span><span>#ochiq_bank</span><span>#o'zaro_tekshiruv</span><span>#og'irlikli_yig'indi</span><span>#ishonchlilik_bali</span><span>#MY_Data</span><span>#blokcheyn</span></div>
+</section>
+
+<div class="talk" data-talk='[["doctor","happy","2017년 공시 기사, 2019년 코인 뉴스, 2021년 성실도 장부까지. 세 사업 모두 「믿을 수 있는 데이터를 쓸모 있는 이야기로」라는 하나로 잇는 흐름이었어요."],["haru","cheer","데이터를 믿기 전에 확인하고, 숫자는 말로 풀고. 이제 저도 할 수 있을 것 같아요!"]]'></div>
+<p><a href="../KISA_API_2019/">← 2019 · Token ma'lumotlari API</a> · <a href="../">3 ta API ro'yxati</a></p>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifadagi tushunchalar, usullar, biologik moslashuvlar, daʼvolar va ochiq savollar bitta joyga yigʻilgan. Qidiring, bandni bosib qoʻshnilik munosabatini koʻring va «tushuntirishga qaytish» orqali asosiy matnga qayting.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbasi bilan fayl sifatida yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), bir necha sahifani birlashtirish (kg.json) uchun ishlatiladi.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "KISA_API_2021__index", "nodes": [{"id": "lab:concept/block", "type": "Concept", "label": {"ko": "블록", "en": "block", "uz": "blok"}, "page": "KISA_API_2021__index", "anchor": "#step-3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "거래 기록을 묶어 저장하는 단위. 자기 데이터와 이전 블록의 해시를 함께 담는다.", "uz": "Operatsiya yozuvlarini birga saqlaydigan birlik. O'zining ma'lumoti va oldingi blokning xeshini o'z ichiga oladi."}}, {"id": "lab:method/distributed-ledger", "type": "Method", "label": {"ko": "분산원장", "en": "distributed ledger", "uz": "taqsimlangan reestr"}, "page": "KISA_API_2021__index", "anchor": "#flow", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "같은 거래 장부를 네트워크 참여자들이 각자 한 부씩 저장하고 함께 검증하는 방식.", "uz": "Bir xil operatsiya reestrini tarmoq ishtirokchilari har biri bir nusxadan saqlab, birgalikda tekshiradigan usul."}}, {"id": "lab:concept/ledger", "type": "Concept", "label": {"ko": "장부", "en": "ledger", "uz": "reestr"}, "page": "KISA_API_2021__index", "anchor": "#step-3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "거래가 언제, 누구에서 누구에게, 얼마였는지 적어 두는 기록.", "uz": "Operatsiya qachon, kimdan kimga, qancha bo'lganini yozib boradigan yozuv."}}, {"id": "lab:concept/hash-function", "type": "Concept", "label": {"ko": "해시", "en": "hash", "uz": "xesh"}, "page": "KISA_API_2021__index", "anchor": "#ledger-lab", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "임의 길이의 데이터를 고정 길이 문자열로 바꾸는 단방향 함수의 결과. 입력이 조금만 바뀌어도 전혀 다른 값이 나온다.", "uz": "Ixtiyoriy uzunlikdagi ma'lumotni belgilangan uzunlikdagi matnga aylantiruvchi bir tomonlama funksiya natijasi. Kirish biroz o'zgarsa ham, butunlay boshqa qiymat chiqadi."}}, {"id": "lab:concept/fintech", "type": "Concept", "label": {"ko": "핀테크", "en": "fintech", "uz": "Fintech"}, "page": "KISA_API_2021__index", "anchor": "#run", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "금융과 기술의 결합. 금융 서비스를 인터넷·모바일로 옮기고 데이터로 운영하는 사업.", "uz": "Moliya va texnologiyaning birikishi. Moliyaviy xizmatlarni internet va mobil qurilmalarga koʻchirib, maʼlumot asosida yuritadigan biznes."}}, {"id": "lab:concept/weighted-sum", "type": "Concept", "label": {"ko": "가중합", "en": "Weighted sum", "uz": "og'irlikli yig'indi"}, "page": "KISA_API_2021__index", "anchor": "#step-4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "dl", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "입력마다 가중치를 곱해 더한 값. z = w·x + b.", "uz": "Har bir kirish og'irlikka ko'paytirilib qo'shilgan qiymat. z = w·x + b."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token", "uz": "Boʻlak (token)"}, "page": "KISA_API_2021__index", "anchor": "#step-2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.", "uz": "Modelning matnni oʻqish birligi. Soʻzdan ham mayda boʻlinishi mumkin."}}, {"id": "lab:term/inconsistency", "type": "Concept", "label": {"ko": "불일치", "en": "inconsistency", "uz": "nomuvofiqlik"}, "page": "KISA_API_2021__index", "anchor": "#step-2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "data", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "중복 저장된 같은 데이터가 서로 다른 값을 갖는 상태.", "uz": "Takror saqlangan bir xil ma'lumot turli qiymatlarga ega bo'lgan holat."}}, {"id": "lab:concept/curl", "type": "Concept", "label": {"ko": "회전", "en": "Curl", "uz": "aylanish"}, "page": "KISA_API_2021__index", "anchor": "#run", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["fin", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "∇×F. 작은 바람개비가 가장 빨리 도는 축과 세기(빠르기의 두 배).", "uz": "∇×F. Kichik parrak eng tez aylanadigan o'q va kuch (tezlikning ikki barobari)."}}, {"id": "lab:topic/blockchain-consensus", "type": "Topic", "label": {"ko": "합의 알고리즘", "en": "Consensus algorithms", "uz": "Konsensus algoritmi"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/ledger-evolution", "type": "Topic", "label": {"ko": "장부의 진화", "en": "Evolution of ledgers", "uz": "reestrning evolyutsiyasi"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/fintech-data", "type": "Topic", "label": {"ko": "금융 데이터 분석", "en": "Financial data analytics", "uz": "Moliyaviy maʼlumot tahlili"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/linear-algebra", "type": "Topic", "label": {"ko": "선형대수", "en": "Linear algebra", "uz": "Chiziqli algebra"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization", "uz": "Tokenizatsiya"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normalization-db", "type": "Topic", "label": {"ko": "정규화", "en": "Normalization", "uz": "normallashtirish"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization", "uz": "Differensial va integral hisob, optimallashtirish matematikasi"}, "page": "KISA_API_2021__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/block", "p": "lab:broader", "o": "lab:topic/blockchain-consensus", "anchor": "#step-3", "confidence": "medium"}, {"s": "lab:method/distributed-ledger", "p": "lab:broader", "o": "lab:topic/ledger-evolution", "anchor": "#flow", "confidence": "medium"}, {"s": "lab:concept/ledger", "p": "lab:broader", "o": "lab:topic/ledger-evolution", "anchor": "#step-3", "confidence": "medium"}, {"s": "lab:concept/hash-function", "p": "lab:broader", "o": "lab:topic/blockchain-consensus", "anchor": "#ledger-lab", "confidence": "medium"}, {"s": "lab:concept/fintech", "p": "lab:broader", "o": "lab:topic/fintech-data", "anchor": "#run", "confidence": "medium"}, {"s": "lab:concept/weighted-sum", "p": "lab:broader", "o": "lab:topic/linear-algebra", "anchor": "#step-4", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#step-2", "confidence": "medium"}, {"s": "lab:term/inconsistency", "p": "lab:broader", "o": "lab:topic/normalization-db", "anchor": "#step-2", "confidence": "medium"}, {"s": "lab:concept/curl", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#run", "confidence": "medium"}, {"s": "lab:concept/block", "p": "lab:relatedTo", "o": "lab:concept/hash-function", "anchor": "#step-3", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"IT's Me 신용 분석 API · 2021","schema:dateCreated":"2026-12-06","schema:version":"1.1","dct:isPartOf":"KISA 핀테크 API 3종","schema:about":[{"@id":"lab:concept/block"},{"@id":"lab:method/distributed-ledger"},{"@id":"lab:concept/ledger"},{"@id":"lab:concept/hash-function"},{"@id":"lab:concept/fintech"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/block","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"블록","@language":"ko"},{"@value":"block","@language":"en"}],"skos:definition":[{"@value":"거래 기록을 묶어 저장하는 단위. 자기 데이터와 이전 블록의 해시를 함께 담는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#step-3","lab:broader":[{"@id":"lab:topic/blockchain-consensus"}],"skos:broader":[{"@id":"lab:topic/blockchain-consensus"}],"lab:relatedTo":[{"@id":"lab:concept/hash-function"}],"skos:related":[{"@id":"lab:concept/hash-function"}]},{"@id":"lab:method/distributed-ledger","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"분산원장","@language":"ko"},{"@value":"distributed ledger","@language":"en"}],"skos:definition":[{"@value":"같은 거래 장부를 네트워크 참여자들이 각자 한 부씩 저장하고 함께 검증하는 방식.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#flow","lab:broader":[{"@id":"lab:topic/ledger-evolution"}],"skos:broader":[{"@id":"lab:topic/ledger-evolution"}]},{"@id":"lab:concept/ledger","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"장부","@language":"ko"},{"@value":"ledger","@language":"en"}],"skos:definition":[{"@value":"거래가 언제, 누구에서 누구에게, 얼마였는지 적어 두는 기록.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#step-3","lab:broader":[{"@id":"lab:topic/ledger-evolution"}],"skos:broader":[{"@id":"lab:topic/ledger-evolution"}]},{"@id":"lab:concept/hash-function","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"해시","@language":"ko"},{"@value":"hash","@language":"en"}],"skos:definition":[{"@value":"임의 길이의 데이터를 고정 길이 문자열로 바꾸는 단방향 함수의 결과. 입력이 조금만 바뀌어도 전혀 다른 값이 나온다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#ledger-lab","lab:broader":[{"@id":"lab:topic/blockchain-consensus"}],"skos:broader":[{"@id":"lab:topic/blockchain-consensus"}]},{"@id":"lab:concept/fintech","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"핀테크","@language":"ko"},{"@value":"fintech","@language":"en"}],"skos:definition":[{"@value":"금융과 기술의 결합. 금융 서비스를 인터넷·모바일로 옮기고 데이터로 운영하는 사업.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#run","lab:broader":[{"@id":"lab:topic/fintech-data"}],"skos:broader":[{"@id":"lab:topic/fintech-data"}]},{"@id":"lab:concept/weighted-sum","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중합","@language":"ko"},{"@value":"Weighted sum","@language":"en"}],"skos:definition":[{"@value":"입력마다 가중치를 곱해 더한 값. z = w·x + b.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#step-4","lab:broader":[{"@id":"lab:topic/linear-algebra"}],"skos:broader":[{"@id":"lab:topic/linear-algebra"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#step-2","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:term/inconsistency","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"불일치","@language":"ko"},{"@value":"inconsistency","@language":"en"}],"skos:definition":[{"@value":"중복 저장된 같은 데이터가 서로 다른 값을 갖는 상태.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"KISA_API_2021__index","lab:anchor":"#step-2","lab:broader":[{"@id":"lab:topic/normalization-db"}],"skos:broader":[{"@id":"lab:topic/normalization-db"}]},{"@id":"lab:concept/curl","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"회전","@language":"ko"},{"@value":"Curl","@language":"en"}],"skos:definition":[{"@value":"∇×F. 작은 바람개비가 가장 빨리 도는 축과 세기(빠르기의 두 배).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#run","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:topic/blockchain-consensus","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"합의 알고리즘","@language":"ko"},{"@value":"Consensus algorithms","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"},{"@id":"lab:topic/ledger-evolution","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"장부의 진화","@language":"ko"},{"@value":"Evolution of ledgers","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"},{"@id":"lab:topic/fintech-data","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"금융 데이터 분석","@language":"ko"},{"@value":"Financial data analytics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"},{"@id":"lab:topic/linear-algebra","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"선형대수","@language":"ko"},{"@value":"Linear algebra","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"},{"@id":"lab:topic/normalization-db","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정규화","@language":"ko"},{"@value":"Normalization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"KISA_API_2021__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "IT's Me kredit tahlil API · 2021", "number": "06", "series": "KISA fintech API'lari 3 ta", "date": "2026-12-06", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/block", "lab:method/distributed-ledger", "lab:concept/ledger", "lab:concept/hash-function", "lab:concept/fintech"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/mrobo_legacy_01_kisa/KISA_API_2021/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). IT's Me kredit tahlil API · 2021. KISA fintech API'lari 3 ta, v1.1.", "title_ko": "IT's Me 신용 분석 API · 2021", "series_ko": "KISA 핀테크 API 3종", "suggestedCitation_ko": "안상선 (2026). IT's Me 신용 분석 API · 2021. KISA 핀테크 API 3종, v1.1.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">Muallif: Ahn Sangsun (<a href="https://ahnboat.xyz/">ahnboat.xyz</a>) · (MChK) M-Robo<br>
+2021 yilgi KISA fintech ishlab chiqish dasturi loyihasi o'sha paytdagi manba kodi asosida qayta amalga oshirildi. Talabalar, yozuvlar va ballar hammasi virtual misol bo'lib, haqiqiy kredit baholash emas.</div></footer>
+
+<script>
+(function(){
+  var st=document.getElementById('st'),sc=document.getElementById('score'),cc=document.getElementById('cc'),raw=document.getElementById('raw'),rep=document.getElementById('rep');
+  var NM={attendance:'Davomat foizi',punctuality:'Vaqtida kelish',work:'Ish bajarilishi',wage_match:'Maosh mosligi',tenure:'Yozuv davri'};
+  var W={attendance:.30,punctuality:.15,work:.30,wage_match:.15,tenure:.10};
+  function grade(s){return s>=820?['A',1.5]:s>=740?['B',1.0]:s>=660?['C',0.5]:['D',0];}
+  Lab.getJSON('api/v1/students.json').then(function(d){
+    d.items.forEach(function(s){var o=document.createElement('option');o.value=s.sid;o.textContent=s.alias+' ('+s.sid+')';st.appendChild(o);});
+    st.addEventListener('change',show);show();
+  });
+  function show(){
+    var sid=st.value,base='api/v1/students/'+sid+'/';rep.href=base+'report.html';
+    Promise.all([Lab.getJSON(base+'score.json'),Lab.getJSON(base+'crosscheck.json'),Lab.getJSON(base+'records.json')]).then(function(r){
+      var s=r[0];sc.textContent='';
+      var h=Lab.el('div','');h.style.fontSize='34px';h.style.fontWeight='800';h.textContent=s.score+'ball · '+s.grade+'daraja';sc.appendChild(h);
+      sc.appendChild(Lab.el('div','','Misol foiz chegirma '+s.rate_discount_pp+'%p'));
+      Object.keys(NM).forEach(function(k){var row=Lab.el('div','');row.style.margin='6px 0';
+        row.appendChild(Lab.el('small','',NM[k]+' '+(s.features[k]*100).toFixed(1)+'% → +'+s.contrib[k]+'ball'));
+        var b=Lab.el('div','bar'),i=Lab.el('i');i.style.width=(s.features[k]*100)+'%';b.appendChild(i);row.appendChild(b);sc.appendChild(row);});
+      var t='<table class="tbl"><tr><th>Oy</th><th>Kutilgan maosh</th><th>Kirim</th><th>Natija</th></tr>';
+      r[1].items.forEach(function(c){t+='<tr><td>'+c.month+'</td><td>'+c.expected.toLocaleString('ko-KR')+'</td><td>'+c.deposited.toLocaleString('ko-KR')+'</td><td>'+(c.match?'<span class="pill ok">mos</span>':'<span class="pill no">mos emas</span>')+'</td></tr>';});
+      cc.innerHTML='<b>Ochiq bank o\'zaro tekshiruvi</b>'+t+'</table>';
+      raw.textContent='GET /api/v1/students/'+sid+'/score\nX-API-Key: demo-key-2021\n\n'+JSON.stringify(s,null,1);
+      buildChain(sid,r[2].attendance.slice(0,5));
+    });
+  }
+  /* 장부 실험: 브라우저 SHA-256 (서버의 ledger.py와 같은 원리) */
+  var chainData=[],chainEl=document.getElementById('chain'),vres=document.getElementById('vres');
+  function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');}
+  function sha(s){if(!(window.crypto&&crypto.subtle))return Promise.reject(new Error('Bu brauzer SHA-256 ni qo\'llab-quvvatlamaydi'));return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(hex);}
+  function core(b){return JSON.stringify({index:b.index,payload:b.payload,prev_hash:b.prev_hash});}
+  function buildChain(sid,recs){
+    chainData=[];var prev='0'.repeat(64),p=Promise.resolve();
+    recs.forEach(function(r,i){p=p.then(function(){var b={index:i,payload:{sid:sid,date:r.date,course:r.course,status:r.status},prev_hash:prev,orig:r.status};
+      return sha(core(b)).then(function(h){b.hash=h;prev=h;chainData.push(b);});});});
+    p.then(function(){draw();vres.textContent='';}).catch(function(e){vres.textContent=e.message;});
+  }
+  function draw(bad){
+    chainEl.textContent='';
+    chainData.forEach(function(b,i){var d=Lab.el('div','blkc'+(bad==null?'':(i<bad?' ok':' no')));
+      d.appendChild(Lab.el('b','','Blok '+i));d.appendChild(Lab.el('div','',b.payload.date+' '+b.payload.course));
+      var s=document.createElement('select');['Keldi','Kechikdi','Kelmadi'].forEach(function(v){var o=document.createElement('option');o.textContent=v;s.appendChild(o);});
+      s.value=b.payload.status;s.setAttribute('aria-label','Blok '+i+' davomat');s.addEventListener('change',function(){b.payload.status=s.value;check();});d.appendChild(s);
+      d.appendChild(Lab.el('code','','Oldingi barmoq iz '+b.prev_hash.slice(0,10)+'…'));d.appendChild(Lab.el('code','','Mening barmoq izim '+b.hash.slice(0,10)+'…'));chainEl.appendChild(d);});
+  }
+  function check(){
+    var prev='0'.repeat(64),i=0;
+    function step(){if(i>=chainData.length){draw(chainData.length);vres.innerHTML='<span class="pill ok">tekshiruvdan o\'tdi</span>';return;}
+      var b=chainData[i];
+      if(b.prev_hash!==prev){draw(i);vres.innerHTML='<span class="pill no">Blok '+i+'da buzilgan: oldingi blok barmoq izi mos emas</span>';return;}
+      sha(core(b)).then(function(h){if(h!==b.hash){draw(i);vres.innerHTML='<span class="pill no">Blok '+i+'da buzilgan: mazmuni o\'zgargan</span>';return;}prev=b.hash;i++;step();});}
+    step();
+  }
+  document.getElementById('verify').addEventListener('click',check);
+  document.getElementById('reset').addEventListener('click',function(){chainData.forEach(function(b){b.payload.status=b.orig;});check();});
+  /* 점수 계산기 */
+  var box=document.getElementById('sliders'),calc=document.getElementById('calc'),V={attendance:.9,punctuality:.8,work:.9,wage_match:1,tenure:.5};
+  Object.keys(NM).forEach(function(k){var row=Lab.el('div','ctl');var lab=Lab.el('label','',NM[k]+' ');lab.style.minWidth='120px';
+    var r=document.createElement('input');r.type='range';r.min=0;r.max=100;r.value=V[k]*100;r.setAttribute('aria-label',NM[k]);
+    var out=Lab.el('span','',r.value+'%');r.addEventListener('input',function(){V[k]=r.value/100;out.textContent=r.value+'%';calcIt();});
+    row.appendChild(lab);row.appendChild(r);row.appendChild(out);box.appendChild(row);});
+  function calcIt(){var sum=0,parts=[];Object.keys(W).forEach(function(k){sum+=W[k]*V[k];parts.push(W[k].toFixed(2)+'×'+V[k].toFixed(2));});
+    var s=Math.round(300+600*sum),g=grade(s);calc.innerHTML='';calc.appendChild(Lab.el('div','','300 + 600 × ('+parts.join(' + ')+') = 300 + 600 × '+sum.toFixed(4)));
+    calc.appendChild(Lab.el('b','',s+'ball · '+g[0]+'daraja · misol chegirma '+g[1]+'%p'));}
+  calcIt();
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
